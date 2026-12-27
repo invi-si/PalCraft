@@ -1457,6 +1457,44 @@ function Update-GuiLayout {
   } finally { $script:InGuiLayout = $false }
 }
 
+function New-LanguageDialog {
+  Add-Type -AssemblyName System.Windows.Forms
+  Add-Type -AssemblyName System.Drawing
+  [Windows.Forms.Application]::EnableVisualStyles()
+  $dialog = New-Object Windows.Forms.Form
+  $dialog.Text = 'PalCraft'
+  $dialog.StartPosition = 'CenterScreen'
+  $dialog.FormBorderStyle = 'FixedDialog'
+  $dialog.MaximizeBox = $false
+  $dialog.MinimizeBox = $false
+  $dialog.AutoScaleMode = 'None'
+  $dialog.Font = [Drawing.Font]::new('Malgun Gothic', 11)
+  $h = $dialog.Font.Height
+  $dialog.ClientSize = [Drawing.Size]::new(20*$h, 7*$h)
+  $label = New-Object Windows.Forms.Label
+  $label.Text = $script:Strings.ko.choose_language + [Environment]::NewLine + $script:Strings.en.choose_language
+  $label.TextAlign = 'MiddleCenter'
+  $label.SetBounds(0, 0, 20*$h, 4*$h)
+  $dialog.Controls.Add($label)
+  $x = $h
+  foreach ($langCode in 'ko','en') {
+    $button = New-Object Windows.Forms.Button
+    $button.Name = $langCode
+    $button.Text = $script:Strings.$langCode.language_name
+    $button.SetBounds($x, 4*$h, [int](8.5*$h), 2*$h)
+    $button.UseVisualStyleBackColor = $true
+    $button.Add_Click({
+      $window = $this.FindForm()
+      $window.Tag = $this.Name
+      $window.DialogResult = [Windows.Forms.DialogResult]::OK
+    })
+    $dialog.Controls.Add($button)
+    if ($langCode -eq $script:Lang) { $dialog.AcceptButton = $button; $dialog.ActiveControl = $button }
+    $x += [int](9.5*$h)
+  }
+  return $dialog
+}
+
 function New-MainForm {
   param([double]$TestScale = 1.0)   # tests only: emulate a DPI-aware window at 125/150/200 percent
   Add-Type -AssemblyName System.Windows.Forms
@@ -1576,5 +1614,13 @@ try {
   Add-Type -Namespace PalCraft -Name Dpi -MemberDefinition '[DllImport("user32.dll")] public static extern bool SetProcessDPIAware();'
   [void][PalCraft.Dpi]::SetProcessDPIAware()   # must precede the first window; avoids blurry bitmap scaling
 } catch { }
+if (!$Language) {
+  $picker = New-LanguageDialog
+  try {
+    if ($picker.ShowDialog() -ne [Windows.Forms.DialogResult]::OK) { return }
+    $script:Lang = $picker.Tag
+    Write-Log "Selected language: $script:Lang"
+  } finally { $picker.Dispose() }
+}
 $form = New-MainForm
 [void]$form.ShowDialog()

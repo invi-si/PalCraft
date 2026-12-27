@@ -18,10 +18,10 @@
 
 Windows용 Palworld와 본인 소유의 **Minecraft Java Edition 1.21.11**을 준비하세요. 마인크래프트 바닐라 버전을 한 번 실행해 두세요.
 
-**설치기 r2**는 빠진 선행 모드만 공식 GitHub에서 받아 SHA-256으로 확인합니다. 처음 설치할 때는 인터넷 연결이 필요합니다. 호환되는 기존 UE4SS와 PalSchema는 그대로 두며, 팰크래프트를 제거해도 두 모드는 남습니다.
+**설치기 r3**는 빠진 선행 모드만 공식 GitHub에서 받아 SHA-256으로 확인합니다. 처음 설치할 때는 인터넷 연결이 필요합니다. 호환되는 기존 UE4SS와 PalSchema는 그대로 두며, 팰크래프트를 제거해도 두 모드는 남습니다.
 
-1. 게임을 종료하고 [설치 패키지 r2](https://github.com/invi-si/PalCraft/releases/download/v1.2.0-beta.2/PalCraft-v1.2.0-beta.2-Installer-and-Overlay-r2.zip)를 짧은 경로에 전부 풉니다. 소스 코드 ZIP으로는 설치할 수 없습니다.
-2. **자동 설치**는 `Install-PalCraft.bat`를 실행하고 두 게임 폴더를 확인하세요. 영상처럼 플레이하려면 All을 선택하세요.
+1. 게임을 종료하고 [설치 패키지 r3](https://github.com/invi-si/PalCraft/releases/download/v1.2.0-beta.2/PalCraft-v1.2.0-beta.2-Installer-and-Overlay-r3.zip)를 짧은 경로에 전부 풉니다. 소스 코드 ZIP으로는 설치할 수 없습니다.
+2. **자동 설치**는 `Install-PalCraft.bat`를 실행하고 **한국어** 또는 **English**를 선택하세요. 두 게임 폴더를 확인하세요. 영상처럼 플레이하려면 **전체**를 선택하세요.
 3. **수동 설치**를 선호하면 2번을 건너뛰고 `Make-Overlay.bat`를 실행하세요. 생성된 개인용 ZIP 안의 폴더를 Palworld.exe 옆에 합칩니다. 생성된 파일에는 본인 게임의 리소스가 들어 있으니 공유하지 마세요.
 
 제거는 설치 패키지의 `Uninstall-PalCraft.bat` 또는 [별도 제거기](https://github.com/invi-si/PalCraft/releases/download/v1.2.0-beta.2/PalCraft-v1.2.0-beta.2-Uninstaller.zip)를 사용하세요. 설치 기록이 필요합니다. [설치 전 점검 및 복구 안내](INSTALL.md)

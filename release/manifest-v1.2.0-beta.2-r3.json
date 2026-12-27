@@ -1,0 +1,3235 @@
+{
+  "product": "PalCraft",
+  "version": "1.2.0-beta.2",
+  "status": "BETA",
+  "incomplete_reasons": [
+    "Limited single-player testing. World-specific combat and compatibility issues may remain."
+  ],
+  "files": [
+    {
+      "path": "ARCHITECTURE.md",
+      "bytes": 3448,
+      "sha256": "b7476cc00b7373421d3efd630b42b73158a71037f569a74a1ee8f7d564f7d9b1"
+    },
+    {
+      "path": "ART_PROMPTS.md",
+      "bytes": 1997,
+      "sha256": "4412a4e50457a1c989c35211aa434adb56a5eba6d14b0fb11e6c6270f340a4d1"
+    },
+    {
+      "path": "asset-runtime/Build-TextureCache.ps1",
+      "bytes": 912,
+      "sha256": "fd16435a33dcc75263642e8475ebeb78e93495df765f6a73c998ce884d4e830c"
+    },
+    {
+      "path": "asset-runtime/cooked-patches.json",
+      "bytes": 3933807,
+      "sha256": "4fdb1deb0d4362aad1840a0eb0f9057d2d3d1f47b72b8dd37ca9085290b04f0f"
+    },
+    {
+      "path": "asset-runtime/cooked-sounds.json",
+      "bytes": 577324,
+      "sha256": "4bd9df0ecf7e052b39dee557d787ccb16239bfe6eb72b33b368f9bc1872cd2d3"
+    },
+    {
+      "path": "asset-runtime/CookedFontCache.cs",
+      "bytes": 11161,
+      "sha256": "e84f2bd6d1787c0b228bf2ae4796793da485144405a26a6cef16ad858d2987e9"
+    },
+    {
+      "path": "asset-runtime/CookedPakPatch.cs",
+      "bytes": 9079,
+      "sha256": "dbe26af41b7963e97d5d1119688dc35ff57fd5bebeddeed62b881702324ce15a"
+    },
+    {
+      "path": "asset-runtime/CookedSoundPatch.cs",
+      "bytes": 8799,
+      "sha256": "e8a167acd2868fde81cf668846bf24bda4e9351d5ff926a624e183def04ea9e0"
+    },
+    {
+      "path": "asset-runtime/DecodedTextureCache.cs",
+      "bytes": 2285,
+      "sha256": "b9d032d3b8f5a534c8fb43f85a26227fe8bff443a2663cb0b84ff3d3f294af81"
+    },
+    {
+      "path": "asset-runtime/DeterministicBc.cs",
+      "bytes": 4680,
+      "sha256": "be7e929648dee6c135a39150c088b63391952a82dd1be772ead36184a57872d7"
+    },
+    {
+      "path": "asset-runtime/FontCache.cs",
+      "bytes": 8724,
+      "sha256": "98ce320787802603cbf60fe19e8a4ca1c80e537ef8d9371ada43e69f0080a4a9"
+    },
+    {
+      "path": "asset-runtime/Patch-CookedPaks.ps1",
+      "bytes": 1562,
+      "sha256": "56fe293e33a7c55748caa41f9a953d852a06b068bc32e1a109c446f7b4800eff"
+    },
+    {
+      "path": "asset-runtime/Patch-CookedSounds.ps1",
+      "bytes": 1038,
+      "sha256": "c77c31d3264287d75744a9083ec8e565a7f66859d07ce0fc5ff286e3fcf30d45"
+    },
+    {
+      "path": "asset-runtime/texture-recipes.json",
+      "bytes": 2941764,
+      "sha256": "147ff1a44e4714dc27c81b4c5332cbdba5a29e82c7fee80e1860e81bfbd813ee"
+    },
+    {
+      "path": "asset-runtime/TextureCache.cs",
+      "bytes": 8224,
+      "sha256": "5ca507d06407308744fdaaa1a2c9bb65a4829c1cb6d6a6abfeb832f364febbf4"
+    },
+    {
+      "path": "BUILD.md",
+      "bytes": 13738,
+      "sha256": "0926aa387591396fe4f57251e0cfaec065efccaee9a481fd507ab09e03bab2a6"
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "bytes": 1562,
+      "sha256": "9dae62526153384a16b4b80429a489ced5d2122bb3f1b8e1ef79ed1058dc3ede"
+    },
+    {
+      "path": "data_contract.json",
+      "bytes": 4956,
+      "sha256": "892f810e45c63f8b22e5fe25233d928ee085dae1094b62b5b1525b2b5ee20061"
+    },
+    {
+      "path": "Install-PalCraft.bat",
+      "bytes": 267,
+      "sha256": "9bb32519c196c4cb14ba09846cbe874835dc8dba33d9d3094d9adcda05b37783"
+    },
+    {
+      "path": "INSTALL.md",
+      "bytes": 2403,
+      "sha256": "9ebe3d21a38ac1e5be885630588c89185f8b8701a624c994ffe4f7863ce61df7"
+    },
+    {
+      "path": "installer/Cutover-Legacy.ps1",
+      "bytes": 5591,
+      "sha256": "32798a3bc3dc7c01a1a23cd17edb48aa277f0649c1c905f1de0ff219976fecb6"
+    },
+    {
+      "path": "installer/Initialize-LocalData.ps1",
+      "bytes": 3774,
+      "sha256": "388e33ce6af5c60db73d7425b9fc8c6b94be2e4f476a1b7ce4a72240ac1a1ed8"
+    },
+    {
+      "path": "installer/Install-PalCraft.bat",
+      "bytes": 296,
+      "sha256": "175bd92f7cc25f3e20a08760013678329fde1d4ef1fe56637d6821c2f77a3ab1"
+    },
+    {
+      "path": "installer/legacy_inventory.json",
+      "bytes": 3457,
+      "sha256": "77bc33b6ab2c125561a0ca499f1f43bcdb5bf9df4e8cd2cfde7ec40fc9e38fc7"
+    },
+    {
+      "path": "installer/migrate-legacy.ps1",
+      "bytes": 5549,
+      "sha256": "0231be1d28e53b44c61428e12681f295e44df267384ec9b0ac1301a47e869e88"
+    },
+    {
+      "path": "installer/PalCraft-Installer.ps1",
+      "bytes": 86057,
+      "sha256": "34a2bce1673244f155e01fd9ae2abeaeff0cddaabb87e42aadd1740b644a9ff7"
+    },
+    {
+      "path": "installer/README.md",
+      "bytes": 6717,
+      "sha256": "fc2139db4e5b360e0b34bb300321629b36ce7b70cc19752b97c845f016ef0e19"
+    },
+    {
+      "path": "installer/required_assets.json",
+      "bytes": 63029,
+      "sha256": "5050fa9031e038ace7eac205aad67c449a4caaeb1fdce36e7fcc56c5be9f57a5"
+    },
+    {
+      "path": "installer/required_assets.schema.json",
+      "bytes": 1888,
+      "sha256": "461ad5b13ed2cb7197e3234476edde01339142ff787d5b925a42e181b281e0e7"
+    },
+    {
+      "path": "installer/Restore-Legacy.ps1",
+      "bytes": 3943,
+      "sha256": "e5c11a5a2c1113f53db61e94b0f93e1b22ee78cf3acfc6794da90dc76edd81c6"
+    },
+    {
+      "path": "installer/strings.json",
+      "bytes": 16229,
+      "sha256": "5dad8cd417d41e388d6b50317e91b2fcc5339d6a0e130db7024120b233e7b465"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 35149,
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+    },
+    {
+      "path": "LICENSE-ART.md",
+      "bytes": 876,
+      "sha256": "f8b3172a7987c859296a85506c9fee4fef268c553b3c7c0fab5fd118a668f5c7"
+    },
+    {
+      "path": "Make-Overlay.bat",
+      "bytes": 244,
+      "sha256": "e4ca89a979489fb111c476a4cab033cd898d5e0fab1ca1eed1e1f02d0d1a4f19"
+    },
+    {
+      "path": "PalCraft-Tools.ps1",
+      "bytes": 4778,
+      "sha256": "7b1d731770ba3153d6eab141280c23a80ea8f05ac9267b87738728f7c82942cd"
+    },
+    {
+      "path": "payload/core/Mods/NativeMods/UE4SS/Mods/PalCraft/alex_pose.lua",
+      "bytes": 3958,
+      "sha256": "6a9d59a49ab45748e357bd23e087813cd4223ffb2c0f4d9bb224ca143b85082d"
+    },
+    {
+      "path": "payload/core/Mods/NativeMods/UE4SS/Mods/PalCraft/asset_queueG.lua",
+      "bytes": 894,
+      "sha256": "222d88001c9925d36132d9a579832cc92161e82156964b56b32fa6908a0c7322"
+    },
+    {
+      "path": "payload/core/Mods/NativeMods/UE4SS/Mods/PalCraft/block_lights.lua",
+      "bytes": 1453,
+      "sha256": "bddd988e77153ef82cab4fcc0f36927585e753b503aeba1cda474a7ecdfa3309"
+    },
+    {
+      "path": "payload/core/Mods/NativeMods/UE4SS/Mods/PalCraft/blocks88.lua",
+      "bytes": 4955,
+      "sha256": "e496b63ca16ebc05bec5dffb9d9b09ec0c343fc76d06aae93a26b0fbbe701dd7"
+    },
+    {
+      "path": "payload/core/Mods/NativeMods/UE4SS/Mods/PalCraft/blocks89.lua",
+      "bytes": 2392,
+      "sha256": "514860f933916ce23522c825cba9ac78e4e20e5fb35741256a8b07807b4cedc4"
+    },
+    {
+      "path": "payload/core/Mods/NativeMods/UE4SS/Mods/PalCraft/boss_mountI.lua",
+      "bytes": 368,
+      "sha256": "eb512c21eb18c7b272de0a2bb6b5da3a3917acc13806a210d32b580c318e0874"
+    },
+    {
+      "path": "payload/core/Mods/NativeMods/UE4SS/Mods/PalCraft/boss_rideP.lua",
+      "bytes": 4066,
+      "sha256": "4d1ee8b6a8e7afe64c21c0426bc732c8e3520d581c41e64c4f0f2c228ae67189"
+    },
+    {
+      "path": "payload/core/Mods/NativeMods/UE4SS/Mods/PalCraft/cacheL.lua",
+      "bytes": 722,
+      "sha256": "d13c8eab738e1fae8cfcae2a0290824583ecfd2abfaf610c497031ab3e848628"
+    },
+    {
+      "path": "payload/core/Mods/NativeMods/UE4SS/Mods/PalCraft/catalog70.lua",
+      "bytes": 356,
+      "sha256": "e76f1397e45e5b76462de9203d4cecda474c96b4d307090927c3e43f8eaba69e"
+    },
+    {
+      "path": "payload/core/Mods/NativeMods/UE4SS/Mods/PalCraft/cell_state.lua",
+      "bytes": 3504,
+      "sha256": "7e57e3edf76b725de0babc30c3d89ea644e09885ad612043a8c9e7f80bc4e796"
+    },
+    {
+      "path": "payload/core/Mods/NativeMods/UE4SS/Mods/PalCraft/config.ini",
+      "bytes": 445,
+      "sha256": "1f3ef0839af45282df607135b833d267951cd22c84f4350852158eb0890c0b35"
+    },
+    {
+      "path": "payload/core/Mods/NativeMods/UE4SS/Mods/PalCraft/config.lua",
+      "bytes": 640,
+      "sha256": "d929317ca566ec05dc8c4bfda1f30d98d075c8969d24b6d47da9b8e5a36ff3db"
+    },
+    {
+      "path": "payload/core/Mods/NativeMods/UE4SS/Mods/PalCraft/connected_blocks.lua",
+      "bytes": 5319,
+      "sha256": "c534dc03f50a27bf8ade728a656903a14fdc71c6b7b9aba30eb5605ec795517b"
+    },
+    {
+      "path": "payload/core/Mods/NativeMods/UE4SS/Mods/PalCraft/costume_fidelity_x4.lua",
+      "bytes": 7934,
+      "sha256": "8ffda19e869e6be12dd176d4098a98bc26bef986d496dfcf54418b99b0478b05"
+    },
+    {
+      "path": "payload/core/Mods/NativeMods/UE4SS/Mods/PalCraft/damage118.lua",
+      "bytes": 3371,
+      "sha256": "726425a7c9b5c8980e67d8dd5716f78947d13cd065c8a213756f33f5a855bde7"
+    },
+    {
+      "path": "payload/core/Mods/NativeMods/UE4SS/Mods/PalCraft/data_bindings.lua",
+      "bytes": 1475865,
+      "sha256": "b19c4cf0f5cd8111163d08114e659a13c157b01d35c667d6195355491c0fc25c"
+    },
+    {
+      "path": "payload/core/Mods/NativeMods/UE4SS/Mods/PalCraft/decor70_data.lua",
+      "bytes": 263,
+      "sha256": "aff18fbf69bf77f4becbf7ca64c1d9b9ae2edb78d4c9f70e9e96a36156351774"
+    },
+    {
+      "path": "payload/core/Mods/NativeMods/UE4SS/Mods/PalCraft/decor71_data.lua",
+      "bytes": 767,
+      "sha256": "8c017e90cc717af98790a9c59768e47af4f0e9a18ef6a9aa10b93864944eebd6"
+    },
+    {
+      "path": "payload/core/Mods/NativeMods/UE4SS/Mods/PalCraft/drop_fallback66.lua",
+      "bytes": 1061,
+      "sha256": "62403938cc210e5ffc5970d6e754e64649e4187d41cf063f4a5ec9f104d3b248"
+    },
+    {
+      "path": "payload/core/Mods/NativeMods/UE4SS/Mods/PalCraft/enabled.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "payload/core/Mods/NativeMods/UE4SS/Mods/PalCraft/equipmentK.lua",
+      "bytes": 1007,
+      "sha256": "2e89b5cefc0d2760ab10e04c4e4e8a2ee49218fe1bdb8d3db7211ebf6fcfc5e2"
+    },
+    {
+      "path": "payload/core/Mods/NativeMods/UE4SS/Mods/PalCraft/farm_ground96_data.lua",
+      "bytes": 639540,
+      "sha256": "1fd6c574fba5c4ddf165455e9aff03d44682d8e950ba1ec03a18663fa723c23a"
+    },
+    {
+      "path": "payload/core/Mods/NativeMods/UE4SS/Mods/PalCraft/feature_flags.lua",
+      "bytes": 1921,
+      "sha256": "0b98239ca5f3f85106c60f4cf5df437539e9f61d78aa894b88ad4e8ac04ec7bc"
+    },
+    {
+      "path": "payload/core/Mods/NativeMods/UE4SS/Mods/PalCraft/fieldFA_data.lua",
+      "bytes": 722,
+      "sha256": "28b902502ccb3ab4ae7f11655969ac475d2f53f3d41b3a57148503e3ae5b1191"
+    },
+    {
+      "path": "payload/core/Mods/NativeMods/UE4SS/Mods/PalCraft/frame_budget.lua",
+      "bytes": 1381,
+      "sha256": "bf15642ab974e0271fc2a90e904cce5457d3ea34c49ea7a7297593aa53e04901"
+    },
+    {
+      "path": "payload/core/Mods/NativeMods/UE4SS/Mods/PalCraft/gc_budget.lua",
+      "bytes": 1746,
+      "sha256": "a9be6ce5232f2f337b2aef713b06cbc55b887e3e544dcbb1fa044615b5d3befa"
+    },
+    {
+      "path": "payload/core/Mods/NativeMods/UE4SS/Mods/PalCraft/gear_balance.lua",
+      "bytes": 12105,
+      "sha256": "861f80899c645498f12bd182cd34c45e010e16517f425781ef01cc02b81cbfe1"
+    },
+    {
+      "path": "payload/core/Mods/NativeMods/UE4SS/Mods/PalCraft/hand_motion66.lua",
+      "bytes": 2423,
+      "sha256": "37d62db4a82d2a52c1632e0c542f1ad574a5e39d1f2afafe8d3d8a4858a95ffd"
+    },
+    {
+      "path": "payload/core/Mods/NativeMods/UE4SS/Mods/PalCraft/held_items.lua",
+      "bytes": 3311,
+      "sha256": "a589bc9cce4ca333789ee770853193a4d3d05df99593a3cf0e54b7669f3e2417"
+    },
+    {
+      "path": "payload/core/Mods/NativeMods/UE4SS/Mods/PalCraft/hitch109.lua",
+      "bytes": 3112,
+      "sha256": "12072375239c1e27b0455f65abbe0e30241b514d2d888044a966dc33b836e24b"
+    },
+    {
+      "path": "payload/core/Mods/NativeMods/UE4SS/Mods/PalCraft/hostile_scope.lua",
+      "bytes": 17291,
+      "sha256": "18563f80b7c6a75a2f876cc17200971afc2f47da4dca985b2fec2c91a3cb5197"
+    },
+    {
+      "path": "payload/core/Mods/NativeMods/UE4SS/Mods/PalCraft/island_outposts.lua",
+      "bytes": 6998,
+      "sha256": "3b6fe5b3ec833446145a0be21d076e624a624f4ed95b4141f3495588002c85c4"
+    },
+    {
+      "path": "payload/core/Mods/NativeMods/UE4SS/Mods/PalCraft/island_sites.lua",
+      "bytes": 3637,
+      "sha256": "6ee5f8229ddeb797b27b644fc6870ee4fac0701550fe6f31765411d040d5a3f1"
+    },
+    {
+      "path": "payload/core/Mods/NativeMods/UE4SS/Mods/PalCraft/item_display66.lua",
+      "bytes": 995236,
+      "sha256": "1fc33e0c0ea4d70045448dd92664c09f8ab3a39b955ab456046249950d5ecd9a"
+    },
+    {
+      "path": "payload/core/Mods/NativeMods/UE4SS/Mods/PalCraft/item_registry.lua",
+      "bytes": 264,
+      "sha256": "b5c732ae13087e5cd949c50284c32452b4ba7f2568d49f176533262f364c9bee"
+    },
+    {
+      "path": "payload/core/Mods/NativeMods/UE4SS/Mods/PalCraft/items104.lua",
+      "bytes": 259,
+      "sha256": "3ecabd8f61b146098b7a0e585162744c096665aa8e638cc3095496a8885bcb61"
+    },
+    {
+      "path": "payload/core/Mods/NativeMods/UE4SS/Mods/PalCraft/items107.lua",
+      "bytes": 259,
+      "sha256": "ee8206de9192c26c78837d67a80d96e663023c52c8a0b2b03df84dc5e6ff2eb4"
+    },
+    {
+      "path": "payload/core/Mods/NativeMods/UE4SS/Mods/PalCraft/items29.lua",
+      "bytes": 752,
+      "sha256": "1f7c485667b42294b35eb8f2983e5fec15a69384d61889b5fe9f47767c84f67a"
+    },
+    {
+      "path": "payload/core/Mods/NativeMods/UE4SS/Mods/PalCraft/items31.lua",
+      "bytes": 525,
+      "sha256": "fc05c3c417a18ef5a79fd80d61ed570b7321c147953c2c63eb273bda16f3f184"
+    },
+    {
+      "path": "payload/core/Mods/NativeMods/UE4SS/Mods/PalCraft/items70.lua",
+      "bytes": 258,
+      "sha256": "3cea63dccca1102828839da2e9331acf7ff8a62a417ffee25661ce00acf83a3e"
+    },
+    {
+      "path": "payload/core/Mods/NativeMods/UE4SS/Mods/PalCraft/items88.lua",
+      "bytes": 258,
+      "sha256": "6de0263562f90542178aabbafd93fa20c64362b62b8502e367a747ce5ef04b42"
+    },
+    {
+      "path": "payload/core/Mods/NativeMods/UE4SS/Mods/PalCraft/items89.lua",
+      "bytes": 258,
+      "sha256": "711df4f0fcfaa084ab809eede5f0621ebfe7af9b88ea3dc2497389522ada2c6f"
+    },
+    {
+      "path": "payload/core/Mods/NativeMods/UE4SS/Mods/PalCraft/itemsA.lua",
+      "bytes": 257,
+      "sha256": "6bac1b60563db8e3b93acf2b4df011c87f650a638ca412888f153bddec45204a"
+    },
+    {
+      "path": "payload/core/Mods/NativeMods/UE4SS/Mods/PalCraft/itemsD.lua",
+      "bytes": 257,
+      "sha256": "14a2f137c9a987fac474857fd1b5009cde250c6408e095d0a3cdf0dcc54d091b"
+    },
+    {
+      "path": "payload/core/Mods/NativeMods/UE4SS/Mods/PalCraft/jar_data.lua",
+      "bytes": 9116,
+      "sha256": "6026292a87bc4ceafff2930a62fb3ca2ba9966f74d0e040fd03f0cb646fdb8a3"
+    },
+    {
+      "path": "payload/core/Mods/NativeMods/UE4SS/Mods/PalCraft/json.lua",
+      "bytes": 5013,
+      "sha256": "44d738609d442467a2f6d300ff517c92a9a1a555caa0ea2803c4ac650e6314c4"
+    },
+    {
+      "path": "payload/core/Mods/NativeMods/UE4SS/Mods/PalCraft/language.lua",
+      "bytes": 4434,
+      "sha256": "e04150c41d283b0991a57292ecd646c81f2b63714ed3fde9a5217ab838f66606"
+    },
+    {
+      "path": "payload/core/Mods/NativeMods/UE4SS/Mods/PalCraft/legacy_paths.lua",
+      "bytes": 1414,
+      "sha256": "5886973d7f9ec8ec0d0241a2cfba9afe71edac62876b9fcf9a8d44156bdbeb42"
+    },
+    {
+      "path": "payload/core/Mods/NativeMods/UE4SS/Mods/PalCraft/local_data.lua",
+      "bytes": 2064,
+      "sha256": "415b29adcac2b7568c7a904ce1ccd363c9f28f441aca90c29b05e518e34c4d2f"
+    },
+    {
+      "path": "payload/core/Mods/NativeMods/UE4SS/Mods/PalCraft/lookT.lua",
+      "bytes": 631,
+      "sha256": "90d34c7139bc0cc2eb28e20e35365b69c9b5ebdb8b2c5431a9a510f96e8dca12"
+    },
+    {
+      "path": "payload/core/Mods/NativeMods/UE4SS/Mods/PalCraft/marker_history.lua",
+      "bytes": 99,
+      "sha256": "c83e45cd2cfe6f86688c55dbc6fa831811e66f4bb2c2a7a12bd56105d318af0e"
+    },
+    {
+      "path": "payload/core/Mods/NativeMods/UE4SS/Mods/PalCraft/mob_models_x4.lua",
+      "bytes": 91709,
+      "sha256": "3f4992421b6739468976e9a6ecf786b516bb9125a27538e06df28824cb473c88"
+    },
+    {
+      "path": "payload/core/Mods/NativeMods/UE4SS/Mods/PalCraft/native_inventory.lua",
+      "bytes": 6388,
+      "sha256": "29199fe29f6b9c86ba04bbad03bdc91a5ab3854b56140c0fbc5f5e4e5c5fc020"
+    },
+    {
+      "path": "payload/core/Mods/NativeMods/UE4SS/Mods/PalCraft/native_items.lua",
+      "bytes": 530,
+      "sha256": "17d7763f5354060b5209cc46e9d357a1062ebacdb04c5a4eb3a4c88afa777c15"
+    },
+    {
+      "path": "payload/core/Mods/NativeMods/UE4SS/Mods/PalCraft/native_travelW.lua",
+      "bytes": 9531,
+      "sha256": "0f67c7c204b98419a76f85eb332a57fc3f17bc0e5d9bcac97e7ee41363660a8f"
+    },
+    {
+      "path": "payload/core/Mods/NativeMods/UE4SS/Mods/PalCraft/native_widgetG.lua",
+      "bytes": 10106,
+      "sha256": "9fcc13d9e2eded8622241bbed79203fd85af0ed2823e122476ac3b2cd9730bd8"
+    },
+    {
+      "path": "payload/core/Mods/NativeMods/UE4SS/Mods/PalCraft/npc_legacy.lua",
+      "bytes": 1133,
+      "sha256": "9d8ceac84bf4ceefa0f7b062e1ab45c92d1d7abb5d3f8c1e3c9454391b285162"
+    },
+    {
+      "path": "payload/core/Mods/NativeMods/UE4SS/Mods/PalCraft/npc_text.lua",
+      "bytes": 409,
+      "sha256": "6f87a1cf072a4d557792855c28b6f9293d3ed9df025974ab0d4f1e7ecc69624b"
+    },
+    {
+      "path": "payload/core/Mods/NativeMods/UE4SS/Mods/PalCraft/optional_soundZ4.lua",
+      "bytes": 849,
+      "sha256": "59d8cdb8d03022f84314c54a0c42c3275b7f90027fb21006e604e3791df555ab"
+    },
+    {
+      "path": "payload/core/Mods/NativeMods/UE4SS/Mods/PalCraft/outparmK.lua",
+      "bytes": 3702,
+      "sha256": "cc915957623cf076e31a97465961c7f6527f175a59637cfe62142b1b8ef62af7"
+    },
+    {
+      "path": "payload/core/Mods/NativeMods/UE4SS/Mods/PalCraft/owned_travel.lua",
+      "bytes": 1119,
+      "sha256": "814af2c14e96d9e10b0834f5ce8a6a2390072cf0d7662a5957646d12e0bd3f1a"
+    },
+    {
+      "path": "payload/core/Mods/NativeMods/UE4SS/Mods/PalCraft/pack_services.lua",
+      "bytes": 490,
+      "sha256": "5cc76a760d96505ff38d0e7eb44cfe5415251246551cd676579483b9ffbd7ec7"
+    },
+    {
+      "path": "payload/core/Mods/NativeMods/UE4SS/Mods/PalCraft/pawn_readiness.lua",
+      "bytes": 1221,
+      "sha256": "c028a0d9fc3e31820510608609d7ac2730c69cc976314f85b7b70c766af527a0"
+    },
+    {
+      "path": "payload/core/Mods/NativeMods/UE4SS/Mods/PalCraft/phase_c.lua",
+      "bytes": 39225,
+      "sha256": "6eafea28ee3b28ded83801b3242e370da96882ce08219a5d616a90cb68a4b85f"
+    },
+    {
+      "path": "payload/core/Mods/NativeMods/UE4SS/Mods/PalCraft/placement109.lua",
+      "bytes": 1502,
+      "sha256": "729de8372366f6d74c936ce805002e657446abb6cc25e5c0b73a2d64a2dee143"
+    },
+    {
+      "path": "payload/core/Mods/NativeMods/UE4SS/Mods/PalCraft/png71.lua",
+      "bytes": 8939,
+      "sha256": "a661574afee45056bd4682fae0ecc222d1c3cba8777893e17263de3e347026c0"
+    },
+    {
+      "path": "payload/core/Mods/NativeMods/UE4SS/Mods/PalCraft/poseK.lua",
+      "bytes": 304,
+      "sha256": "da07826d606d6c2ee909633283e01818d1a90757b4cf3e275098f916dc078362"
+    },
+    {
+      "path": "payload/core/Mods/NativeMods/UE4SS/Mods/PalCraft/possession.lua",
+      "bytes": 670,
+      "sha256": "051fcafbd81bccb24ecc93d67436272b5eb61267a44dedc35849aff8db18c599"
+    },
+    {
+      "path": "payload/core/Mods/NativeMods/UE4SS/Mods/PalCraft/raid31_settings.lua",
+      "bytes": 211,
+      "sha256": "e782913f7fb109ef1f2362469f47ab0ec2be895371b8d70af7747878b2d3a5ae"
+    },
+    {
+      "path": "payload/core/Mods/NativeMods/UE4SS/Mods/PalCraft/recipes31.lua",
+      "bytes": 462,
+      "sha256": "13d122b4eedbfe436c28b341855a9487a64d869bf86fdb95741d24f29a875beb"
+    },
+    {
+      "path": "payload/core/Mods/NativeMods/UE4SS/Mods/PalCraft/registry.lua",
+      "bytes": 259,
+      "sha256": "ae7a17cec9ba4ff37849237b7a01b91ac9213757ddcec1b893d71836140b92bc"
+    },
+    {
+      "path": "payload/core/Mods/NativeMods/UE4SS/Mods/PalCraft/resource_state.lua",
+      "bytes": 2681,
+      "sha256": "c246c55bd11e32b68a5ea3c3bf4c6347bdc9e68d65c59897b5470492bcbf87e9"
+    },
+    {
+      "path": "payload/core/Mods/NativeMods/UE4SS/Mods/PalCraft/restore109.lua",
+      "bytes": 3389,
+      "sha256": "21ba845d9e9487fb8bc8fe60240ab2bf7da819027b841f2299402e1964b368a9"
+    },
+    {
+      "path": "payload/core/Mods/NativeMods/UE4SS/Mods/PalCraft/ride106.lua",
+      "bytes": 6941,
+      "sha256": "f3b1ecac40b09587e145bbc982b55a92879ae1239d3baec36a8f2781c14dc45a"
+    },
+    {
+      "path": "payload/core/Mods/NativeMods/UE4SS/Mods/PalCraft/Scripts/main.lua",
+      "bytes": 132524,
+      "sha256": "94b4665e66c7d8581f142bc314c7956b1ff4fbc8ab794276fb4581b91ce74239"
+    },
+    {
+      "path": "payload/core/Mods/NativeMods/UE4SS/Mods/PalCraft/shield31_rules.lua",
+      "bytes": 1067,
+      "sha256": "86cba3cad5ad342f3070dc5b613cbcc9ec82a3ee093db6f50aa27cc1ef368735"
+    },
+    {
+      "path": "payload/core/Mods/NativeMods/UE4SS/Mods/PalCraft/skins/_cache/README.txt",
+      "bytes": 76,
+      "sha256": "79540433711ac0cd25807fe3b4c2ad554e0309d8904e89acd2e00bcb504ad2d7"
+    },
+    {
+      "path": "payload/core/Mods/NativeMods/UE4SS/Mods/PalCraft/skins/README.txt",
+      "bytes": 76,
+      "sha256": "9ad2b219cf3726e35ef1609973f90a2e07fcb2fc08fa7713e2676b670eb1176a"
+    },
+    {
+      "path": "payload/core/Mods/NativeMods/UE4SS/Mods/PalCraft/smelting.lua",
+      "bytes": 259,
+      "sha256": "5e6dc1bfb85f80f68b9c1823b8a0d94cd2b6d0003e11f3ec1cca1f048f8b7e78"
+    },
+    {
+      "path": "payload/core/Mods/NativeMods/UE4SS/Mods/PalCraft/snd_runtime.lua",
+      "bytes": 546,
+      "sha256": "34435803a3d48e505d5e2a7256ae1d1fea56ed56affa9922565a04fc5960da35"
+    },
+    {
+      "path": "payload/core/Mods/NativeMods/UE4SS/Mods/PalCraft/sounds.lua",
+      "bytes": 257,
+      "sha256": "51ee56c370a126a90f614a5abc8ff4fc296ac3f90b80f770c085b09254e79c86"
+    },
+    {
+      "path": "payload/core/Mods/NativeMods/UE4SS/Mods/PalCraft/startup_gate.lua",
+      "bytes": 1880,
+      "sha256": "76b83c21871222536d472bfaf709a0bdd0b5532666188f121658dba4f7a6c071"
+    },
+    {
+      "path": "payload/core/Mods/NativeMods/UE4SS/Mods/PalCraft/state_writer.lua",
+      "bytes": 856,
+      "sha256": "53851c3a2c584150a8ad13e23cf980e48e49b9f3e4d60b04c769ab056bcc113e"
+    },
+    {
+      "path": "payload/core/Mods/NativeMods/UE4SS/Mods/PalCraft/steve_motion.lua",
+      "bytes": 5470,
+      "sha256": "5fb857bc9ed0aec61956342a3b0079e7e22126009d0776331330d63d2a78200b"
+    },
+    {
+      "path": "payload/core/Mods/NativeMods/UE4SS/Mods/PalCraft/steve_skin.lua",
+      "bytes": 3620,
+      "sha256": "c164a5c7eaa2f82e9f3492783e9ba2821a4731362ab964a581c0f98a208b20e6"
+    },
+    {
+      "path": "payload/core/Mods/NativeMods/UE4SS/Mods/PalCraft/strings104.lua",
+      "bytes": 261,
+      "sha256": "635c916d945361a103a12f8c0075bb2d80612dc5b66354e71f2ccc3cc097ac29"
+    },
+    {
+      "path": "payload/core/Mods/NativeMods/UE4SS/Mods/PalCraft/strings107.lua",
+      "bytes": 261,
+      "sha256": "8615189514102c41a00fa5afd4d09f7d720f32709d0a2f963735fbef90616d8a"
+    },
+    {
+      "path": "payload/core/Mods/NativeMods/UE4SS/Mods/PalCraft/strings57.lua",
+      "bytes": 260,
+      "sha256": "f6cea6723a98e9284b18ded1f13485fe76e86b3842857aace43be88c5fdc5874"
+    },
+    {
+      "path": "payload/core/Mods/NativeMods/UE4SS/Mods/PalCraft/strings67.lua",
+      "bytes": 260,
+      "sha256": "cf58a8411e288e4650b2dd2a354e188cdbc658a4fb7708a5f85a308addfe01f3"
+    },
+    {
+      "path": "payload/core/Mods/NativeMods/UE4SS/Mods/PalCraft/strings70.lua",
+      "bytes": 260,
+      "sha256": "22a1418ec3c86b2db213c9440359e4214765e2f286c059fdb529b8a7bf7ed092"
+    },
+    {
+      "path": "payload/core/Mods/NativeMods/UE4SS/Mods/PalCraft/strings71.lua",
+      "bytes": 260,
+      "sha256": "9dfe7a6c73119e4702804ac98cffdd38b7b2a9163b548694ec07a474b9c36394"
+    },
+    {
+      "path": "payload/core/Mods/NativeMods/UE4SS/Mods/PalCraft/strings76.lua",
+      "bytes": 260,
+      "sha256": "a2c591eb67d1cd9cd706d750f5caf172877aebf69d3869ef4409893d623f5b7f"
+    },
+    {
+      "path": "payload/core/Mods/NativeMods/UE4SS/Mods/PalCraft/strings88.lua",
+      "bytes": 260,
+      "sha256": "53d0904976c8ca1741b5435219c6f24219bdbeab16a20450f5fceb9fd986d779"
+    },
+    {
+      "path": "payload/core/Mods/NativeMods/UE4SS/Mods/PalCraft/strings89.lua",
+      "bytes": 260,
+      "sha256": "379be8dfe8f2be5c12de9c0590361b5f7f185813d9f7c28bad9791a00919759a"
+    },
+    {
+      "path": "payload/core/Mods/NativeMods/UE4SS/Mods/PalCraft/stringsA.lua",
+      "bytes": 259,
+      "sha256": "36f4c6395e3ae2f624bafae03881ec80e9d89d012eb3d70752a6af9bb9893c56"
+    },
+    {
+      "path": "payload/core/Mods/NativeMods/UE4SS/Mods/PalCraft/stringsCM.lua",
+      "bytes": 2740,
+      "sha256": "3342bc3b6972a395aca3fb835ab98a0191a27fb3a98c994d503c11f6151d80bc"
+    },
+    {
+      "path": "payload/core/Mods/NativeMods/UE4SS/Mods/PalCraft/stringsL10n.lua",
+      "bytes": 5960,
+      "sha256": "0bb6c84a0f84d8148c3a4a451d1ebf0578638f6953d6c2a8890a3af620117f3f"
+    },
+    {
+      "path": "payload/core/Mods/NativeMods/UE4SS/Mods/PalCraft/tex_runtime.lua",
+      "bytes": 10362,
+      "sha256": "a044bbf13a2d0daf9056533d6cf8efb4ffed3756e37b2559c9f7bb0e2dd34bc6"
+    },
+    {
+      "path": "payload/core/Mods/NativeMods/UE4SS/Mods/PalCraft/tex_runtime_data.lua",
+      "bytes": 995043,
+      "sha256": "010c3c05fbacea53517f479a24da85beffe05e10a4a7fa432a6092b233579a53"
+    },
+    {
+      "path": "payload/core/Mods/NativeMods/UE4SS/Mods/PalCraft/timers.lua",
+      "bytes": 19440,
+      "sha256": "23c45330533efda456d6f6ad88351bbb83dee4799610b4a05df2642362d5bede"
+    },
+    {
+      "path": "payload/core/Mods/NativeMods/UE4SS/Mods/PalCraft/ui67_rules.lua",
+      "bytes": 2643,
+      "sha256": "5270839d03244f48011558fc1875d11f12412f859edeea276a6091c441fcd5a1"
+    },
+    {
+      "path": "payload/core/Mods/NativeMods/UE4SS/Mods/PalCraft/ui67_view.lua",
+      "bytes": 2892,
+      "sha256": "7e4739f60622775ad245ddbac832efd5e63bea0e298208ce8948fdae89fe1428"
+    },
+    {
+      "path": "payload/core/Mods/NativeMods/UE4SS/Mods/PalCraft/vanilla_pose_compiled_x4.lua",
+      "bytes": 242192,
+      "sha256": "136c10f3baed80065a77dafcf663465b7b72a11aba75d79e1a97e0a42d7c9da4"
+    },
+    {
+      "path": "payload/core/Mods/NativeMods/UE4SS/Mods/PalCraft/vanilla_pose_program_x4.lua",
+      "bytes": 788223,
+      "sha256": "8768039f14ad9ffeed7d3f26e1144f39b56637b6bf3733f6f666a0d54a6940bd"
+    },
+    {
+      "path": "payload/core/Mods/NativeMods/UE4SS/Mods/PalCraft/vanilla_pose_x4.lua",
+      "bytes": 10728,
+      "sha256": "58df7cce35afc7ef972a9e26c3411cb3a4c96e6f911c43fef7b01718e76000ff"
+    },
+    {
+      "path": "payload/core/Mods/NativeMods/UE4SS/Mods/PalCraft/world_identityQ3.lua",
+      "bytes": 1931,
+      "sha256": "678eb413254909f3ca8f72d1d309fc96d56dd2e99f0536d1af0722bbac173eb5"
+    },
+    {
+      "path": "payload/core/Mods/NativeMods/UE4SS/Mods/PalCraft/world_mode.lua",
+      "bytes": 323,
+      "sha256": "a4e501469f0b45ff5642c689c28aac4e789a9f5169f9408f7b23192b0c408cf7"
+    },
+    {
+      "path": "payload/core/Mods/NativeMods/UE4SS/Mods/PalCraft/world_scope.lua",
+      "bytes": 3395,
+      "sha256": "1421d3b5b5fc01ddf28fcd963ce274e565c86f2c84b5cb3062a51f64173b76cf"
+    },
+    {
+      "path": "payload/core/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Blocks/items/dirt.json",
+      "bytes": 230418,
+      "sha256": "5aeb0515e20d72bf6d29bf16b90679eb80ce07a26175a763f79e635f30ccec8a"
+    },
+    {
+      "path": "payload/core/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Blocks/items/enchant29.json",
+      "bytes": 1751,
+      "sha256": "2e85938eb60eb61d23fba39a242618de4589fcd0cae1a48fde9b9f1f8e8499cc"
+    },
+    {
+      "path": "payload/core/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Blocks/items/island_life.json",
+      "bytes": 855,
+      "sha256": "7f8515da664634d916c2613e6c5a1812c2bae77ed33b11bfce6f6eec181b998f"
+    },
+    {
+      "path": "payload/core/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Blocks/items/items_104.json",
+      "bytes": 1632,
+      "sha256": "198ad889eccb5eeb3756a031c585979aed0b71842120b0f981e32b8acc904dcd"
+    },
+    {
+      "path": "payload/core/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Blocks/items/items_107.json",
+      "bytes": 1753,
+      "sha256": "022f32e4199f8a94167c7c0ae332e9579e2b5593f277cd787a75c37c45e1c199"
+    },
+    {
+      "path": "payload/core/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Blocks/items/items_23.json",
+      "bytes": 11927,
+      "sha256": "19dd508791104cccf0f7143e0cff63920659b51f6705165cbe336066247f58cd"
+    },
+    {
+      "path": "payload/core/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Blocks/items/items_25.json",
+      "bytes": 321,
+      "sha256": "8817ecfbbea1878c5c2f2aacb171687ff7994ea1b7a4b0c76acb55e011fa2161"
+    },
+    {
+      "path": "payload/core/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Blocks/items/items_41.json",
+      "bytes": 927,
+      "sha256": "c86744aac66b759be95a63bc99b93922b6d15b067015830892a53a7d05bcf843"
+    },
+    {
+      "path": "payload/core/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Blocks/items/items_70.json",
+      "bytes": 21737,
+      "sha256": "be57b4e256f1a3fc7b0b7cf13460fb428403c52c1ec2a4221e832062e4ccdd62"
+    },
+    {
+      "path": "payload/core/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Blocks/items/items_88.json",
+      "bytes": 4126,
+      "sha256": "ed20b500228adca4cde968e7678a0b8d15baacf77624e5bef4afb820a3222464"
+    },
+    {
+      "path": "payload/core/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Blocks/items/items_89.json",
+      "bytes": 1986,
+      "sha256": "3ce4371d14531e1867d6b5f4668ea6f972bc2ef7768417cce698b9c7c2e40f4b"
+    },
+    {
+      "path": "payload/core/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Blocks/items/items_A.json",
+      "bytes": 361,
+      "sha256": "26941b88b583dfc7916c1b5a8ae268e9cd481ab5f7efaca2caafd29b404c59e2"
+    },
+    {
+      "path": "payload/core/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Blocks/items/phase_b.json",
+      "bytes": 82000,
+      "sha256": "addf4e241c2d7b30c18fb9d9c28ae8e6a74611a58a6f7c44ef5b5a514c99f853"
+    },
+    {
+      "path": "payload/core/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Blocks/items/raid31.json",
+      "bytes": 2167,
+      "sha256": "62aecba994e5f2b1f9659cc99c7a8702d9e2596010c40111c9a3e58364962af7"
+    },
+    {
+      "path": "payload/core/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Blocks/raw/arrow_conversion.json",
+      "bytes": 276,
+      "sha256": "0b7be52acd3a28d68ba84cd3cee4b20f9412bbff82d2f08bdd6f5e8cd0d8c9f4"
+    },
+    {
+      "path": "payload/core/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Blocks/raw/enchant29.json",
+      "bytes": 4758,
+      "sha256": "3394ed047ff1f37a83cef8f60a44b6227fbacb5735dca66fcb750ebf9471d656"
+    },
+    {
+      "path": "payload/core/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Blocks/raw/raid31.json",
+      "bytes": 21597,
+      "sha256": "4dc3c7c3f30b399b6a2010411a4e0e54d2b89c9177c5a29de6299d6a8d25773a"
+    },
+    {
+      "path": "payload/core/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Blocks/translations/en/enchant29.json",
+      "bytes": 858,
+      "sha256": "70075425cb3e597adc4c481c22cfbcd7e72eaf18fe361f89d087108477021cab"
+    },
+    {
+      "path": "payload/core/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Blocks/translations/en/island_life.json",
+      "bytes": 223,
+      "sha256": "64e2e7f63425d0f94dc6b62dc6d35d513a80ee37b93cbb906c6fce4cd173459a"
+    },
+    {
+      "path": "payload/core/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Blocks/translations/en/native-islands.json",
+      "bytes": 221,
+      "sha256": "5e324d9a741c4d0ffab7cf34e0e1df58899bf55abea2c356276c60f10357e221"
+    },
+    {
+      "path": "payload/core/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Blocks/translations/en/raid31.json",
+      "bytes": 1010,
+      "sha256": "0e2b5b115372a463b8a4ac1b815142f1acddfcba05aa13874231279854bfbd7c"
+    },
+    {
+      "path": "payload/core/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Blocks/translations/ko/enchant29.json",
+      "bytes": 881,
+      "sha256": "8c261199f563a5e6dc74d6548ed150b6b12bc163ffa9c9b4cf1cb1005e978c08"
+    },
+    {
+      "path": "payload/core/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Blocks/translations/ko/island_life.json",
+      "bytes": 269,
+      "sha256": "184261123e0d735dabb1287053e5702ffb1f9f63ca79ad512769b2fee9b1cbd5"
+    },
+    {
+      "path": "payload/core/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Blocks/translations/ko/native-islands.json",
+      "bytes": 207,
+      "sha256": "d8bfa0958f72f21f4e54dac78404a45962dfcf71032fd0c98f63dd9d7b19d05b"
+    },
+    {
+      "path": "payload/core/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Blocks/translations/ko/raid31.json",
+      "bytes": 1026,
+      "sha256": "a73e95aaadca353732d43e8b291bfb10a0ff1d8ba8a75e6054a365d7dbf53279"
+    },
+    {
+      "path": "payload/core/Pal/Content/Paks/~mods/PalCraft/pakchunk19992-steve-runtime-assets_P.pak",
+      "bytes": 624630,
+      "sha256": "8e4a7638f3327d3deebfbecca8ea72dc6a48fdd49e70ce8c7d8e1edac23ce586"
+    },
+    {
+      "path": "payload/core/Pal/Content/Paks/~mods/PalCraft/pakchunk19993-minecraft-blocks_P.pak",
+      "bytes": 141543435,
+      "sha256": "5f9fbbe1fcc6f3af485d4352edb3e291ce0e7cb0cc2369213a37ab977ca4a86c"
+    },
+    {
+      "path": "payload/core/Pal/Content/Paks/~mods/PalCraft/pakchunk19995-minecraft-polish_P.pak",
+      "bytes": 107100,
+      "sha256": "65655ab6bcff240ba8c5ff9ebb1f4f5781a336ff32672550dbb8a75f98c97f48"
+    },
+    {
+      "path": "payload/core/Pal/Content/Paks/~mods/PalCraft/pakchunk20000-minecraft-alex_P.pak",
+      "bytes": 250008,
+      "sha256": "eb94ade5ea7ccb3e76d7f29b0b87dba6c58067d7ceb5a2d038acf710e59f9d0c"
+    },
+    {
+      "path": "payload/core/Pal/Content/Paks/~mods/PalCraft/pakchunk20001-minecraft-alex55-Actor_P.pak",
+      "bytes": 3157,
+      "sha256": "06e421b10139800f283cf03b961923a434b2d40e40912391f19633e626d812f6"
+    },
+    {
+      "path": "payload/core/Pal/Content/Paks/~mods/PalCraft/pakchunk20001-minecraft-alex55-Character_P.pak",
+      "bytes": 4351,
+      "sha256": "c15f857af11668ee77e9d6a26548fcee2e9781205a5a50ee1fd7aabb2b96bf62"
+    },
+    {
+      "path": "payload/core/Pal/Content/Paks/~mods/PalCraft/pakchunk20071-minecraft-task70_P.pak",
+      "bytes": 15005317,
+      "sha256": "e2f03906a089a3b36409192788324d01973bf52f5806e762ece69b036a694fcc"
+    },
+    {
+      "path": "payload/core/Pal/Content/Paks/~mods/PalCraft/pakchunk20072-minecraft-task71_P.pak",
+      "bytes": 2002430,
+      "sha256": "c94db07a07a759697be949ad3a3dcde208026f79a27583a06f0482c84b821bd3"
+    },
+    {
+      "path": "payload/core/Pal/Content/Paks/~mods/PalCraft/pakchunk20103-parrot_P.pak",
+      "bytes": 216641,
+      "sha256": "fe2e09471c86784548e58905d94cdb32c93d60d2eefcddfb07bcb6a2f4835cc0"
+    },
+    {
+      "path": "payload/core/Pal/Content/Paks/~mods/PalCraft/pakchunk20120-saddle_P.pak",
+      "bytes": 2856,
+      "sha256": "45bc9fa07516335c47a4b913e77a7778763aaf941ae21b0531cb06bb066ca463"
+    },
+    {
+      "path": "payload/core/Pal/Content/Paks/~mods/PalCraft/pakchunk20127-taskD2-egg_P.pak",
+      "bytes": 46341,
+      "sha256": "0b1cf74d58c9750c1c9a13653c8833f5edee7acbb68aebce9fa7b5831dd567b2"
+    },
+    {
+      "path": "payload/core/Pal/Content/Paks/~mods/PalCraft/pakchunk20141-MinecraftPolishJ_P.pak",
+      "bytes": 3585872,
+      "sha256": "1061950e08b6f3d4a959862b13dbdd284d9b68e11b2e7b824e9d503e45930b64"
+    },
+    {
+      "path": "payload/core/Pal/Content/Paks/~mods/PalCraft/pakchunk20142-MinecraftFinishK_P.pak",
+      "bytes": 7126223,
+      "sha256": "92cd19042656e2411798ed44120d880da86cb2dd6f704390b91c9d9e66961a39"
+    },
+    {
+      "path": "payload/core/Pal/Content/Paks/~mods/PalCraft/pakchunk20208-MinecraftBugfixM_P.pak",
+      "bytes": 1322318,
+      "sha256": "a4bbe34d953d5501726040ee0b1e4babb31d537f09d78db77ce6edfa05efb95e"
+    },
+    {
+      "path": "payload/core/Pal/Content/Paks/~mods/PalCraft/pakchunk20209-MinecraftPolishN_P.pak",
+      "bytes": 806750,
+      "sha256": "1901c030c519c621d6fc7e468f688981a0dc88f76e332836a06583ea54c3279e"
+    },
+    {
+      "path": "payload/core/Pal/Content/Paks/~mods/PalCraft/pakchunk29980-palcraft-shared-dependencies_P.pak",
+      "bytes": 57188184,
+      "sha256": "8a78dff4e158594ba4a74be21270cf319c8addcc0e938bf20d9b1d92541e360c"
+    },
+    {
+      "path": "payload/core/Pal/Content/Paks/~mods/PalCraft/pakchunk29987-palcraft-portraits_P.pak",
+      "bytes": 3685573,
+      "sha256": "9e3fc042c3473526086f7a9b5920e4b3ad9b251c8f554d166645621910924b99"
+    },
+    {
+      "path": "payload/core/Pal/Content/Paks/~mods/PalCraft/pakchunk29989-palcraft-enchant_P.pak",
+      "bytes": 4372,
+      "sha256": "466042cc3ac8dd3c350627bcdba44db8585a57d74940a36b05f020906cdf3767"
+    },
+    {
+      "path": "payload/core/Pal/Content/Paks/~mods/PalCraft/pakchunk30010-palcraft-audio-core_P.pak",
+      "bytes": 661730,
+      "sha256": "54d17429e596d04e2b4bff1f3b16f2ab1be887962db9053fb0337032c75fd060"
+    },
+    {
+      "path": "payload/core/Pal/Content/Paks/~mods/PalCraft/pakchunk30034-palcraft-lighting_P.pak",
+      "bytes": 4181079,
+      "sha256": "65ea4611900a5826cfc6fbe5e2364e213579c239ff615d1940a785cf15b40b9d"
+    },
+    {
+      "path": "payload/core/Pal/Content/Paks/~mods/PalCraft/pakchunk30035-palcraft-overworld_P.pak",
+      "bytes": 3408741,
+      "sha256": "d639a8c6545ae74de7c44f9182f9b9c62b23b414b945c6c88158a3d3936dca1b"
+    },
+    {
+      "path": "payload/hud_skins/Mods/NativeMods/UE4SS/Mods/PalCraft/armor30.lua",
+      "bytes": 4799,
+      "sha256": "3fee31d5f765595b0be3f8c95d5c0f43c9487dff1386ae4682bf8d91450b8002"
+    },
+    {
+      "path": "payload/hud_skins/Mods/NativeMods/UE4SS/Mods/PalCraft/armor_meshes.lua",
+      "bytes": 17160,
+      "sha256": "063d19acfffbd362c174f0d750e4f7074482fcf13541159f037dad10b445108a"
+    },
+    {
+      "path": "payload/hud_skins/Mods/NativeMods/UE4SS/Mods/PalCraft/armor_visuals.lua",
+      "bytes": 9241,
+      "sha256": "cb15304ef79e848690699e410682368b5bec10af4f47c478916d592a6a3a9843"
+    },
+    {
+      "path": "payload/hud_skins/Mods/NativeMods/UE4SS/Mods/PalCraft/attachment108c.lua",
+      "bytes": 1651,
+      "sha256": "bb6ae77f76b381b145a4f6e1f70810a2d32de4497e46cfc93ce96f994f0ee76c"
+    },
+    {
+      "path": "payload/hud_skins/Mods/NativeMods/UE4SS/Mods/PalCraft/base_overview.lua",
+      "bytes": 5992,
+      "sha256": "bd8c764ae7a96c740b1a3654295e5500c352863cfdf50e9469e388096fd9250b"
+    },
+    {
+      "path": "payload/hud_skins/Mods/NativeMods/UE4SS/Mods/PalCraft/beds.lua",
+      "bytes": 14092,
+      "sha256": "b4b1eb9da8b62d947ed64ee01b575bd172b9c1c146a45a353be698b89511c5b1"
+    },
+    {
+      "path": "payload/hud_skins/Mods/NativeMods/UE4SS/Mods/PalCraft/camera_lagT.lua",
+      "bytes": 652,
+      "sha256": "c2cdc33cfb4902a90c1130b667a7f8fbc87745cad82035f8d92307daa2ece9c4"
+    },
+    {
+      "path": "payload/hud_skins/Mods/NativeMods/UE4SS/Mods/PalCraft/capture82.lua",
+      "bytes": 1111,
+      "sha256": "3dc04d2a002e369979c82e46f4750e607acbc8f34f39f61777dda22dbe6b0386"
+    },
+    {
+      "path": "payload/hud_skins/Mods/NativeMods/UE4SS/Mods/PalCraft/catalog_atlas22_data.lua",
+      "bytes": 25003,
+      "sha256": "9022f92f61457855376f64620db8657261df5cd55aa46e106509fbf6e67ff66b"
+    },
+    {
+      "path": "payload/hud_skins/Mods/NativeMods/UE4SS/Mods/PalCraft/character67.lua",
+      "bytes": 9670,
+      "sha256": "0d43f111df9bd64174ed082123ce995f295a508abebbdfb8488cfa689fe318e6"
+    },
+    {
+      "path": "payload/hud_skins/Mods/NativeMods/UE4SS/Mods/PalCraft/container_layouts.lua",
+      "bytes": 29577,
+      "sha256": "49a82afe4d585f1df636b14281703763e64e5c21fc9767d43724e8623c4ec188"
+    },
+    {
+      "path": "payload/hud_skins/Mods/NativeMods/UE4SS/Mods/PalCraft/controls68.lua",
+      "bytes": 14879,
+      "sha256": "b1669371827a1527f649f280f988b625c74b45e0ea5dde536a3935e51262c55f"
+    },
+    {
+      "path": "payload/hud_skins/Mods/NativeMods/UE4SS/Mods/PalCraft/cover_release78.lua",
+      "bytes": 326,
+      "sha256": "706b67704f2cfef3b85eb695af276eabedb0d39fd1e7664743050642709bb7b3"
+    },
+    {
+      "path": "payload/hud_skins/Mods/NativeMods/UE4SS/Mods/PalCraft/crafting.lua",
+      "bytes": 4112,
+      "sha256": "9e9f59b7cc009c02a465f5e363333385f1b6bf49f0a55db94c74f7a4dc7b24e9"
+    },
+    {
+      "path": "payload/hud_skins/Mods/NativeMods/UE4SS/Mods/PalCraft/creative_catalog.lua",
+      "bytes": 13297,
+      "sha256": "b05747663db325dfa2521fb9edaf707808ae99335b5f2be8f0f2a3a4bfbda748"
+    },
+    {
+      "path": "payload/hud_skins/Mods/NativeMods/UE4SS/Mods/PalCraft/creative_layout.lua",
+      "bytes": 2323,
+      "sha256": "596b4839286b3fd94d10d7f4223b64d9ff2b24ae62aaf5a8b27c32d998bd287b"
+    },
+    {
+      "path": "payload/hud_skins/Mods/NativeMods/UE4SS/Mods/PalCraft/creative_mode.lua",
+      "bytes": 8739,
+      "sha256": "e6fc554795a8f03b1cd4bfc7012079d2c73e02cbbe74841b9b23643ba5d96725"
+    },
+    {
+      "path": "payload/hud_skins/Mods/NativeMods/UE4SS/Mods/PalCraft/creative_ui.lua",
+      "bytes": 5498,
+      "sha256": "9db0626e4e24d172b2ffe444f552168423cf87028cdbfb4298ed5b40921d7f5a"
+    },
+    {
+      "path": "payload/hud_skins/Mods/NativeMods/UE4SS/Mods/PalCraft/cursorG.lua",
+      "bytes": 14584,
+      "sha256": "f4dfc46a8f271e1ef90b47aeb53d99ec515b3dc23555ee31ec0e32bb88ea3d5e"
+    },
+    {
+      "path": "payload/hud_skins/Mods/NativeMods/UE4SS/Mods/PalCraft/death_screen.lua",
+      "bytes": 4767,
+      "sha256": "fceb8c04f52891ac9bcf45de482dea92df9a98b9e2f2a69d14953e89b7bcd03d"
+    },
+    {
+      "path": "payload/hud_skins/Mods/NativeMods/UE4SS/Mods/PalCraft/decor70.lua",
+      "bytes": 10578,
+      "sha256": "c2bb1ad26226fe210db0c849bd8e8d1835e839713160fb82d5d3d1d2e3ae59f5"
+    },
+    {
+      "path": "payload/hud_skins/Mods/NativeMods/UE4SS/Mods/PalCraft/dx_guard68.lua",
+      "bytes": 600,
+      "sha256": "0c2b30a0b857276165f3146e7046674d84f6bc6ca384895048688c46587c4018"
+    },
+    {
+      "path": "payload/hud_skins/Mods/NativeMods/UE4SS/Mods/PalCraft/elytra104.lua",
+      "bytes": 7069,
+      "sha256": "ffb2fd48f7538d6f4cddc8d82226da5c8310a791059538387d4b5343fa6ac34a"
+    },
+    {
+      "path": "payload/hud_skins/Mods/NativeMods/UE4SS/Mods/PalCraft/enchant29.lua",
+      "bytes": 5216,
+      "sha256": "0628ee3566c3af5d228d1f5495bf15acd3bd0e23f901736fdc08153735f3926d"
+    },
+    {
+      "path": "payload/hud_skins/Mods/NativeMods/UE4SS/Mods/PalCraft/enchant_ui29.lua",
+      "bytes": 2769,
+      "sha256": "6ea389f0269e267fefd139e282f5b767fe0dd6321bc6dd2c3aefce1335ff5d48"
+    },
+    {
+      "path": "payload/hud_skins/Mods/NativeMods/UE4SS/Mods/PalCraft/ender_pearl.lua",
+      "bytes": 6986,
+      "sha256": "4b1c15b36afdeab5231dba893ee3431ada313de86e07595e5e35b9014bdb76b7"
+    },
+    {
+      "path": "payload/hud_skins/Mods/NativeMods/UE4SS/Mods/PalCraft/ending71.lua",
+      "bytes": 19288,
+      "sha256": "a56148639cbf85997b4fe8715028956c06210427726a812ebdddf29fc16fc8b8"
+    },
+    {
+      "path": "payload/hud_skins/Mods/NativeMods/UE4SS/Mods/PalCraft/entry_hold.lua",
+      "bytes": 3323,
+      "sha256": "d0d531b0064470cccdd715092d9cd1aee5732761fcf1a0dd81d685ba43a48c1a"
+    },
+    {
+      "path": "payload/hud_skins/Mods/NativeMods/UE4SS/Mods/PalCraft/equipment_viewQ3.lua",
+      "bytes": 2473,
+      "sha256": "36384e09b0829c6267256bb144bcbae5422c012c403c540d547bac22159c38e1"
+    },
+    {
+      "path": "payload/hud_skins/Mods/NativeMods/UE4SS/Mods/PalCraft/font53.lua",
+      "bytes": 1647,
+      "sha256": "6c4ff040b0f97570b0c436d9a5a64df1cb7ed1106f7eac3d33e7e3849984dd4e"
+    },
+    {
+      "path": "payload/hud_skins/Mods/NativeMods/UE4SS/Mods/PalCraft/font53_metrics.lua",
+      "bytes": 265,
+      "sha256": "a425a28f3a5aad46dea61325af36aeaa9e9d505d122a367297d120383e9e1695"
+    },
+    {
+      "path": "payload/hud_skins/Mods/NativeMods/UE4SS/Mods/PalCraft/front_endG.lua",
+      "bytes": 2610,
+      "sha256": "4d66b9f08cf2789907be4e0a95ee68294402101cf3f5a0ed89fd9495ba04e104"
+    },
+    {
+      "path": "payload/hud_skins/Mods/NativeMods/UE4SS/Mods/PalCraft/gui_layouts.lua",
+      "bytes": 269691,
+      "sha256": "ec2b0fca5111c38ffe09af938ae6ee2fd080642bdb8acc5c37207e92568d2ce2"
+    },
+    {
+      "path": "payload/hud_skins/Mods/NativeMods/UE4SS/Mods/PalCraft/held66.lua",
+      "bytes": 8524,
+      "sha256": "c51e02d32ab13d1798390d8710c22f58740d2cc31fdb423977b0d25d5c607c36"
+    },
+    {
+      "path": "payload/hud_skins/Mods/NativeMods/UE4SS/Mods/PalCraft/input_layout.lua",
+      "bytes": 7785,
+      "sha256": "304efe28f436b113fd296932df78468cf1e9fd5ef43cc2cc105482a51cf545a7"
+    },
+    {
+      "path": "payload/hud_skins/Mods/NativeMods/UE4SS/Mods/PalCraft/inventory_layout.lua",
+      "bytes": 13860,
+      "sha256": "b942dd69035787cee36a5488738ddc9697648f187f036bfaad772bca4c67a1a2"
+    },
+    {
+      "path": "payload/hud_skins/Mods/NativeMods/UE4SS/Mods/PalCraft/inventory_previewM.lua",
+      "bytes": 1633,
+      "sha256": "65c86e7efb93b38a8a28650ac3234d8d8a22457140905ff3c9a1c3b1bcbf6a63"
+    },
+    {
+      "path": "payload/hud_skins/Mods/NativeMods/UE4SS/Mods/PalCraft/loading_cover.lua",
+      "bytes": 7844,
+      "sha256": "d97eabe319ca3ef8273b5d0907a1f685dc8ac70d0c2a51ba2af9d085bfcd1bd3"
+    },
+    {
+      "path": "payload/hud_skins/Mods/NativeMods/UE4SS/Mods/PalCraft/mechanics.lua",
+      "bytes": 21410,
+      "sha256": "04de36ccc941d56f82b808a362121f59be78c95dbcc4937662fafa8a882d8f9a"
+    },
+    {
+      "path": "payload/hud_skins/Mods/NativeMods/UE4SS/Mods/PalCraft/menu_input.lua",
+      "bytes": 8788,
+      "sha256": "f11ab9b18699c86eac1efd1fe3f26808a837707eba5c40e2f472514b99980c07"
+    },
+    {
+      "path": "payload/hud_skins/Mods/NativeMods/UE4SS/Mods/PalCraft/mount76.lua",
+      "bytes": 11384,
+      "sha256": "2a0e7dc1dcd19239b516f1d505ff64a12ef30b2febd431d2f481b3b56f769344"
+    },
+    {
+      "path": "payload/hud_skins/Mods/NativeMods/UE4SS/Mods/PalCraft/mount_camera102.lua",
+      "bytes": 10728,
+      "sha256": "d7ea0369c716fa9066f32fc6ba1bd651977da2d52572a99f2e22250796cccc38"
+    },
+    {
+      "path": "payload/hud_skins/Mods/NativeMods/UE4SS/Mods/PalCraft/native_chest_layout.lua",
+      "bytes": 662,
+      "sha256": "23b9b963547db0f9e35e1f7ed0b74d27077791e91dc5fe9f6bb608e4a79eb1de"
+    },
+    {
+      "path": "payload/hud_skins/Mods/NativeMods/UE4SS/Mods/PalCraft/native_harvestR.lua",
+      "bytes": 9777,
+      "sha256": "20ea8a7ae52c2aa33cdd5a73e2fa0b7acc6f046eb7a651532a4040eda975aede"
+    },
+    {
+      "path": "payload/hud_skins/Mods/NativeMods/UE4SS/Mods/PalCraft/native_icons.lua",
+      "bytes": 263785,
+      "sha256": "6ed0537162942962ab427038a5bd37b74d77080bc05c93dac8f5b59b344cc6af"
+    },
+    {
+      "path": "payload/hud_skins/Mods/NativeMods/UE4SS/Mods/PalCraft/native_inputG4.lua",
+      "bytes": 1768,
+      "sha256": "4d4c8b8b24369ab87c716775ddb3099d4e63882b43ccaec78dd558574afcbdb0"
+    },
+    {
+      "path": "payload/hud_skins/Mods/NativeMods/UE4SS/Mods/PalCraft/native_prespawnQ2.lua",
+      "bytes": 1902,
+      "sha256": "9f4289823bf274ab6945f8cbdc59cd27e07c044e76656a5a65b8e581e97ddc14"
+    },
+    {
+      "path": "payload/hud_skins/Mods/NativeMods/UE4SS/Mods/PalCraft/native_travelV.lua",
+      "bytes": 8574,
+      "sha256": "1bb1cf41bee3d243690ef3df927bec596b2bb02137b8a4c935a16926d0d8ba02"
+    },
+    {
+      "path": "payload/hud_skins/Mods/NativeMods/UE4SS/Mods/PalCraft/options.lua",
+      "bytes": 9239,
+      "sha256": "c4beb1635dcb53a73db7b65d230255335eee527d0de6c0b921becb3ad058415f"
+    },
+    {
+      "path": "payload/hud_skins/Mods/NativeMods/UE4SS/Mods/PalCraft/orbitZ1.lua",
+      "bytes": 965,
+      "sha256": "9acc8dc21e2eb808ffd693e03b61c20ee73554685fd56af55381d1eafa765a55"
+    },
+    {
+      "path": "payload/hud_skins/Mods/NativeMods/UE4SS/Mods/PalCraft/particles73.lua",
+      "bytes": 6778,
+      "sha256": "8a18864f2d6d1ffbb37efe21e4dc0f74f1eceb5c2823c692bae05fbbd3a36bda"
+    },
+    {
+      "path": "payload/hud_skins/Mods/NativeMods/UE4SS/Mods/PalCraft/party_panel.lua",
+      "bytes": 6374,
+      "sha256": "2607839d9cbc5a6873baace1e150e8624ed751f99ea91b4c334f2b224fb24f46"
+    },
+    {
+      "path": "payload/hud_skins/Mods/NativeMods/UE4SS/Mods/PalCraft/phase_a.lua",
+      "bytes": 52235,
+      "sha256": "1b05aade9377751b236840d81ba2bee863bc7167408d22b70eb090e04bcc1a59"
+    },
+    {
+      "path": "payload/hud_skins/Mods/NativeMods/UE4SS/Mods/PalCraft/phase_b.lua",
+      "bytes": 101733,
+      "sha256": "8d0e0de0f075836eb465512ab1a25d1baebc2bba7fb3433e73f5368ed97ed926"
+    },
+    {
+      "path": "payload/hud_skins/Mods/NativeMods/UE4SS/Mods/PalCraft/phase_d.lua",
+      "bytes": 76919,
+      "sha256": "44ddaac1a3b4033c2283a32370dfc8dae8dc8d8894f54b5e551d48000fd369ba"
+    },
+    {
+      "path": "payload/hud_skins/Mods/NativeMods/UE4SS/Mods/PalCraft/phase_e.lua",
+      "bytes": 23539,
+      "sha256": "6473d450d1cad44038626b16bfa9d8c5a30f8c041edf599caa9c5b299e8241a6"
+    },
+    {
+      "path": "payload/hud_skins/Mods/NativeMods/UE4SS/Mods/PalCraft/phase_f.lua",
+      "bytes": 34364,
+      "sha256": "698d74679734247bd2eef686ab99c5231f6ce8640b736b5ce0d4d366a5b5f638"
+    },
+    {
+      "path": "payload/hud_skins/Mods/NativeMods/UE4SS/Mods/PalCraft/raid31.lua",
+      "bytes": 9737,
+      "sha256": "9d976c620cf86c3fc05024febf6324a575cd45b971194a31e15a43b411b163b6"
+    },
+    {
+      "path": "payload/hud_skins/Mods/NativeMods/UE4SS/Mods/PalCraft/raid38.lua",
+      "bytes": 87871,
+      "sha256": "476776c07fc655b407f17a48934200aaeec87955ff5f9be19b92eb6a8283fee6"
+    },
+    {
+      "path": "payload/hud_skins/Mods/NativeMods/UE4SS/Mods/PalCraft/raid38_pose.lua",
+      "bytes": 10531,
+      "sha256": "889a1f10c9a4b52bfdbd1f20b8378178fc3300453835896c071833a5f5b1fa8e"
+    },
+    {
+      "path": "payload/hud_skins/Mods/NativeMods/UE4SS/Mods/PalCraft/raid38_rules.lua",
+      "bytes": 14961,
+      "sha256": "a4f9568cb56d4c25cbf8521baa9335172421faf9e84811a2167940e675d73507"
+    },
+    {
+      "path": "payload/hud_skins/Mods/NativeMods/UE4SS/Mods/PalCraft/raid40_catalog.lua",
+      "bytes": 3106,
+      "sha256": "047a9da294a27f6b03e267b6f362b530d30fcf5ca60fcac8ae224608c841e45c"
+    },
+    {
+      "path": "payload/hud_skins/Mods/NativeMods/UE4SS/Mods/PalCraft/raid40_dex.lua",
+      "bytes": 4529,
+      "sha256": "f9f9798d17d642e95d7e382a9aace51c32c77bb63bd9d3ebd8adc04c21a453de"
+    },
+    {
+      "path": "payload/hud_skins/Mods/NativeMods/UE4SS/Mods/PalCraft/raid40_ground.lua",
+      "bytes": 4657,
+      "sha256": "c5e4cef09d1dc791bfaf6e8d09c6656f4df48dfc93e7d6bbbe8d0b37713e3842"
+    },
+    {
+      "path": "payload/hud_skins/Mods/NativeMods/UE4SS/Mods/PalCraft/raid40_intercept.lua",
+      "bytes": 5521,
+      "sha256": "c1cedfcca2a899d90d72ecbcdd4e270b9e97a66dd4ceef380ddd454131f10e4c"
+    },
+    {
+      "path": "payload/hud_skins/Mods/NativeMods/UE4SS/Mods/PalCraft/raid40_motion.lua",
+      "bytes": 4608,
+      "sha256": "59c4dd09eb4a9cb216531a0999345831e0a99b943bf9570063e43191f54f3780"
+    },
+    {
+      "path": "payload/hud_skins/Mods/NativeMods/UE4SS/Mods/PalCraft/raid45_motion.lua",
+      "bytes": 2291,
+      "sha256": "13d23f64c457ce470de81dc87614c2e51ee193556da65ab658f9811e2fe86f64"
+    },
+    {
+      "path": "payload/hud_skins/Mods/NativeMods/UE4SS/Mods/PalCraft/raid47_fx.lua",
+      "bytes": 2688,
+      "sha256": "4da893358ef4232b0a6706f878c2f0b821c9de404a42cad403288222af81d27d"
+    },
+    {
+      "path": "payload/hud_skins/Mods/NativeMods/UE4SS/Mods/PalCraft/raid47_visual.lua",
+      "bytes": 7717,
+      "sha256": "a5ca844c1fb41bbf8ac659e95f8e7a97edc044e5967c8f7e229cb7076e5c10ba"
+    },
+    {
+      "path": "payload/hud_skins/Mods/NativeMods/UE4SS/Mods/PalCraft/raid48_tnt.lua",
+      "bytes": 6714,
+      "sha256": "df3826d38e4ab753d645a0f4d917844c64cc496522f3adb0f94783b3f095ea74"
+    },
+    {
+      "path": "payload/hud_skins/Mods/NativeMods/UE4SS/Mods/PalCraft/raid48_visual.lua",
+      "bytes": 4546,
+      "sha256": "6fbca8d03affc35375f5e7716d0c321ca141a13a9d93051cd17f29c8f56079fa"
+    },
+    {
+      "path": "payload/hud_skins/Mods/NativeMods/UE4SS/Mods/PalCraft/raid72_chat.lua",
+      "bytes": 2925,
+      "sha256": "1b54f94e153c83197bed98411915ec19cd36e0721f2821e89597bce3bec08ace"
+    },
+    {
+      "path": "payload/hud_skins/Mods/NativeMods/UE4SS/Mods/PalCraft/raid72_clones.lua",
+      "bytes": 6680,
+      "sha256": "78838f3625c1f82bc9b75220ec0edc4a043279d88fc7ce345d030716ba94f9fc"
+    },
+    {
+      "path": "payload/hud_skins/Mods/NativeMods/UE4SS/Mods/PalCraft/raid72_dark.lua",
+      "bytes": 9757,
+      "sha256": "408eff4377d91ce3f95462cee20cdd556ce4da9dc77dbb5d9730fa566a69d04c"
+    },
+    {
+      "path": "payload/hud_skins/Mods/NativeMods/UE4SS/Mods/PalCraft/raid72_gauge.lua",
+      "bytes": 2109,
+      "sha256": "ac3c527c8c0d09e14dcb1e866b67dd86270fe79034f72fb322b3d0a719ea2bcc"
+    },
+    {
+      "path": "payload/hud_skins/Mods/NativeMods/UE4SS/Mods/PalCraft/raid72_hotbar.lua",
+      "bytes": 794,
+      "sha256": "49504e796f41092e1faa8aa95d4cce406540b4fa72cf30196345384e1d57991d"
+    },
+    {
+      "path": "payload/hud_skins/Mods/NativeMods/UE4SS/Mods/PalCraft/raid72_pause.lua",
+      "bytes": 13249,
+      "sha256": "9a9ebbb0c85266804ed7bf90fd4190f415048d8ea606b8335383b6c60dd55c69"
+    },
+    {
+      "path": "payload/hud_skins/Mods/NativeMods/UE4SS/Mods/PalCraft/raid72_pause_recovery.lua",
+      "bytes": 1346,
+      "sha256": "e7c11e6cda61990e6af14f080558f4a57857cd6a1375f91a2a836b2884b439ba"
+    },
+    {
+      "path": "payload/hud_skins/Mods/NativeMods/UE4SS/Mods/PalCraft/raid72_phantom_adapter.lua",
+      "bytes": 25787,
+      "sha256": "12ff43102e6035809fac13e563977775f765999716e4dc01158ff8c3b4dbe63c"
+    },
+    {
+      "path": "payload/hud_skins/Mods/NativeMods/UE4SS/Mods/PalCraft/raid72_phantom_controller.lua",
+      "bytes": 6357,
+      "sha256": "153c88d063e65a1f00da373d0621db65199fe753423faad43bb410712ddf1e04"
+    },
+    {
+      "path": "payload/hud_skins/Mods/NativeMods/UE4SS/Mods/PalCraft/raid72_phantom_rules.lua",
+      "bytes": 3839,
+      "sha256": "8312731f756b0deb7c19f32fbe5e128b84e8bccbf683d11a5e04758167ce2889"
+    },
+    {
+      "path": "payload/hud_skins/Mods/NativeMods/UE4SS/Mods/PalCraft/raid72_summon_rules.lua",
+      "bytes": 1677,
+      "sha256": "5b6a52cdd7063778b465bfc2bec2738f6300a9ef39615975fe19a9abee5741a9"
+    },
+    {
+      "path": "payload/hud_skins/Mods/NativeMods/UE4SS/Mods/PalCraft/raid_anomaly.lua",
+      "bytes": 10962,
+      "sha256": "5bc0c5ff4bc9aea15152997f17e1ebeb90fc2fe85409c195caf5b82d64481fe5"
+    },
+    {
+      "path": "payload/hud_skins/Mods/NativeMods/UE4SS/Mods/PalCraft/raid_anomaly_hud.lua",
+      "bytes": 15035,
+      "sha256": "05e4d631102452aaf1b10b9f919aadb6eb174d499699e5805d6f30b20594b132"
+    },
+    {
+      "path": "payload/hud_skins/Mods/NativeMods/UE4SS/Mods/PalCraft/raid_capture.lua",
+      "bytes": 12340,
+      "sha256": "938bebde4867cf784c0943bb92d443aba0eb24f65b5d34f4a3653f3ec97620fd"
+    },
+    {
+      "path": "payload/hud_skins/Mods/NativeMods/UE4SS/Mods/PalCraft/raid_greatsword.lua",
+      "bytes": 3698,
+      "sha256": "b470ff7010c9f2fbad6ddef31c3772e98d124b2a2961988539ba515218d95afb"
+    },
+    {
+      "path": "payload/hud_skins/Mods/NativeMods/UE4SS/Mods/PalCraft/recipe_book.lua",
+      "bytes": 2760,
+      "sha256": "76840cd3f778bf3eb28629c45c093d10180ac40ecf97e61a221c38925217a10b"
+    },
+    {
+      "path": "payload/hud_skins/Mods/NativeMods/UE4SS/Mods/PalCraft/recipes.lua",
+      "bytes": 258,
+      "sha256": "f95fc67d79d615e3dbd1f7488db2a55d8163abfb20c23ec87df09a21209624a9"
+    },
+    {
+      "path": "payload/hud_skins/Mods/NativeMods/UE4SS/Mods/PalCraft/recipes104.lua",
+      "bytes": 261,
+      "sha256": "8aa556daab36f59b7b1c2d3cb40cf18a71d88b13d9efbac174f23aac92ef7176"
+    },
+    {
+      "path": "payload/hud_skins/Mods/NativeMods/UE4SS/Mods/PalCraft/recipes70.lua",
+      "bytes": 260,
+      "sha256": "b12793d18481f58423f0c69433bbce8d8d3130c6892194a2edbf1448d14e5e8b"
+    },
+    {
+      "path": "payload/hud_skins/Mods/NativeMods/UE4SS/Mods/PalCraft/recipesA.lua",
+      "bytes": 259,
+      "sha256": "8527eafd48f1f85e4a6ac5a856f3ab549796dd8f78dab1452b1f5b6adb947f3e"
+    },
+    {
+      "path": "payload/hud_skins/Mods/NativeMods/UE4SS/Mods/PalCraft/resources.lua",
+      "bytes": 9750,
+      "sha256": "f3042423de8eae0c599ce2168a36964796c051b2aee2e19f516670de523d71c7"
+    },
+    {
+      "path": "payload/hud_skins/Mods/NativeMods/UE4SS/Mods/PalCraft/rewards29.lua",
+      "bytes": 3936,
+      "sha256": "0c04cf766fda426b5aebc7e3f3ec13514e123f98aca260fcdea10c4110399f1f"
+    },
+    {
+      "path": "payload/hud_skins/Mods/NativeMods/UE4SS/Mods/PalCraft/screens67.lua",
+      "bytes": 54608,
+      "sha256": "bf63aca7e5d5452ce1d07009ad3cf7f60e9eea67bfef4e9d364e546ab598d56d"
+    },
+    {
+      "path": "payload/hud_skins/Mods/NativeMods/UE4SS/Mods/PalCraft/shield31.lua",
+      "bytes": 5020,
+      "sha256": "b06a4cf05507c5f0dc4743ecca91e2137004769014942f8a2aee1b56156b7adb"
+    },
+    {
+      "path": "payload/hud_skins/Mods/NativeMods/UE4SS/Mods/PalCraft/skin_portraitZ1.lua",
+      "bytes": 971,
+      "sha256": "8cc22eda2950846bb8fbe57dea8b4d3be050fe0e0dee2e1456211b8089e40cf8"
+    },
+    {
+      "path": "payload/hud_skins/Mods/NativeMods/UE4SS/Mods/PalCraft/skin_preview71.lua",
+      "bytes": 2755,
+      "sha256": "52694b477699ae907894175740a313dd8aaf558de70c4da6611d86ca5c8e90d2"
+    },
+    {
+      "path": "payload/hud_skins/Mods/NativeMods/UE4SS/Mods/PalCraft/skins71.lua",
+      "bytes": 5185,
+      "sha256": "8a5edc351ec2dea10b2d273bf0a1baa632d49eba45eba8feee6ecf63bd0855c0"
+    },
+    {
+      "path": "payload/hud_skins/Mods/NativeMods/UE4SS/Mods/PalCraft/skins_ui71.lua",
+      "bytes": 6683,
+      "sha256": "aa89683bc9701e00af8c60cfb6501e3c44ba47a16f7d5d1055bb52786cc9dd74"
+    },
+    {
+      "path": "payload/hud_skins/Mods/NativeMods/UE4SS/Mods/PalCraft/slice_mining_x8.lua",
+      "bytes": 349,
+      "sha256": "60a0d39137b6a3f1d7652c4f9ac5a28948d3f95d5e84844ff80ce4241607527a"
+    },
+    {
+      "path": "payload/hud_skins/Mods/NativeMods/UE4SS/Mods/PalCraft/steve.lua",
+      "bytes": 51116,
+      "sha256": "beb7bc6d4002073d4fcb9bab1ed8237eaf9dc612ff0b796765d0a6b773b37d22"
+    },
+    {
+      "path": "payload/hud_skins/Mods/NativeMods/UE4SS/Mods/PalCraft/steve_math_scratch.lua",
+      "bytes": 1347,
+      "sha256": "5d24d578f2a99e0f4081f4cd4f541b62e523bce9186bfc564e0dabaea0d287ab"
+    },
+    {
+      "path": "payload/hud_skins/Mods/NativeMods/UE4SS/Mods/PalCraft/steve_native_rest.lua",
+      "bytes": 706,
+      "sha256": "b3e818eaa6d9675ea48c6e92327b696ca3ec38d5d9ad385100584c4c466ce8e7"
+    },
+    {
+      "path": "payload/hud_skins/Mods/NativeMods/UE4SS/Mods/PalCraft/steve_pose.lua",
+      "bytes": 17080,
+      "sha256": "88d6d46bb84738dc21bd57885d668037c19338f1590e741a93b13d5057c5445c"
+    },
+    {
+      "path": "payload/hud_skins/Mods/NativeMods/UE4SS/Mods/PalCraft/title_overlay.lua",
+      "bytes": 6179,
+      "sha256": "af866a0cafdc6360022e5bb18a753a7ef99c0b5fcfe6d5b46fbcbae0271b7efd"
+    },
+    {
+      "path": "payload/hud_skins/Mods/NativeMods/UE4SS/Mods/PalCraft/tooltip_placement.lua",
+      "bytes": 1049,
+      "sha256": "d40160b655fb7a8f4e0028c1094300b7ae1c622ec738931277ae58fde163c0c8"
+    },
+    {
+      "path": "payload/hud_skins/Mods/NativeMods/UE4SS/Mods/PalCraft/ui20.lua",
+      "bytes": 35194,
+      "sha256": "5289d5ff1e57a377ae9a9b7c74b594af31935f6ca39c0991d87ef1a31ea502e6"
+    },
+    {
+      "path": "payload/hud_skins/Mods/NativeMods/UE4SS/Mods/PalCraft/ui20_details.lua",
+      "bytes": 15004,
+      "sha256": "fd56cd87ed447165bca501558af9bea40ce36588f8fb5eb16964a659fe66bea4"
+    },
+    {
+      "path": "payload/hud_skins/Mods/NativeMods/UE4SS/Mods/PalCraft/ui46.lua",
+      "bytes": 19160,
+      "sha256": "0cb9183e5e147deb5146760885cd1c4b9190c4971eb4b1b440b12b63ca52c434"
+    },
+    {
+      "path": "payload/hud_skins/Mods/NativeMods/UE4SS/Mods/PalCraft/ui54.lua",
+      "bytes": 12352,
+      "sha256": "e80bbeb579ecfedc9b76c23a65a643d276f5af7c20384d2637d76bc0f77494ba"
+    },
+    {
+      "path": "payload/hud_skins/Mods/NativeMods/UE4SS/Mods/PalCraft/ui57.lua",
+      "bytes": 5461,
+      "sha256": "08f658ad2233b7686ad0e0ef7641c65c2eff9254bd8bbc82b5bd93da0a1410eb"
+    },
+    {
+      "path": "payload/hud_skins/Mods/NativeMods/UE4SS/Mods/PalCraft/ui58.lua",
+      "bytes": 2432,
+      "sha256": "118ffb0bfdd5f5ca978f2a057060d5d60d16ea24819a8f85d9c6a17f6f7aac60"
+    },
+    {
+      "path": "payload/hud_skins/Mods/NativeMods/UE4SS/Mods/PalCraft/ui67.lua",
+      "bytes": 5098,
+      "sha256": "0f0fd6d77a34f9d9b511e3e57f419222817e358e6613348a67b68b0c9fd3f400"
+    },
+    {
+      "path": "payload/hud_skins/Mods/NativeMods/UE4SS/Mods/PalCraft/ui_cache.lua",
+      "bytes": 5338,
+      "sha256": "524f0a52b8d827ff0b6448775db1db37dfe957fcd171ce432bb9b77ce6e7e171"
+    },
+    {
+      "path": "payload/hud_skins/Mods/NativeMods/UE4SS/Mods/PalCraft/ui_design.lua",
+      "bytes": 136263,
+      "sha256": "3967f6a0dc2a1af981eaebea235db8de5355a21353b63272e4cf49d931abe8e2"
+    },
+    {
+      "path": "payload/hud_skins/Mods/NativeMods/UE4SS/Mods/PalCraft/ui_entry.lua",
+      "bytes": 16845,
+      "sha256": "29203613b90d09628d026ae600ff211568bf12fac243ea6a78029e1a6d045603"
+    },
+    {
+      "path": "payload/hud_skins/Mods/NativeMods/UE4SS/Mods/PalCraft/ui_input.lua",
+      "bytes": 9966,
+      "sha256": "1804d8bc3dc876f867813ad799e9d505485c337f36ec0afbb3d4f0eb0f725003"
+    },
+    {
+      "path": "payload/hud_skins/Mods/NativeMods/UE4SS/Mods/PalCraft/ui_kit.lua",
+      "bytes": 23372,
+      "sha256": "299fa4a4f6861a6702e9e539e6864d692a7625302a9e97cf433abd243fe3ebe5"
+    },
+    {
+      "path": "payload/hud_skins/Mods/NativeMods/UE4SS/Mods/PalCraft/ui_preload.lua",
+      "bytes": 2914,
+      "sha256": "8363cce0aedade96142a4b18f66bdeb95fb0fca57cbff395505b1b8cbaa0163f"
+    },
+    {
+      "path": "payload/hud_skins/Mods/NativeMods/UE4SS/Mods/PalCraft/ui_sprites.lua",
+      "bytes": 630,
+      "sha256": "1f60e9fd81b0d5348663ac2a131d994a9ae7dcc825d34975769311446f4c39cc"
+    },
+    {
+      "path": "payload/hud_skins/Mods/NativeMods/UE4SS/Mods/PalCraft/world_poseL.lua",
+      "bytes": 1091,
+      "sha256": "11a0c88ea74418503aee7485d64d710b38acd66bc8c172d1b4e5363a26e8ef01"
+    },
+    {
+      "path": "payload/hud_skins/Pal/Content/Paks/~mods/PalCraft/pakchunk19996-minecraft-armor_P.pak",
+      "bytes": 743184,
+      "sha256": "659d79ff0cf18af5faf2db72c5619936f5904fd3afdd37cf97c996a48ce089db"
+    },
+    {
+      "path": "payload/hud_skins/Pal/Content/Paks/~mods/PalCraft/pakchunk20068-minecraft-hurt_P.pak",
+      "bytes": 228004,
+      "sha256": "256d212647d32cc907275fe2607336f580ee5cfbc8f5d3de521bcadb0f5b7ab4"
+    },
+    {
+      "path": "payload/hud_skins/Pal/Content/Paks/~mods/PalCraft/pakchunk20069-minecraft-ui_P.pak",
+      "bytes": 15234,
+      "sha256": "73273a9c2fc798ce4a620d09a82c43d54da7ca4cbb13cd4fc92209fb56b5364f"
+    },
+    {
+      "path": "payload/hud_skins/Pal/Content/Paks/~mods/PalCraft/pakchunk20070-minecraft-selection_P.pak",
+      "bytes": 36800,
+      "sha256": "5f0dbcc54c2408a968c0ea8903e784dad5b057b19746b281f4fb1843cafa271d"
+    },
+    {
+      "path": "payload/hud_skins/Pal/Content/Paks/~mods/PalCraft/pakchunk20077-minecraft-riding_P.pak",
+      "bytes": 6549,
+      "sha256": "5f23a4c1580dec3d8e1e4c1ebc7a0beeba29a5c910106b6d29d3971a32d710bf"
+    },
+    {
+      "path": "payload/hud_skins/Pal/Content/Paks/~mods/PalCraft/pakchunk20104-elytra_P.pak",
+      "bytes": 692903,
+      "sha256": "10b6280f097e72c13f6e581e5129b364015de9793c9a1f1b31305d19ac485136"
+    },
+    {
+      "path": "payload/hud_skins/Pal/Content/Paks/~mods/PalCraft/pakchunk20128-taskE-armor_P.pak",
+      "bytes": 15140,
+      "sha256": "a40b8f1157d1a349a971b33c5c12c5af2d71410adb069c875b304d7304626c2b"
+    },
+    {
+      "path": "payload/hud_skins/Pal/Content/Paks/~mods/PalCraft/pakchunk29990-palcraft-creative-ui_P.pak",
+      "bytes": 227760,
+      "sha256": "e353ad890a3e35d3383d62097461922fa2a555c725b52d5ab55d8afb5d6a4374"
+    },
+    {
+      "path": "payload/hud_skins/Pal/Content/Paks/~mods/PalCraft/pakchunk29991-palcraft-tab-aliases_P.pak",
+      "bytes": 69710,
+      "sha256": "ba104e7f84b5f811d1248e7a85053fbcb74337c47995d1056886d68d5faeb9c1"
+    },
+    {
+      "path": "payload/hud_skins/Pal/Content/Paks/~mods/PalCraft/pakchunk30011-palcraft-audio-hud_skins_P.pak",
+      "bytes": 11808,
+      "sha256": "8bca68c88721f7f0119620b95326c59284cee2d1a4b11106108eddf7932ba1ff"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalCraft/alex.lua",
+      "bytes": 6298,
+      "sha256": "232923b99e47db89c8973471cfeb15fc894f0189589c66d1e7e2c225edf988c9"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalCraft/alex67.lua",
+      "bytes": 9026,
+      "sha256": "18c6427d6624b3b0e86988f56901e79721d0f67539e3262a8adb20eb8ccb1f9f"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalCraft/alex_prices.lua",
+      "bytes": 62850,
+      "sha256": "2ec03f03248449ad4ae5d3613c6bf7cc870582b962ead06d926ae44c6f9bd6e5"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalCraft/alex_trade.lua",
+      "bytes": 15502,
+      "sha256": "7a089de3529a1daf7ae6910c8efaceea8850402923d00ae61efc3e87f282efc0"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalCraft/arrowsVA.lua",
+      "bytes": 9937,
+      "sha256": "c02666ff17c43510a9378188ab728adcc41b0c2c7794a94d6613154ed9396551"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalCraft/Assets/bram.png",
+      "bytes": 3836,
+      "sha256": "665afcd2e6345d7afec214a929bad0aa24e7fb4b8cb341f46573be9e48498c27"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalCraft/Assets/bram.png.license",
+      "bytes": 64,
+      "sha256": "cc60239c0a955c84c1da9fb562f02fb6e7cf26ca8f433bd33f206c3cecd02555"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalCraft/Assets/rina.png",
+      "bytes": 3513,
+      "sha256": "945d0b80aa86878ed69318f8e29dbe1bb289ff331d7293045d8ba00e6e606337"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalCraft/Assets/rina.png.license",
+      "bytes": 64,
+      "sha256": "cc60239c0a955c84c1da9fb562f02fb6e7cf26ca8f433bd33f206c3cecd02555"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalCraft/boss_barF.lua",
+      "bytes": 2268,
+      "sha256": "7599472e345c6a5940cc2d706a1631c7c769b294c61ebbe60f8464a4844261b4"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalCraft/boss_motionD.lua",
+      "bytes": 3341,
+      "sha256": "302018829064bb4e42be1075356f0b701e47f0165922a0e824b9903aba1c8590"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalCraft/boss_perchE.lua",
+      "bytes": 835,
+      "sha256": "d96b6bfdf6c74f9f91425b97555a25efb5264067328f504eff61089216e2be3e"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalCraft/boss_poseE.lua",
+      "bytes": 1624,
+      "sha256": "fff82937bb258fb6fa559a26c074b84c4ff51b79d45d949e64e385b7bca0e4a1"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalCraft/bossD.lua",
+      "bytes": 41434,
+      "sha256": "59b6e3294b686d1a193c1280efbd6585e5b854f6438512a1e9e643125de005ba"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalCraft/bossD_data.lua",
+      "bytes": 405,
+      "sha256": "3aa07b932b8231497c9708e62016c7b256615f4ab7560a45873f3a717ca2381b"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalCraft/bossFA.lua",
+      "bytes": 31244,
+      "sha256": "e14d8422b1b7fbcd383f683524c60766b64c2a2b591973779003e323017e64ff"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalCraft/capture105.lua",
+      "bytes": 2630,
+      "sha256": "60b1beeed2576243ca0d4bcf99a46a151c8eef48b5cdc67a435412c1f2e26b4b"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalCraft/companion_motion.lua",
+      "bytes": 7705,
+      "sha256": "2f01c712ba1ea2b2da162cbea59a258f4387c2a85ce1f73da8f182f5946f5405"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalCraft/costume108.lua",
+      "bytes": 4467,
+      "sha256": "d9558a740b3a86460821c98089368233ccdc86bf8180022ed07fda3a47772eb5"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalCraft/costume_camera108c.lua",
+      "bytes": 3529,
+      "sha256": "e6517d28195f4da7031a32f069f618b2852fb6a7eb373d5807cafe84af45597f"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalCraft/costume_events108b.lua",
+      "bytes": 6738,
+      "sha256": "74740ebfb111941db76477a553773d59cf76d35a61fc41ea2326c3a5e27cd48a"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalCraft/costume_runtimeJ.lua",
+      "bytes": 17818,
+      "sha256": "114a6ff3fcf91f30cbf5e585232e12f82dd4e9043a718c8d7a2600e64d19e069"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalCraft/creeper103.lua",
+      "bytes": 6139,
+      "sha256": "f198bb17fc2707891fbcb281a6a128450406cf40afedd666b11cd0198766faf3"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalCraft/custom_fxI.lua",
+      "bytes": 4166,
+      "sha256": "d27ddce9a546de06fa4aae84a0c623d993ed1ff756c360d056069e55b805ce95"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalCraft/custom_motionAc.lua",
+      "bytes": 6076,
+      "sha256": "327259fa84721eecbdd302979cdc79acbe23e975b3bf3047c3654a4ae1004858"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalCraft/custom_palsA.lua",
+      "bytes": 10007,
+      "sha256": "ef8f17d8a4808e01c5a89bedaf4a852a795d2e6d6694b189a43c0c9f23672bae"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalCraft/custom_palsA_data.lua",
+      "bytes": 1129,
+      "sha256": "721419f5ea145216abad3813ace7ec281c0b47dc0cc87db05a27d41ea94de6aa"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalCraft/custom_sizeB.lua",
+      "bytes": 2832,
+      "sha256": "cea1671460c0503a07711d045498da10e8863061676cf5eb6dc9968dc2e6fa66"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalCraft/custom_sizeB_data.lua",
+      "bytes": 1264,
+      "sha256": "e9772364b0eb98e190f3818aa5ccd7af1347658a8f4fddd70afc4b261e2437b7"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalCraft/face_motion.lua",
+      "bytes": 3296,
+      "sha256": "7f1b4011f967c5b90320f5eb903d8fcb94c3854d9f9771bcdaff9fe3ada58c0b"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalCraft/farm_capture96.lua",
+      "bytes": 2780,
+      "sha256": "15aad0566e632c6e7973d798088f1705759bfef2eecaf8011757452475bd7df3"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalCraft/farm_ground96.lua",
+      "bytes": 3045,
+      "sha256": "4a3b9ebb8e69c687f4b25ccd6d8c7cb3971c566f02d6aa6f77dd382b22f799c3"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalCraft/follow86.lua",
+      "bytes": 8069,
+      "sha256": "4339b825cc2d324cb864d6808d9b844c1a9358497e95d07300ea9d0f271683db"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalCraft/golemAc.lua",
+      "bytes": 6189,
+      "sha256": "c9252ae5ca2a062355469c9303d105c8ceb34499bdfbe8c2cb0b050af58037f2"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalCraft/hostiles107.lua",
+      "bytes": 4919,
+      "sha256": "557cd7bba1860703042adc7b5794ca52ed7e113996bbb7db2beb52c31d5c62b7"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalCraft/island.lua",
+      "bytes": 10359,
+      "sha256": "5b9f099d6e5426584c2813833901c72582518013193c41ba4192fee1560ebd92"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalCraft/island_actions.lua",
+      "bytes": 5951,
+      "sha256": "41cd959130b7156a26f6aceda57c1ec28e27a1136e53cd44680e11edd791ade3"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalCraft/island_actorB.lua",
+      "bytes": 1714,
+      "sha256": "a25958e1bb07bf641d023fb557f4b1edf391f4245df485d1881b6bc37c98fa55"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalCraft/island_atlas.lua",
+      "bytes": 3107,
+      "sha256": "000994e1f59b0bbaa3ebc7b9748b9e4719ed5a9ca3a92cd1982014bbdb60e588"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalCraft/island_data.lua",
+      "bytes": 63465,
+      "sha256": "81d1bd1b6e867dea1883d836ba469b0090566715a39b0e279f54935793f0cb2f"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalCraft/island_details.lua",
+      "bytes": 4663,
+      "sha256": "44f98de7733cfc16a40ec2041d1441654b8669b400900373eef8773550e4496e"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalCraft/island_doors.lua",
+      "bytes": 4582,
+      "sha256": "d488bf83de3e6947df186d8e5b93b51ecc996615e232745e2c750759d5adb5c6"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalCraft/island_hinges.lua",
+      "bytes": 1019,
+      "sha256": "eb35e9f7aad7e4055d39a78b80176aed3f1a4cee5a27a0be8f570fbbe2d946d8"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalCraft/island_markets.lua",
+      "bytes": 1545,
+      "sha256": "8fea1f6511c8ffb717e76d0fb5fc84605eb5622f4ceccec506aa662c20575e57"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalCraft/island_offsets89.lua",
+      "bytes": 99,
+      "sha256": "682b9fa2697f2348b2410a03f259bbbc94953f7dbfcf80226503f846e7bdc7c6"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalCraft/island_paths.lua",
+      "bytes": 1220,
+      "sha256": "0b0d257803705ed770b18b0628aee478874fc4a4ca0d0e53e405d98cec372d4f"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalCraft/island_routines.lua",
+      "bytes": 2624,
+      "sha256": "cc4cb43271b866b8afa60ba43d44be70afa39d5a764d4cd5169c95faa387ee0c"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalCraft/island_scene.lua",
+      "bytes": 8185,
+      "sha256": "954bec24c47288ae05e6a37b57f329165f173d041a1804cf68f597f33cb46a79"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalCraft/island_streamB.lua",
+      "bytes": 5519,
+      "sha256": "3e7dedfd4ec570039187232f8839fcf90ee82219e53c4ca28e248fa7ddef8b89"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalCraft/island_x5_data.lua",
+      "bytes": 1103,
+      "sha256": "b900e8608286429b29b524c33bce176fe6a21b8e47b1d7f8f4a4faf789ea72b6"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalCraft/island_x5_manifest.lua",
+      "bytes": 64526,
+      "sha256": "e604896b416fdebae9dbadf77f674a3839341b0d2c7de5b1343e036cbd9d88f2"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalCraft/island_x6_data.lua",
+      "bytes": 556,
+      "sha256": "55c50f3292baef8379b15082700f4b95cf29295d754e10c4b069a30d15ec6128"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalCraft/island_x6_desert.lua",
+      "bytes": 200457,
+      "sha256": "39ef0bb95699e95a5a5ce806ae2525a4852ea83e91f69746c83d58b3f67dc95c"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalCraft/island_x6_jungle.lua",
+      "bytes": 229210,
+      "sha256": "204d5764fc6ce369379be0e5b54c9750a720b97cc86c6febe8cd088576af3367"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalCraft/island_x6_mushroom.lua",
+      "bytes": 200434,
+      "sha256": "8f54f3ef58531a42295fd1d066f4159f51a76b4ed1f9f4b7d17f92b4c12b380c"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalCraft/island_x6_plains.lua",
+      "bytes": 203304,
+      "sha256": "866a56601849755f8307a2d680970c961411307906074957968f905fa7d0a3b2"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalCraft/islands88.lua",
+      "bytes": 4883,
+      "sha256": "e3814b0230b3d780e1e6e84f7a141acaca66ed43c6ee550d69d6883f57ffc67f"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalCraft/islands88_data.lua",
+      "bytes": 138742,
+      "sha256": "597d0e35dd38ebc25ec2184d4b759f5ba91f466195d41a834d1f4307e78e6947"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalCraft/islands89_data.lua",
+      "bytes": 75513,
+      "sha256": "46d8de7b1002ca3e3c972a53e34a17ec6288f538d28d68e5c2a00597d3172fbc"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalCraft/loot88.lua",
+      "bytes": 5534,
+      "sha256": "c181d6f0a3e7708993540836bdcfa3fece6f9720ca06bb1914f0f519b16ec64a"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalCraft/map111.lua",
+      "bytes": 5618,
+      "sha256": "61f96e93f7bfe5e39d20dc13023610ed56e347447a60c6ab9a9e471ada06d14c"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalCraft/mob_models.lua",
+      "bytes": 41318,
+      "sha256": "dcaa4ed91567f6644004b0589fa5bad41ac7ba1ecd097a5af36c87c9722f734d"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalCraft/mob_motion.lua",
+      "bytes": 13174,
+      "sha256": "559ea821326de4a240f2257da7b13aa6924319ea50ad431dc0161d1975fdd521"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalCraft/mob_navigation.lua",
+      "bytes": 5359,
+      "sha256": "a1904752d9d019b515c87ccd7961cfaf0327895b5691a131ac6d1324bb1f3ca1"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalCraft/mob_reactions.lua",
+      "bytes": 4255,
+      "sha256": "f4e365a7968ea04becf8c115b1b487735e7405c7d09b15a969266eebafe121bb"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalCraft/mobs.lua",
+      "bytes": 13753,
+      "sha256": "347fa7e25d3f13766305c6e32451d8f158b0cc764c20b605593cb541180b9eea"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalCraft/model_dimensionsJ.lua",
+      "bytes": 2173,
+      "sha256": "409521394eb7d48602ff497c8059a41f00c7deb49776e6189bb2b3e2b1fd0772"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalCraft/model_registryJ.lua",
+      "bytes": 1396,
+      "sha256": "f51a137db405068e0afc3f38f57a16ced0fc462cda802ae54cb4d247b7a8eb28"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalCraft/native_arrowsVD.lua",
+      "bytes": 4279,
+      "sha256": "b6ca1b7afc326e6413dd9d563f9b7139308855f55f349ceab19e6349d361ca52"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalCraft/native_pack.lua",
+      "bytes": 7620,
+      "sha256": "cc4fb37b45f55675d44abc93af7f0f1d18dba39b76a0846ebb241784cac80e0e"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalCraft/native_trade.lua",
+      "bytes": 3243,
+      "sha256": "9f7863146a6be3960f7e3bf7820a2765b5936bd9c80d1c1dcd4dd452bfc73e27"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalCraft/pal_combat.lua",
+      "bytes": 5583,
+      "sha256": "48a1b717b663588819a86fbce3fa7d83ef2dca2678cdd22f49a99cac0c3c9afe"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalCraft/pal_projectiles91.lua",
+      "bytes": 9720,
+      "sha256": "d0cab957fb53ebfcc0bd55ecb6ce99bd225a0dfebe14113e57848f5d2530db3f"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalCraft/passive_flee101.lua",
+      "bytes": 4141,
+      "sha256": "f2b5a0f5ddeb0db8c3dbc596e133b298b292587fed10dc4ef5be611a2de52046"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalCraft/slice_alpha_x8.lua",
+      "bytes": 6495,
+      "sha256": "90f16a4c7e4581435c93d5341689a0393d4da29422f7dbadf028b63ed32351e4"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalCraft/slice_journal_x8.lua",
+      "bytes": 423,
+      "sha256": "180477174304b991bcd814cabd9836ae716b29d129d122845db823fae61a8797"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalCraft/slice_native_x8.lua",
+      "bytes": 2211,
+      "sha256": "f3cb13b1843271eeadac67f33175176d5c9f6c507c7f5d2a158b6d7881b8f92c"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalCraft/slice_npcs_x8.lua",
+      "bytes": 19989,
+      "sha256": "746fff2915598d3a719db4c4b4ea9cd0477b73abfc5ef8b63df7cb3988bdb00c"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalCraft/slice_trade_core_x8.lua",
+      "bytes": 4311,
+      "sha256": "daa5a5c14fab9c4d93c0ba3141346978e6668665977de6329ef57034c8724655"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalCraft/slice_trade_x8.lua",
+      "bytes": 7809,
+      "sha256": "d3f3b8d4265b1feedcc1f1f196fc7f88df3a639fbadb4865eedf744bb7daa8f5"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalCraft/slice_world_x8.lua",
+      "bytes": 583,
+      "sha256": "09ec384485f80017718f69e63cce11875a793a39b948db5b0affe472e7fa95cf"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalCraft/slice_x8_data.lua",
+      "bytes": 12654,
+      "sha256": "51bd61018025b76946242fd347d1f655bdd12147f651f645f5d0631f3e1070a8"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalCraft/trades29.lua",
+      "bytes": 703,
+      "sha256": "f683ee894fc9b957e9ca18bc3ee4ac32d669e35dac8434b1b1afa7de115b445c"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalCraft/variantsJ.lua",
+      "bytes": 1712,
+      "sha256": "df1bd6da41d995057e9322e6583f78cabd286117f793cb6bd62dd04e6bdd9f64"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalCraft/variantsK.lua",
+      "bytes": 15675,
+      "sha256": "a6ce0df069c1a373fdb3137b0f51fc198e0ea38e4a54ec91407d42e5f0038ab8"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalCraft/wardenC.lua",
+      "bytes": 17045,
+      "sha256": "e286687fc0f13c705722e78a6d27c351248376444a143060231c1f65eacaf35c"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalCraft/water86.lua",
+      "bytes": 7908,
+      "sha256": "10010dcce79064fcb7556ef9e3aa3ba4f1a50ebe54508ac05c1bb7797e0e9595"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalCraft/waystones83.lua",
+      "bytes": 8114,
+      "sha256": "5fe3021b2c2128cb71743bca0c9504e4bcf98b04fd7c1bda56b7886667a36328"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalCraft/zombie77.lua",
+      "bytes": 90954,
+      "sha256": "3248741c0d5f58bb25bda1ecc0518c73816e1a9811d60d206c9d3efb26c6bf67"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Alex/blueprints/alex.json",
+      "bytes": 4,
+      "sha256": "e3566b3a06430868d71e9287dfd6c6c520a3da027aabea01951d407ee131dc2f"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Alex/raw/alex-character.json",
+      "bytes": 25641,
+      "sha256": "89f9fe77d11f1f000332117804a9e6a1437eed5baffb09ccb641fac2f5769be9"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Alex/raw/alex-shop.json",
+      "bytes": 20029,
+      "sha256": "ce8bf8b822a200f4cbeadfc378ff8ecf1171e815f94cf0cee08da01dae696d8d"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Alex/spawns/alex.json",
+      "bytes": 4,
+      "sha256": "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Alex/translations/en/alex.json",
+      "bytes": 329,
+      "sha256": "604a966c19462ec6fe2e575661db8b91722204f76277b15f3ec0993fe5efa654"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Alex/translations/global/alex.json",
+      "bytes": 329,
+      "sha256": "604a966c19462ec6fe2e575661db8b91722204f76277b15f3ec0993fe5efa654"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_BossLoot/items/bosses.json",
+      "bytes": 660,
+      "sha256": "d9c62628c0ad303d6d2a5d53c273ddbf153be4557e8c657accf3ea8657fe0756"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_BossLoot/translations/en/DragonEgg.json",
+      "bytes": 160,
+      "sha256": "faa976d92cd2559770ca36b7ba004a1c197866c94dd65050c75ed9fc14cbf308"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_BossLoot/translations/en/NetherStar.json",
+      "bytes": 164,
+      "sha256": "c287216787553fd31172e67427a65728eb0a861604335a7d949b35fbe27a0915"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_BossLoot/translations/ko/DragonEgg.json",
+      "bytes": 166,
+      "sha256": "37f4f6a212601d13c32609b53f466037227009451474139bcf6aa34799416dfa"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_BossLoot/translations/ko/NetherStar.json",
+      "bytes": 168,
+      "sha256": "4b9697012e5c58622190a439159e8e2ff4104146cccd75bb62a862fbd735bc02"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Camel/enums/camel.json",
+      "bytes": 47,
+      "sha256": "5649bf0039c7661d727fa6c93df9f8b2ccf7bcbe2e010d8d2e3e965f73450615"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Camel/pals/camel.json",
+      "bytes": 3165,
+      "sha256": "3e055dd878c9a932749c21b8bdcadd3bccfe1ab195ad95c4f7e36dcdb41f4223"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Camel/raw/camel-partner.json",
+      "bytes": 12785,
+      "sha256": "655e64eb5b6b42ca41d900c38dfff714bbd46cd8db278b5ccfa645aba144ae28"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Camel/spawns/camel.json",
+      "bytes": 548,
+      "sha256": "0273ae2b73c7504a2841cc8acb38d4f78cea37e9675cb10fa1c8314798d9df53"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Camel/translations/en/camel.json",
+      "bytes": 577,
+      "sha256": "c1e69cfb275264dcd3689b07263698c76058de0ce8fb326e60e598e37bfba19d"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Camel/translations/ko/camel.json",
+      "bytes": 658,
+      "sha256": "ae9653958660fc7766f86bfe1efc4546fab3f37fa8b5e0b1d5856d3a7183afe6"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Cat/enums/cat.json",
+      "bytes": 45,
+      "sha256": "a4364c30ae1044949be76c29425d4a9dc77011e906c56661f6a442ca2215d6ad"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Cat/pals/cat.json",
+      "bytes": 3144,
+      "sha256": "8d861826609d38079d90322f4d4931dbc9d6a1a2a61784345ff54321b5d749e1"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Cat/spawns/cat.json",
+      "bytes": 552,
+      "sha256": "6ae6b4a0f4e3d3457b3facb66f1370d4823e70e85535d0c325c033cf24088701"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Cat/translations/en/cat.json",
+      "bytes": 449,
+      "sha256": "907e226f07d82b2f2684ec50d35dd69a6c6c3ca94e3c336cc542ed5f91d6b0f6"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Cat/translations/ko/cat.json",
+      "bytes": 571,
+      "sha256": "1846fdbb88fd8aa8a2a3871a3f159de1764a47ce7ce8485121dec98e82fecef3"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Chicken/enums/chicken.json",
+      "bytes": 49,
+      "sha256": "4e66c6f8f7d8b0a2935a951c9826cfac8bbe56041ee4fe1a9c68486244de340f"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Chicken/pals/chicken.json",
+      "bytes": 3296,
+      "sha256": "6a659363d19db8d6de7e18c2868f3ae0f72907c3a51446dd6f5fb3668ab77c92"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Chicken/spawns/chicken-day.json",
+      "bytes": 556,
+      "sha256": "304e0f5bfa0cb970143038909f41abfbd33e2c223469be2cbd0baaa1e97f0c7c"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Chicken/translations/en/chicken.json",
+      "bytes": 465,
+      "sha256": "2e1460a8df3ed8fe832235c8c6e2b8733e597e7ca94c441e2df853ccb579154a"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Chicken/translations/ko/chicken.json",
+      "bytes": 479,
+      "sha256": "e29b14fbd006ae98f5eca489aa8f856a618fe6e1072bb1492b80e4bb40f19e4a"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Cow/enums/cow.json",
+      "bytes": 45,
+      "sha256": "4f13053a154f8a370b442865f79934f3cc61890d389f64268a08dbe59a0165da"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Cow/pals/cow.json",
+      "bytes": 3253,
+      "sha256": "30e42ec11f5d2c5f6954d6e97b521db91f79bf056e43fe84131fafb8f90a53fe"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Cow/spawns/cow-day.json",
+      "bytes": 548,
+      "sha256": "4caf051bb89e285996ba3bfecea39710084c5d95456e8c843daefcaa235443ac"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Cow/translations/en/cow.json",
+      "bytes": 441,
+      "sha256": "508e7e76a099e00556622647aa9153ff39f605fffdbf434053fd275661fdf7ca"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Cow/translations/ko/cow.json",
+      "bytes": 464,
+      "sha256": "7abd474f2c3a80c2532da8fbb83dbb20d0cb12138bc0c3d67f4fbe60adb730c0"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Creeper/enums/creeper.json",
+      "bytes": 49,
+      "sha256": "d4f16b3eebf1f04b0e7a2aa60b33f2e6bebe114e03262c7cc63f2ea9c5db19fa"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Creeper/pals/creeper.json",
+      "bytes": 3185,
+      "sha256": "c713584581a0c4f1bcd59aa48392b669bf27f71e216c2bf6634b5604dea3ec23"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Creeper/spawns/creeper-night.json",
+      "bytes": 2113,
+      "sha256": "25ffd8534bb622b584555af0c13ae428dec498af888ab2d0ed25ddabbb2b1fd2"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Creeper/translations/en/creeper.json",
+      "bytes": 536,
+      "sha256": "47466ee16ea922b22a65889ffff1b571f8458c0aba30d5c451d216f175b74ab8"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Creeper/translations/ko/creeper.json",
+      "bytes": 571,
+      "sha256": "7037ef96588937a6638deab7bbda040c3170542e2e88e4413eefdc9644cd5afe"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_CustomPalsA1/enums/FungalHost.json",
+      "bytes": 52,
+      "sha256": "e4ec5bbf320331b85bb9084026454041e5e3583aa04169a458d261751324b391"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_CustomPalsA1/enums/IvoryRattle.json",
+      "bytes": 53,
+      "sha256": "67079fdcf073757222be64397dad964c8199a38922ebc7f702d48e761bba4f72"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_CustomPalsA1/enums/Mossback.json",
+      "bytes": 50,
+      "sha256": "43f68a62a350c18b380be35387f7b67a5df114f2065a014785f5a3412ebd177f"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_CustomPalsA1/enums/PatchworkBrute.json",
+      "bytes": 56,
+      "sha256": "b04413788d2348708b435c0c98b5e840e1eb3b0c5188d626a616bdb2e1358775"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_CustomPalsA1/enums/RedstoneRevenant.json",
+      "bytes": 58,
+      "sha256": "5b497b64385b30b320796c43106faacc49baf02b4a923808e1faeffcc34e0275"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_CustomPalsA1/pals/FungalHost.json",
+      "bytes": 3339,
+      "sha256": "3c52fefad060ec1391e7667851cc7de6059188a13e967c03012be8c777148992"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_CustomPalsA1/pals/IvoryRattle.json",
+      "bytes": 3221,
+      "sha256": "38a7fffc9179147f953d1004ef7793387e4bd09fcee89396c25d54459316d164"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_CustomPalsA1/pals/Mossback.json",
+      "bytes": 3289,
+      "sha256": "e834e9e16e94362f5f4102801b2c47362c5fa7c7fb7a54aebc611f064312e3de"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_CustomPalsA1/pals/PatchworkBrute.json",
+      "bytes": 3386,
+      "sha256": "667cc28eca822d4352aef9f1685eb15f5f18424c5defa91b87f9d6350a2e3345"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_CustomPalsA1/pals/PatchworkBruteAlphaX8.json",
+      "bytes": 3434,
+      "sha256": "13769366fd40d2024893d394958e6205a4c98bd45707b41e0e124c56797c2ff5"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_CustomPalsA1/pals/RedstoneRevenant.json",
+      "bytes": 3416,
+      "sha256": "2c2594e00a57be1cd6f8183bdff05bb26066ecc780cda507ef04f2fa0d4711fa"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_CustomPalsA1/spawns/FungalHost.json",
+      "bytes": 558,
+      "sha256": "75daeaa4ba5a54456ac2ae021b43664cf06f05a7b4815dd6669461bb89c226c5"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_CustomPalsA1/spawns/IvoryRattle.json",
+      "bytes": 562,
+      "sha256": "71952375bcb5219ebe85d250d25d23922223c95b83d6364e527ed7d3131e442c"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_CustomPalsA1/spawns/Mossback.json",
+      "bytes": 646,
+      "sha256": "880b0ec7b6641b8c3ac85d759a014387f22d9f2929e3671917be4a53277376f7"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_CustomPalsA1/spawns/PatchworkBrute.json",
+      "bytes": 567,
+      "sha256": "d4014550ad3ae7ac66bf6273ef49b999d03b5083c7a200c0528c2c26f7c4cae9"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_CustomPalsA1/spawns/PatchworkBruteAlphaX8.json",
+      "bytes": 586,
+      "sha256": "fe2b71782492644bd12d697230fb9d38de019fd7eed306958a05fc1bd45baa07"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_CustomPalsA1/spawns/RedstoneRevenant.json",
+      "bytes": 540,
+      "sha256": "c84ef56741699f437c7d484bb24332289f091a2a69221350fe99e4779452a12c"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_CustomPalsA1/translations/en/FungalHost.json",
+      "bytes": 532,
+      "sha256": "b3ec0046fff3ae6a70e8e96cd9be411890a8070df52818064076c552caf80ae6"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_CustomPalsA1/translations/en/IvoryRattle.json",
+      "bytes": 530,
+      "sha256": "4d6183302b23a50377a2cd07059bb1945307f9099c39907af3155d6b1bf12b56"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_CustomPalsA1/translations/en/Mossback.json",
+      "bytes": 520,
+      "sha256": "08ff3c310bbabf9d4a53a60c3678f126c862659d5b7182420b188f8ac55d4ef5"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_CustomPalsA1/translations/en/PatchworkBrute.json",
+      "bytes": 731,
+      "sha256": "27001a728896484c3a937eecec6eb44de936b4426fb5173b2e305c22a2ed9173"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_CustomPalsA1/translations/en/PatchworkBruteAlphaX8.json",
+      "bytes": 98,
+      "sha256": "e73e076e22981fff0c748b083a5f01cb03aef5d1e17b13583a4dbd25577ef2a5"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_CustomPalsA1/translations/en/RedstoneRevenant.json",
+      "bytes": 566,
+      "sha256": "11790bd50be1396657cf4870cc12497beaf25d4f53292870353aa77e3bf45631"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_CustomPalsA1/translations/ko/FungalHost.json",
+      "bytes": 531,
+      "sha256": "cab51af1db64f0dfd8a24e2bc9aa40cbc31f965a598f63250a89e951278e8133"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_CustomPalsA1/translations/ko/IvoryRattle.json",
+      "bytes": 576,
+      "sha256": "2f91711ab66c6d5b80e7ab328831803617c33f2ada16db5ed77ecd2aaf47424c"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_CustomPalsA1/translations/ko/Mossback.json",
+      "bytes": 558,
+      "sha256": "35534c6335f48b42ce2dfe1e74fe2175018029839dac9dece4b2f26f308c8096"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_CustomPalsA1/translations/ko/PatchworkBrute.json",
+      "bytes": 750,
+      "sha256": "14aecac8754b9d45d041c1346821fef3a71885e50aa5047a5ae3597127df2c0d"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_CustomPalsA1/translations/ko/RedstoneRevenant.json",
+      "bytes": 601,
+      "sha256": "0affbac23152fbedfb348ff5bd9603da6a3c0f033e1c2982be658ed5867217d4"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_EnderDragon/enums/enderdragon.json",
+      "bytes": 53,
+      "sha256": "d3f7f1fb21b8f595884f86169b68eb32ca1dc584d0d2bc27fbfeeb868fba05aa"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_EnderDragon/pals/enderdragon.json",
+      "bytes": 3249,
+      "sha256": "4fd856344eedbcc78543611e1ff155328ba610c840ae5549db68aaaddfc3de00"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_EnderDragon/raw/enderdragon-partner.json",
+      "bytes": 7569,
+      "sha256": "0312142cb988c48f4e5a6c7eecbb8a72572b857ba54bd0e7852643192c6df3eb"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_EnderDragon/spawns/enderdragon.json",
+      "bytes": 614,
+      "sha256": "db7c9bc3c1758c42d546953eac90d3ac7b9da4c29b8a22d777aa8a6b4840028a"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_EnderDragon/translations/en/enderdragon.json",
+      "bytes": 523,
+      "sha256": "61fd19a4c1ffd828ae7bd8bc21411dbc4d140fd7088a3fabdeb21f5997aeb8ae"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_EnderDragon/translations/ko/enderdragon.json",
+      "bytes": 582,
+      "sha256": "b766f1cbef016e6c356cbf0a47beef83b33364c98a0b0fdcf9a767cb4e4bc2a6"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Enderman/enums/enderman.json",
+      "bytes": 50,
+      "sha256": "a769ffa4cd3d723b6862c3111de9827517533b519cc95c5c4de42ee1141655ea"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Enderman/pals/enderman.json",
+      "bytes": 3204,
+      "sha256": "c7f557f46a5512e7ad8a1ceeb58c91fb8ee3420427e6c8e96dd4bb276ed6976d"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Enderman/spawns/enderman.json",
+      "bytes": 564,
+      "sha256": "d460d4bca8078578f92a5a0a350534e8f87316c3a689fa01c61db51748cced90"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Enderman/translations/en/enderman.json",
+      "bytes": 554,
+      "sha256": "cb4f066f4f7ef129132d7e15fd0279addef9a25a003d8eed1822fac26b1bffc2"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Enderman/translations/ko/enderman.json",
+      "bytes": 616,
+      "sha256": "a47ad6fb3eefd88d5caef2631606268d9e9913ae2bcd057a3c08bc63aee624d7"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Fox/enums/fox.json",
+      "bytes": 45,
+      "sha256": "92400aacde4c21d3ae566cbad5206e016fec6e4f0cfe953ad1042d0684e87a9e"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Fox/pals/fox.json",
+      "bytes": 3148,
+      "sha256": "5c5d3175f8af0eea9f9ae44e6dc18c50ef5fdb340b1360d42fcffa56ba6f9db0"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Fox/spawns/fox.json",
+      "bytes": 552,
+      "sha256": "690e6170601f317c628d2682c91900c130a72a383bf7853923056bee9c018110"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Fox/translations/en/fox.json",
+      "bytes": 450,
+      "sha256": "0c3f3e8765908c3af0829def4f1048cf414a1fd4fd136a128b22014d17bb110f"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Fox/translations/ko/fox.json",
+      "bytes": 535,
+      "sha256": "11dd1896343e5c7b04077594394c269fc9532140654c31a9cf379e9e8111ed0d"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Horse/enums/horse.json",
+      "bytes": 47,
+      "sha256": "88248db617693a7f80afc50559c1e496b9ec81b5900ab97cc44dd4c8d8e30bab"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Horse/pals/horse.json",
+      "bytes": 3165,
+      "sha256": "beade9720a27156aa51ae6c27f3222a0ace129099e5ea4b450d6c50fca7f84ec"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Horse/raw/horse-partner.json",
+      "bytes": 247201,
+      "sha256": "fd5abd27c7fef8b84292fd810eefda6f73a0b931e0dd3adf2ad082324d7a9663"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Horse/spawns/horse.json",
+      "bytes": 549,
+      "sha256": "d3377d0b20bf927e0ad2cadf2592c93ef1479a5f1296bc71659a03e8da91b755"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Horse/translations/en/horse.json",
+      "bytes": 638,
+      "sha256": "c6cfeebfc512dde18654ae6e96d0a0af3f06eafbc3b214b51dcb24f3fb60aae3"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Horse/translations/ko/horse.json",
+      "bytes": 710,
+      "sha256": "8200ccd02181e2d5ccb7c9e11b387000cc818129125c55273d01e33f789d2d59"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_IronGolem/enums/irongolem.json",
+      "bytes": 51,
+      "sha256": "982b456c952a038b82245e4ba91b165ab6ab5f6921772d3675f3444b98e64898"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_IronGolem/pals/irongolem.json",
+      "bytes": 3336,
+      "sha256": "23d82ede3fd9226d5b7e2e4d75e8a4ebcc810c479d149f4cb1f446cd411cc4b2"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_IronGolem/spawns/irongolem.json",
+      "bytes": 536,
+      "sha256": "39994c9837d8b4a47e06cd0aff72099f161514e83ad890cec31c509df8041f02"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_IronGolem/translations/en/irongolem.json",
+      "bytes": 495,
+      "sha256": "e6d3a1d504648a97d71dcceb227ee07ab0467ca95a17884610f8d8aa5bde4b17"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_IronGolem/translations/ko/irongolem.json",
+      "bytes": 590,
+      "sha256": "67d725270b7b64d06bb39745ebb08e94587163bfbd760cab7a2271ab0568ec7d"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Mooshroom/enums/mooshroom.json",
+      "bytes": 51,
+      "sha256": "b030e40fbdeba32460a114ca602325fb0f127f13e752cddacea8e92ffae6c295"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Mooshroom/pals/mooshroom.json",
+      "bytes": 3431,
+      "sha256": "f8d19de2a6eebf1e9c63115ef6daa7859851cb9fd31ba3f482ec922c4fb11824"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Mooshroom/spawns/mooshroom-day.json",
+      "bytes": 559,
+      "sha256": "e657054c37ed87c756f0a1ca9853913d3e86d980fa86c7662c3cdf27950c6ef9"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Mooshroom/translations/en/mooshroom.json",
+      "bytes": 499,
+      "sha256": "3a149ee0a1adcabed73a5d3a8ec22ed1883581c6f7630ac467d701c740eb50c6"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Mooshroom/translations/ko/mooshroom.json",
+      "bytes": 516,
+      "sha256": "48ef7bcc6a675c6e48131bc6385cd1877c1a907a75aecbd3eeec009fe9a2170c"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Ocelot/enums/ocelot.json",
+      "bytes": 48,
+      "sha256": "30d87ec6d857d68d2b882d8f5ec621517a28d2831c8a5dba5265bb212052f33d"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Ocelot/pals/ocelot.json",
+      "bytes": 3059,
+      "sha256": "3f06a977334b891e375a85308a6555ad7794cf38b503cf417fdcc1679a0e17f4"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Ocelot/spawns/ocelot.json",
+      "bytes": 549,
+      "sha256": "97fdc5de8ba4bc7cfa4fd9fd5ba3af08a4781a461ab0beb9f84728bba0bd62f2"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Ocelot/translations/en/ocelot.json",
+      "bytes": 454,
+      "sha256": "d41a63a7958f27ddf3ee0fd7f1c206a25abfe51547bbc33002b34eebcf636244"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Ocelot/translations/ko/ocelot.json",
+      "bytes": 462,
+      "sha256": "f85b7eaea6c48329a99006bbc1ca33dc77ca526bba88c396a7900e4a04b7b6b9"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Panda/enums/panda.json",
+      "bytes": 47,
+      "sha256": "fd86eea9633b259a91c6543f5b313722c6ee296617c2cc4f9a88ec8e5ef3f399"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Panda/pals/panda.json",
+      "bytes": 3164,
+      "sha256": "be47a22ad89ff5d166d78e46c018f19d8bcc2d9c21cf35ea42652f0f339f2485"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Panda/spawns/panda.json",
+      "bytes": 555,
+      "sha256": "0598e983b4a24247f45d9e3e419185202488f130d8687e9dbb8fd5689cd6c9af"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Panda/translations/en/panda.json",
+      "bytes": 459,
+      "sha256": "c5e2d758161b9b4b22505bab39583d31f949f723be13e8231736142057ac1aec"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Panda/translations/ko/panda.json",
+      "bytes": 589,
+      "sha256": "1cf677a44283f33c559761be19e4cfab9bb09645ae55f3745798ef5ff5e8e94b"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Parrot/enums/parrot.json",
+      "bytes": 48,
+      "sha256": "a4153ba334bedae71fe095a93c087d0ac79a978608f120e3e863e3b714c8e1d6"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Parrot/pals/parrot.json",
+      "bytes": 3185,
+      "sha256": "4470c5849ba0515fb58dc51454f8e404667c3b9e5f65910365e94415d22082cf"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Parrot/spawns/parrot-day.json",
+      "bytes": 553,
+      "sha256": "6dc247a14d8903425ef4bdc5d4a51a823ead42867993d5c33d5229af275c45bf"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Parrot/translations/en/parrot.json",
+      "bytes": 483,
+      "sha256": "54ec933d6192b66fc09b91b40b55e778ae009e645a410e72c44a29c1d3d236d4"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Parrot/translations/ko/parrot.json",
+      "bytes": 516,
+      "sha256": "ca26393a66cf1cf13930bf1c49e46b8d278eefc70896328b54be153d7417a833"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Pig/enums/pig.json",
+      "bytes": 45,
+      "sha256": "a943350e4a61a5c94cc1fd6ca95f4327ed4cfb224ba4358cbdb3e2c105d1bcde"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Pig/pals/pig.json",
+      "bytes": 3141,
+      "sha256": "572d3f84516af89c522bcf4edecff85b7df88528bb343accca64179421cbc2f4"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Pig/spawns/pig-day.json",
+      "bytes": 548,
+      "sha256": "90bcb628f913370109671b266b31f642ef227107052146df6db9d755df4a4ce2"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Pig/translations/en/pig.json",
+      "bytes": 437,
+      "sha256": "b1db3ead0ef61d3556cfb594fefed306e54a069ff7fa61be0a323d8d298d988b"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Pig/translations/ko/pig.json",
+      "bytes": 480,
+      "sha256": "5cfc9131ca8191c702dce34132161f5630a96933dd60500c95a4ed44a60632d5"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Rabbit/enums/rabbit.json",
+      "bytes": 48,
+      "sha256": "c7d0e4ab4eb6e44b2d92f2bca1684d867663978c3e3be6d16ffe9272877821ca"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Rabbit/pals/rabbit.json",
+      "bytes": 3172,
+      "sha256": "f76d72494c1f986d89c697f58cfcfc8ba4dc4699053b9134f0a110dfe759a379"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Rabbit/spawns/rabbit.json",
+      "bytes": 1110,
+      "sha256": "515bd878afa7506688ef892fb2ed8ac8fdebbaf94faac913a8aa68193bacf0fe"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Rabbit/translations/en/rabbit.json",
+      "bytes": 464,
+      "sha256": "2e13bec4bb59270988bd88073a0586fb00afb1ce1a3e218dcaa39b03ce24f4cc"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Rabbit/translations/ko/rabbit.json",
+      "bytes": 592,
+      "sha256": "cdeee084ffc7f9cadaa96ffb18fc4e3501c75c292e7fed212b7e2f8eeeeee852"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Sheep/enums/sheep.json",
+      "bytes": 47,
+      "sha256": "ca51620270b42685d615c13b0d7d4de4a73601133a0f784c3adb578015b9590a"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Sheep/pals/sheep.json",
+      "bytes": 3271,
+      "sha256": "2cf052db5ba3ba3a8340644a73c03227e2d68b5a1417a409e6bdf3253c4f860b"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Sheep/spawns/sheep-day.json",
+      "bytes": 552,
+      "sha256": "cb1f83599506ff58599d16c02031096761234667045e1b38c3982f6c3cf68072"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Sheep/translations/en/sheep.json",
+      "bytes": 465,
+      "sha256": "d84c0e80863c60a28915b7eeb85f7ee007092904b96575be64ca9537b1024154"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Sheep/translations/ko/sheep.json",
+      "bytes": 481,
+      "sha256": "1ea60400b7c23db978629d059596295ac908fef309e317de1af6d5a415d912eb"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Skeleton/enums/skeleton.json",
+      "bytes": 50,
+      "sha256": "360f04343281246da9504ed63a63e65916b46314987099a09e882de555f155e3"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Skeleton/pals/skeleton.json",
+      "bytes": 3308,
+      "sha256": "086339394eab8c61d10b81b693074db1d13433358d5719bbb836ac7bbe0a050d"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Skeleton/spawns/skeleton-night.json",
+      "bytes": 2118,
+      "sha256": "91fcb6b721280191c5ce2aba42310bc7f44d3f9b1a748c008695074b6be34ded"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Skeleton/translations/en/skeleton.json",
+      "bytes": 505,
+      "sha256": "84a1628b49cbe60d4c7b33974e1b2fed18d3982560767b6fdba8e0efc970e78b"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Skeleton/translations/ko/skeleton.json",
+      "bytes": 540,
+      "sha256": "d6c919e786826d814803dff45ed79839b7fa15a5430ea3d94a9d35d962c14185"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Slime/enums/slime.json",
+      "bytes": 47,
+      "sha256": "549a55403e8dbcb525f871372a9acdb10e5380573721276355be9b8843f146b6"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Slime/pals/slime.json",
+      "bytes": 3171,
+      "sha256": "36429b16a67d2f00f2c391288d0a5dae588c28071f08feeec85ee838e03ea054"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Slime/spawns/slime.json",
+      "bytes": 525,
+      "sha256": "2473cd130025c68b724c3b17cceb1eeb6d1ec9759ff1b8e293ed2f8fa60b9fb0"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Slime/translations/en/slime.json",
+      "bytes": 524,
+      "sha256": "847215330a27ed8824476cf2ec503fd677596353060835697ef2d37a67383d69"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Slime/translations/ko/slime.json",
+      "bytes": 566,
+      "sha256": "c89a7c1621face573d6a53a8b88d89a64b2948b4adb3f9d8e23282057e57c807"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Spider/enums/spider.json",
+      "bytes": 48,
+      "sha256": "fc9182e90027762c5b6e78180d4dadf9cabed915778fd9ce53b847a4232fe0f3"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Spider/pals/spider.json",
+      "bytes": 3162,
+      "sha256": "63ef9313ca8ec8ce196f533aaf7ae7ba74de5b9bd56a14a1bdf0dfb2051e526b"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Spider/spawns/spider-night.json",
+      "bytes": 2222,
+      "sha256": "4734a16c1003b9023d6d4afb67e90bfee2160d99a07bf9c5d6e501ffd5d79f44"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Spider/translations/en/spider.json",
+      "bytes": 511,
+      "sha256": "42679567180bed4710f4aa124823f09f9fdafe65f3c12b7e2333e00e336a740a"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Spider/translations/ko/spider.json",
+      "bytes": 554,
+      "sha256": "40387717e75aec241d6af7de4591437c6842ae27c6b80122838d07bbc12a6f00"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Warden/enums/warden.json",
+      "bytes": 1245,
+      "sha256": "701cdb8e4f706474b0150c040d5819fe183fa10c6b37322fbf6710874e5db86e"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Warden/pals/warden.json",
+      "bytes": 3200,
+      "sha256": "394397c20812b577d91710f9e6c8736a2de883774246e123d5210f9c62e51ffb"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Warden/raw/warden-partner.json",
+      "bytes": 43364,
+      "sha256": "24d5b333b9513b0ca520fe0ef444f76cb01dab7e85e2efb9f0fae8172c15e035"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Warden/spawns/warden.json",
+      "bytes": 604,
+      "sha256": "9fc61f2b0b26e5c4446f2c26fc74b86623eb9557f5b06befde1d6a366208ca71"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Warden/translations/en/warden.json",
+      "bytes": 5829,
+      "sha256": "dc5c8bb5c330ee8a7b283e035806785d5625ec21a507182db82c5095a99f307e"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Warden/translations/ko/warden.json",
+      "bytes": 6723,
+      "sha256": "6bbec937d32893829b977518d30bd1bb1a82317444df6571e505999d9f3cc162"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Wither/enums/wither.json",
+      "bytes": 48,
+      "sha256": "8a8bc87429bdece1c8c89cae82c597dace6b90563b730f0d7a3385f12643a10d"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Wither/pals/wither.json",
+      "bytes": 3400,
+      "sha256": "5b4ca2e44f4b70268de56d27c14d159ba15c19bc4986e3d86bf830b6e09406b1"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Wither/raw/wither-partner.json",
+      "bytes": 7539,
+      "sha256": "d6a320300f2766d33f58a7e01efdee0525deebeec60d5aae25cb3cfdbc245557"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Wither/spawns/wither.json",
+      "bytes": 615,
+      "sha256": "a5fb839783468e5c5ff17377ac7135d08c9510655a71b961df3cbdaf109134b6"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Wither/translations/en/wither.json",
+      "bytes": 450,
+      "sha256": "d5df7594b1c1122284bdfe9ed032018b55c36e46b565cb0697e5806fe644fc2e"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Wither/translations/ko/wither.json",
+      "bytes": 493,
+      "sha256": "3328531251bf9cb4f377387a73ec83b6ae77a35af9ec8afcfb8e021d76916a0c"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Wolf/enums/wolf.json",
+      "bytes": 46,
+      "sha256": "4ee0e6de3ccada257dbf84d38cd75ec630a247c41b9af4452da8e596748f937c"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Wolf/pals/wolf.json",
+      "bytes": 3036,
+      "sha256": "ae3cbaced82c057b861c96088af1ddead4fc61774c114ac3dd1fad2e1b3a7cb8"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Wolf/spawns/wolf.json",
+      "bytes": 526,
+      "sha256": "ffc9c3543216f8caa1a5756b9efd6358d2bacabe5c020a7f7bbf948a8db89b00"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Wolf/translations/en/wolf.json",
+      "bytes": 453,
+      "sha256": "8c6cfcf17dfa798edc27fe5a1dd85a50d263e91bbbaaf738300daf069dd45df1"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Wolf/translations/ko/wolf.json",
+      "bytes": 566,
+      "sha256": "0435873c6fe6d420328fbebda7a8b18a367d08353f6902207dccee878fe690a8"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Zombie/enums/zombie.json",
+      "bytes": 48,
+      "sha256": "5d7706b37111c06840517897818aba9925e5705b496dd8944895c4de8a94717c"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Zombie/pals/zombie.json",
+      "bytes": 3284,
+      "sha256": "6a70a620cd632d43e892d516591058773f84b5f5f648b78712e4b44ccfbaba51"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Zombie/spawns/zombie-night.json",
+      "bytes": 2223,
+      "sha256": "48ef1f0b804ab70b8e421e6d09fd9717449cfc96f63c9ad011cf1de073da3055"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Zombie/translations/en/zombie.json",
+      "bytes": 548,
+      "sha256": "24b32b17a1a3119a1f17cccc926903d26a45b9798b4aa7bcf795708876eb3787"
+    },
+    {
+      "path": "payload/islands_animals/Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_Zombie/translations/ko/zombie.json",
+      "bytes": 571,
+      "sha256": "88063f2af6ced391b89983aae8ea9fb25af39641f3fd6f8d552b3ad29d8cfcca"
+    },
+    {
+      "path": "payload/islands_animals/Pal/Content/Paks/~mods/PalCraft/L_MC_Desert_T114_P.pak",
+      "bytes": 167347181,
+      "sha256": "0e3ba90fe00293451a2ca95117b8670329bf1aac43fbbed1e5aa9c923a3ec670"
+    },
+    {
+      "path": "payload/islands_animals/Pal/Content/Paks/~mods/PalCraft/L_MC_Jungle_T114_P.pak",
+      "bytes": 209473248,
+      "sha256": "91913edb9da48a5f2c6b6b9f517a3d1ffb2dc94aad0d65bfb35cfa06d371816e"
+    },
+    {
+      "path": "payload/islands_animals/Pal/Content/Paks/~mods/PalCraft/L_MC_Mushroom_T114_P.pak",
+      "bytes": 210716880,
+      "sha256": "a5802f8c885b43f18e1abc722a129e4cebf53f3a6ce1023f68bdff733b98882c"
+    },
+    {
+      "path": "payload/islands_animals/Pal/Content/Paks/~mods/PalCraft/L_MC_Plains_T114_P.pak",
+      "bytes": 217376102,
+      "sha256": "7a77757d5e056287a2e776de4b66cb6faafd8f7cd1e1b5ac6ad24a86d3a080ea"
+    },
+    {
+      "path": "payload/islands_animals/Pal/Content/Paks/~mods/PalCraft/pakchunk19994-minecraft-island_P.pak",
+      "bytes": 5828963,
+      "sha256": "cbd006144d4d761f03bdab4e5ab0cd5b917bebccd092999c2e7179a7d238a1c5"
+    },
+    {
+      "path": "payload/islands_animals/Pal/Content/Paks/~mods/PalCraft/pakchunk19997-minecraft-mobs_P.pak",
+      "bytes": 529216,
+      "sha256": "99a0b3a2a90d92797739c77986220d4b77b58e0a58848c64db524385e6f7d85d"
+    },
+    {
+      "path": "payload/islands_animals/Pal/Content/Paks/~mods/PalCraft/pakchunk19998-minecraft-mob-hit_P.pak",
+      "bytes": 179031,
+      "sha256": "8f239004a2f062c24a8a3515c9fdbf21625538a0505ef3416e2ee9aed8f7015b"
+    },
+    {
+      "path": "payload/islands_animals/Pal/Content/Paks/~mods/PalCraft/pakchunk19999-minecraft-mob-polish_P.pak",
+      "bytes": 905357,
+      "sha256": "ac4d124fb093c551403bbc338be0a164539c8ffbf4adfa91a69ddecc95f7f7b3"
+    },
+    {
+      "path": "payload/islands_animals/Pal/Content/Paks/~mods/PalCraft/pakchunk20001-minecraft-island-actor_P.pak",
+      "bytes": 60085,
+      "sha256": "64dccc189d07178283fafb6bc5b2b35a71043fec1534e4b6e4d1986da477d4e2"
+    },
+    {
+      "path": "payload/islands_animals/Pal/Content/Paks/~mods/PalCraft/pakchunk20081-zombie-polish_P.pak",
+      "bytes": 78081,
+      "sha256": "fbe14e225da40168a26e7f826d52b54f682e174874515c1fa73a4e0f852226f9"
+    },
+    {
+      "path": "payload/islands_animals/Pal/Content/Paks/~mods/PalCraft/pakchunk20083-minecraft-plains_P.pak",
+      "bytes": 198010411,
+      "sha256": "ab78addf4344adbbebd9481caab0e32a9a07c4a06b6b188b2c98c14e3d194d78"
+    },
+    {
+      "path": "payload/islands_animals/Pal/Content/Paks/~mods/PalCraft/pakchunk20088-minecraft-islands_P.pak",
+      "bytes": 313970298,
+      "sha256": "ae73913236fb3093aa05b8eb5fbce72a7cf80dd0c59c26d6db42f3b41252d1cb"
+    },
+    {
+      "path": "payload/islands_animals/Pal/Content/Paks/~mods/PalCraft/pakchunk20089-minecraft-islands_P.pak",
+      "bytes": 173475554,
+      "sha256": "d707d1e0d11cb4fd37ea8302b29c72a1b1feb5ea0cda8e71b5006bce20ce4186"
+    },
+    {
+      "path": "payload/islands_animals/Pal/Content/Paks/~mods/PalCraft/pakchunk20090-minecraft-islands_P.pak",
+      "bytes": 184235248,
+      "sha256": "a0ffe6a011c7306c5f43996788dde064f07f7aa3ef38a177db2c3e5f1adc28e1"
+    },
+    {
+      "path": "payload/islands_animals/Pal/Content/Paks/~mods/PalCraft/pakchunk20091-minecraft-islands_P.pak",
+      "bytes": 12223723,
+      "sha256": "52637752e159558e8c691f1ebc4be68db5c8ade4a24e9773835c18458fc7ca9c"
+    },
+    {
+      "path": "payload/islands_animals/Pal/Content/Paks/~mods/PalCraft/pakchunk20092-spider_P.pak",
+      "bytes": 76353,
+      "sha256": "405807399944c36c3615303e52a990ca4b9ed6741463b14ce00352bd7bd81877"
+    },
+    {
+      "path": "payload/islands_animals/Pal/Content/Paks/~mods/PalCraft/pakchunk20093-creeper_P.pak",
+      "bytes": 85001,
+      "sha256": "c6070bcf792ef615c2af6c1844239b259c1370f931a8420ffdd45ab340386416"
+    },
+    {
+      "path": "payload/islands_animals/Pal/Content/Paks/~mods/PalCraft/pakchunk20095-animals_P.pak",
+      "bytes": 1093944,
+      "sha256": "5e2fbe0bb83679ca354c64145059dcc0e4c11572a5afa9099107e734ae252cb5"
+    },
+    {
+      "path": "payload/islands_animals/Pal/Content/Paks/~mods/PalCraft/pakchunk20099-hidden-hosts_P.pak",
+      "bytes": 47557,
+      "sha256": "5b0645dc8e65f2f7e02fde0e21959480f88ed7b9232ecb32b07788f904e2f149"
+    },
+    {
+      "path": "payload/islands_animals/Pal/Content/Paks/~mods/PalCraft/pakchunk20100-creatures_P.pak",
+      "bytes": 396140,
+      "sha256": "cdabc76f7a9741ad547740439e02ed8d7b048bf483a75883b00ea9fcb32163f5"
+    },
+    {
+      "path": "payload/islands_animals/Pal/Content/Paks/~mods/PalCraft/pakchunk20105-creatures_P.pak",
+      "bytes": 1415054,
+      "sha256": "9edd1916d0ab112afc3922218135e20c54c51f91ab21eb1e9b39749a394a3d4b"
+    },
+    {
+      "path": "payload/islands_animals/Pal/Content/Paks/~mods/PalCraft/pakchunk20106-creatures_P.pak",
+      "bytes": 793464,
+      "sha256": "4ee8c75949e9ed1f806375cbc369645be8de64173e18603f07d81462515a9262"
+    },
+    {
+      "path": "payload/islands_animals/Pal/Content/Paks/~mods/PalCraft/pakchunk20107-creatures_P.pak",
+      "bytes": 1004768,
+      "sha256": "0a0634ba59f744827008a182109c1bd3112aaffde290557fd33b0dc1119ebccd"
+    },
+    {
+      "path": "payload/islands_animals/Pal/Content/Paks/~mods/PalCraft/pakchunk20108-host-lifetime_P.pak",
+      "bytes": 67609,
+      "sha256": "872ae19e8cc9ce5a808275a6a83b046c61f65bcb4033a93b4bbad67f00e58fab"
+    },
+    {
+      "path": "payload/islands_animals/Pal/Content/Paks/~mods/PalCraft/pakchunk20109-costume-faces_P.pak",
+      "bytes": 8394590,
+      "sha256": "7b2e7c1a0c5291eba376aabfdbc1d6dda292830b527732afc2d7106b4fd9697a"
+    },
+    {
+      "path": "payload/islands_animals/Pal/Content/Paks/~mods/PalCraft/pakchunk20123-custom-pals-integrated_P.pak",
+      "bytes": 28634640,
+      "sha256": "69c84e516804f92215349f075b9599ff5431b7ccca04c87c18c605c59cf76f67"
+    },
+    {
+      "path": "payload/islands_animals/Pal/Content/Paks/~mods/PalCraft/pakchunk20124-detailed-island-actors_P.pak",
+      "bytes": 5433431,
+      "sha256": "bca20c67afc2ff05aa596b088fc71eaacbdbb62de1d25fa5f54b1b96302fed8f"
+    },
+    {
+      "path": "payload/islands_animals/Pal/Content/Paks/~mods/PalCraft/pakchunk20125-taskC-materials-warden_P.pak",
+      "bytes": 15773756,
+      "sha256": "51adf36160b2d6ef014f1b0242f995cd4a02852f0808974b084c998c045423c5"
+    },
+    {
+      "path": "payload/islands_animals/Pal/Content/Paks/~mods/PalCraft/pakchunk20126-taskD-bosses_P.pak",
+      "bytes": 2695109,
+      "sha256": "9b701386b723e344a16b19413ae3555af953aadc7093634cd372437edb446e76"
+    },
+    {
+      "path": "payload/islands_animals/Pal/Content/Paks/~mods/PalCraft/pakchunk20140-MinecraftFidelityX4_P.pak",
+      "bytes": 7491194,
+      "sha256": "c5219e6a37717b0d8806547d5c6fcb36fb777ca672cd016632aa1c310e08225c"
+    },
+    {
+      "path": "payload/islands_animals/Pal/Content/Paks/~mods/PalCraft/pakchunk20140-motion-taskT_P.pak",
+      "bytes": 2507496,
+      "sha256": "7659aa64a7fbc4cdc7c349dca3487b6997b5c3531fab049afd0ce837bda96d07"
+    },
+    {
+      "path": "payload/islands_animals/Pal/Content/Paks/~mods/PalCraft/pakchunk20206-MinecraftCoastK_P.pak",
+      "bytes": 1073422,
+      "sha256": "906ccca024225f11c34824a1105705ac9fa217694768ef6c48b83b2b5f726eb9"
+    },
+    {
+      "path": "payload/islands_animals/Pal/Content/Paks/~mods/PalCraft/pakchunk20206-x6-desert_P.pak",
+      "bytes": 27149541,
+      "sha256": "f3ca923fa12f2ce9226a3a66ec7fc96f0150a958d56beb36c03d1dc65c97ab7d"
+    },
+    {
+      "path": "payload/islands_animals/Pal/Content/Paks/~mods/PalCraft/pakchunk20206-x6-jungle_P.pak",
+      "bytes": 37496688,
+      "sha256": "6641d5a764784dd640980ee6655b5013ab323bd9bd117f0114a0b0af50065dcf"
+    },
+    {
+      "path": "payload/islands_animals/Pal/Content/Paks/~mods/PalCraft/pakchunk20206-x6-mushroom_P.pak",
+      "bytes": 28805118,
+      "sha256": "d25a604fe50a92ad33acfce79bf84cf4e506a8cdd6321297c23437d7203a9a67"
+    },
+    {
+      "path": "payload/islands_animals/Pal/Content/Paks/~mods/PalCraft/pakchunk20206-x6-plains_P.pak",
+      "bytes": 33592067,
+      "sha256": "6ff364ac618f58169c778e772fd7c106fcfc5bd74f56238ee56a817068b7ce7c"
+    },
+    {
+      "path": "payload/islands_animals/Pal/Content/Paks/~mods/PalCraft/pakchunk20207-MinecraftIslandL_P.pak",
+      "bytes": 4508471,
+      "sha256": "21e4f0a066c4426e00092b429b9a9b1f99a56d56fdeaac37052d9086e7e80a5d"
+    },
+    {
+      "path": "payload/islands_animals/Pal/Content/Paks/~mods/PalCraft/pakchunk30012-palcraft-audio-islands_animals_P.pak",
+      "bytes": 1436280,
+      "sha256": "dd91983cc2efbe5dc6c268e048e079716217ed3ed0f0c344dbfbaeb7e099ecd8"
+    },
+    {
+      "path": "payload/islands_animals/Pal/Content/Paks/~mods/PalCraft/pakchunk30015-palcraft-raid72-dark_P.pak",
+      "bytes": 13424,
+      "sha256": "51c3c5c9f207599be213630765ac2880d92e2853fdae5347724a715c34b75140"
+    },
+    {
+      "path": "payload/islands_animals/Pal/Content/Paks/~mods/PalCraft/pakchunk30016-palcraft-raid75-panel_P.pak",
+      "bytes": 15566,
+      "sha256": "f86e656a6c1410cc29153909ae693acbf886ffd0c83c80959c3d931174eb16ac"
+    },
+    {
+      "path": "payload/islands_animals/Pal/Content/Paks/~mods/PalCraft/pakchunk30021-palcraft-raidblade_P.pak",
+      "bytes": 37259,
+      "sha256": "354ec0247086d810d7854897091723da4da26c81a3e98058ffa28f4901b7560d"
+    },
+    {
+      "path": "payload/islands_animals/Pal/Content/Paks/~mods/PalCraft/pakchunk30029-palcraft-cast_P.pak",
+      "bytes": 183602,
+      "sha256": "a725ee64210f64ceeecea4dc7ba3ba1aa920a7e1b4257cc72c0fbd04ec2fb24d"
+    },
+    {
+      "path": "payload/islands_animals/Pal/Content/Paks/~mods/PalCraft/pakchunk30030-palcraft-fault_P.pak",
+      "bytes": 254970,
+      "sha256": "d913f2bfe835e5b3b955fe9aae297478f0a9581c84c00f9c15c2510be6134a51"
+    },
+    {
+      "path": "payload/islands_animals/Pal/Content/Paks/~mods/PalCraft/pakchunk30036-palcraft-movement_P.pak",
+      "bytes": 44000,
+      "sha256": "1c41a727f488c3e1a3b23c051cdb072ddeffe9af938defba50ee6fb1ea4c9a79"
+    },
+    {
+      "path": "payload/islands_animals/Pal/Content/Paks/~mods/PalCraft/pakchunk30037-palcraft-revenant_P.pak",
+      "bytes": 14870,
+      "sha256": "d2b517b6eb7183a4029b89f6bc9d454cc536708468c0eb2669d504dfa7f2ef53"
+    },
+    {
+      "path": "payload/islands_animals/Pal/Content/Paks/~mods/PalCraft/pakchunk30038-palcraft-zombie251_P.pak",
+      "bytes": 229742,
+      "sha256": "9eed1b4a9158d5dddb21b4ba2902dea29a2e5b8c3b9eeec00c4954c834a274b1"
+    },
+    {
+      "path": "payload/islands_animals/Pal/Content/Paks/~mods/PalCraft/pakchunk30039-palcraft-creatures256_P.pak",
+      "bytes": 5669608,
+      "sha256": "8a4509a8a924ef25f57ca5d904e53bce167f015e085437f19be933c40a6b6c81"
+    },
+    {
+      "path": "payload/islands_animals/Pal/Content/Paks/~mods/PalCraft/pakchunk30040-palcraft-motion258_P.pak",
+      "bytes": 244702,
+      "sha256": "18b3eb63eb0033fa9568c2c6eb1b16ec72607903a7f1b76ec367b3ad90ebb644"
+    },
+    {
+      "path": "payload/islands_animals/Pal/Content/Paks/~mods/PalCraft/pakchunk30041-palcraft-driver259_P.pak",
+      "bytes": 31588,
+      "sha256": "3001b018efa110f40030e8e007774cd1643bdfd9525a3a5a847d407025d25307"
+    },
+    {
+      "path": "payload/islands_animals/Pal/Content/Paks/~mods/PalCraft/pakchunk30042-palcraft-archer261_P.pak",
+      "bytes": 33690,
+      "sha256": "a1ed7826abf76eb48a7dacd9a210858eeb90351832442e4ff558dd6e48ef0e6e"
+    },
+    {
+      "path": "payload/islands_animals/Pal/Content/Paks/~mods/PalCraft/pakchunk30043-palcraft-fleet263_P.pak",
+      "bytes": 2093648,
+      "sha256": "9e68a3ba09ec335e5ca99bb824280948d8b455096eb2ea9b2f555dc2ae6353e0"
+    },
+    {
+      "path": "payload/islands_animals/Pal/Content/Paks/~mods/PalCraft/pakchunk30048-palcraft-warden275_P.pak",
+      "bytes": 42528,
+      "sha256": "8371895e1da6f10225d693fdf4c401c8c3651dfb86104d271ba3c6f12af7000b"
+    },
+    {
+      "path": "payload/islands_animals/Pal/Content/Paks/~mods/PalCraft/pakchunk30049-palcraft-warden277_P.pak",
+      "bytes": 164021,
+      "sha256": "82e3bd2ba6dcca6d73669f452cc5f1fbace35f68ef619b3cef85376fbe696227"
+    },
+    {
+      "path": "payload/islands_animals/Pal/Content/Paks/~mods/PalCraft/pakchunk30050-palcraft-warden281_P.pak",
+      "bytes": 24683,
+      "sha256": "b450d358ad22cf04e0fee2d31837d6311921b6b11835d1a429d03ac2076c81e1"
+    },
+    {
+      "path": "payload/islands_animals/Pal/Content/Paks/~mods/PalCraft/pakchunk30051-palcraft-warden282_P.pak",
+      "bytes": 52984,
+      "sha256": "8779c1a73cbdf83ce7975d574d2c3c2c00190b3efdf61b31dfaa3ce319779a43"
+    },
+    {
+      "path": "payload/islands_animals/Pal/Content/Paks/~mods/PalCraft/pakchunk30052-palcraft-warden288_P.pak",
+      "bytes": 65698,
+      "sha256": "a485e00142d125b09af53ac4795cd830ba16786ab3e2a7cec4ca3e86d30b2e08"
+    },
+    {
+      "path": "payload/islands_animals/Pal/Content/Paks/~mods/PalCraft/pakchunk30053-palcraft-warden290_P.pak",
+      "bytes": 176602,
+      "sha256": "60962e4254689908876195242d8037343ff449d209993c26feadfea8bc60d586"
+    },
+    {
+      "path": "payload/islands_animals/Pal/Content/Paks/~mods/PalCraft/pakchunk30054-palcraft-fleet291_P.pak",
+      "bytes": 2693503,
+      "sha256": "f12da8aedd972026fdf40519b25f654642825a2db543b14ce87866e215b92d6a"
+    },
+    {
+      "path": "payload/islands_animals/Pal/Content/Paks/~mods/PalCraft/pakchunk30055-palcraft-fleet292_P.pak",
+      "bytes": 173921,
+      "sha256": "fe2cb04c902c0c4a835ba293334700247354f9105837494be7ef470bfaed98c5"
+    },
+    {
+      "path": "payload/islands_animals/Pal/Content/Paks/~mods/PalCraft/pakchunk30056-palcraft-fleet295_P.pak",
+      "bytes": 423221,
+      "sha256": "14dc4ea893f6dcc9006849ea8f19817b6130bbbcddb0d26b647bc4f27682102b"
+    },
+    {
+      "path": "payload/islands_animals/Pal/Content/Paks/~mods/PalCraft/pakchunk30057-palcraft-koa304_P.pak",
+      "bytes": 11497,
+      "sha256": "cb490ed9f5a938c68e584201696dca3e3e9aec3a951c9db98a607973888d4cf7"
+    },
+    {
+      "path": "payload/islands_animals/Pal/Content/Paks/~mods/PalCraft/pakchunk30058-palcraft-koa305_P.pak",
+      "bytes": 42192,
+      "sha256": "084e6b9671de74116de4aed9792061728b59293b6dfe38d55f50c02105a77817"
+    },
+    {
+      "path": "payload/islands_animals/Pal/Content/Paks/~mods/PalCraft/pakchunk30059-palcraft-koa307_P.pak",
+      "bytes": 42869,
+      "sha256": "118451c960900354d3995e8c996b7b63f39ae22f6911bdeb1a78e83dcf94c318"
+    },
+    {
+      "path": "payload/islands_animals/Pal/Content/Paks/~mods/PalCraft/pakchunk30060-palcraft-merchants309_P.pak",
+      "bytes": 76190,
+      "sha256": "1d133ba2b7a39499bbd1e952fa6c1aa0e3f7069b0df3b38aeb20245b5e5238e5"
+    },
+    {
+      "path": "payload/islands_animals/Pal/Content/Paks/~mods/PalCraft/pakchunk30061-palcraft-merchantmotion310_P.pak",
+      "bytes": 33880,
+      "sha256": "47cc635743477128675ab8f04e7550a84480e193481069bb9844efb737aec58b"
+    },
+    {
+      "path": "payload/islands_animals/Pal/Content/Paks/~mods/PalCraft/pakchunk30062-palcraft-shoulders311_P.pak",
+      "bytes": 31598,
+      "sha256": "0e8f0401c90b0e4d23a083df4683917a9ed9dec7eb51e7fd5dbbbb8da2912fe5"
+    },
+    {
+      "path": "README.md",
+      "bytes": 2403,
+      "sha256": "9ebe3d21a38ac1e5be885630588c89185f8b8701a624c994ffe4f7863ce61df7"
+    },
+    {
+      "path": "RELEASE_NOTES.md",
+      "bytes": 2403,
+      "sha256": "9ebe3d21a38ac1e5be885630588c89185f8b8701a624c994ffe4f7863ce61df7"
+    },
+    {
+      "path": "START-HERE.txt",
+      "bytes": 2403,
+      "sha256": "9ebe3d21a38ac1e5be885630588c89185f8b8701a624c994ffe4f7863ce61df7"
+    },
+    {
+      "path": "THIRD_PARTY.md",
+      "bytes": 1645,
+      "sha256": "a760fed42cb525d95a0e126dc0d04da3c630c64a3648f10e9cab4cee5c7433b7"
+    },
+    {
+      "path": "Uninstall-PalCraft.bat",
+      "bytes": 243,
+      "sha256": "39e15cb1d8864b6c151364fdf305424f856bcbee238eef34615a2e09d63908ae"
+    },
+    {
+      "path": "installer/Dependencies.ps1",
+      "bytes": 5675,
+      "sha256": "9a58bf3e9d3372495af19a900fb7c7afa25c770d7fa89262a12cc2fa35e7230a"
+    }
+  ]
+}
