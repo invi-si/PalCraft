@@ -1,4 +1,4 @@
-﻿<#
+<#
   PalCraft installer - Windows PowerShell 5.1 + WinForms, no extra runtimes.
   Launch through Install-PalCraft.bat (or: powershell -ExecutionPolicy Bypass -File PalCraft-Installer.ps1).
   See README.md in this folder for the developer documentation.
@@ -29,7 +29,7 @@ $script:SteamAppId = '1623730'
 $script:SupportedMcVersions = @('1.21.11')   # versions whose data bindings passed equivalence (Initialize-LocalData enforces it)
 $script:MinPalSchema = [version]'0.6.71'
 $script:BaselineUe4ss = '2281fa31'
-$script:Ue4ssUrl = 'https://github.com/Okaetsu/RE-UE4SS/releases/tag/experimental-palworld'
+$script:Ue4ssUrl = 'https://github.com/Okaetsu/RE-UE4SS/releases/tag/palworld-4.0.0'
 $script:PalSchemaUrl = 'https://github.com/Okaetsu/PalSchema/releases'
 $script:Dry = [bool]$WhatIf
 $script:UiLog = $null
@@ -237,6 +237,8 @@ function Get-PalworldProblem {
 }
 
 # ----------------------------------------------------------------- dependencies
+$helper=Join-Path $PSScriptRoot 'Dependencies.ps1'
+if (Test-Path -LiteralPath $helper) { . $helper }
 function Get-DependencyInfo {
   # UE4SS layouts: <game>\Mods\NativeMods\UE4SS (Palworld mod-loader layout) or <game>\Pal\Binaries\Win64 (dwmapi proxy).
   param([string]$Game)
@@ -251,7 +253,7 @@ function Get-DependencyInfo {
     $dll = Test-Path -LiteralPath (Join-Path $c.Dir 'UE4SS.dll')
     $proxy = (Test-Path -LiteralPath (Join-Path $c.Dir 'dwmapi.dll')) -or (Test-Path -LiteralPath (Join-Path $win64 'dwmapi.dll'))
     $modsDir = Join-Path $c.Dir $c.Mods
-    if ($dll -or ($proxy -and (Test-Path -LiteralPath $modsDir -PathType Container))) {
+    if ($dll) {
       $info.Ue4ssOk = $true; $info.Ue4ssDir = $c.Dir; $info.ModsDir = $modsDir; $info.ModsPrefix = $c.Prefix
       break
     }
@@ -282,9 +284,13 @@ function Get-DependencyProblems {
   # Level 'error' blocks installation; 'warn' is shown and logged only. Dep = which download link applies.
   param($Dep)
   $p = New-Object System.Collections.ArrayList
+  if ($Dep.PSObject.Properties['Downloads']) {
+    if ($Dep.Conflict) { return [pscustomobject]@{Level='error'; Key='deps_conflict'; Args=@(); Dep='ue4ss'} }
+    if ($Dep.Downloads.Count) { [void]$p.Add([pscustomobject]@{Level='warn'; Key='deps_auto'; Args=@(($Dep.Downloads.Name -join ', ')); Dep='auto'}) }
+  }
   if (-not $Dep.Ue4ssOk) { [void]$p.Add([pscustomobject]@{ Level = 'error'; Key = 'deps_missing_ue4ss'; Args = @(); Dep = 'ue4ss' }) }
   else {
-    $pw4 = $Dep.Ue4ssName -eq 'UE4SS Palworld Workshop' -and $Dep.Ue4ssVersion -eq '4.0.0'
+    $pw4 = $Dep.Ue4ssVersion -eq '4.0.0'
     $minimum = if ($pw4) { [version]'0.6.72' } else { $script:MinPalSchema }
     if ($Dep.Ue4ssName -and $Dep.Ue4ssName -notmatch 'Palworld') {
       [void]$p.Add([pscustomobject]@{ Level = 'warn'; Key = 'deps_ue4ss_vanilla'; Args = @($Dep.Ue4ssName); Dep = 'ue4ss' })
@@ -311,6 +317,7 @@ function Get-DependencyProblems {
 
 function Format-DependencyProblem {
   param($P)
+  if ($P.Dep -eq 'auto') { return (T $P.Key $P.Args) }
   $url = if ($P.Dep -eq 'palschema') { $script:PalSchemaUrl } else { $script:Ue4ssUrl }
   return ((T $P.Key $P.Args) + ' ' + $url)
 }
@@ -1133,6 +1140,7 @@ function Invoke-Install {
     $previousConfig = Resolve-UnderRoot $Game ($om.palcraft_dir + '/config.ini')
   }
   $preferences = Get-PalCraftPreferences $previousConfig $packs
+  Install-PalCraftDependencies $Game $Dep
   if ($old) {
     Write-Log "previous install found; item and Pal continuity checked"
     [void](Remove-ManifestFiles $Game $om $false)
@@ -1303,7 +1311,7 @@ function Update-GuiState {
   if ($gp) { $u.GameStatus.Text = T $gp; $u.DepStatus.Text = ''; $ready = $false }
   else {
     $u.G = $g; $u.GameStatus.Text = T 'game_found'
-    $dep = Get-DependencyInfo $g; $u.Dep = $dep
+    $dep = Get-PalCraftPlan $g; $u.Dep = $dep
     $probs = @(Get-DependencyProblems $dep)
     if ($probs.Count -eq 0) { $u.DepStatus.Text = T 'deps_ok' }
     else {
@@ -1541,6 +1549,7 @@ if ($Silent -or $Uninstall -or $Migrate) {
     if ($Uninstall) { [void](Invoke-Uninstall $game ([bool]$RemoveSaves)); exit 0 }
     $dep = Get-DependencyInfo $game
     if ($Migrate) { [void](Invoke-Migration $game $dep); exit 0 }
+    $dep = Get-PalCraftPlan $game
     $probs = @(Get-DependencyProblems $dep)
     foreach ($w in @($probs | Where-Object { $_.Level -eq 'warn' })) { Write-Log (Format-DependencyProblem $w) 'WARN' }
     $errs = @($probs | Where-Object { $_.Level -eq 'error' })

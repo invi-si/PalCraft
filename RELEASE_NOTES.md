@@ -4,9 +4,11 @@
 
 ## 다운로드
 
-- **Installer-and-Overlay.zip** 하나로 설치, 개인용 ZIP 생성, 제거가 가능합니다. 전체 압축을 풀고 Install-PalCraft.bat 또는 Make-Overlay.bat 중 하나만 실행하세요.
+**설치기 r2**는 빠진 선행 모드만 공식 GitHub에서 받아 SHA-256으로 확인합니다. 처음 설치할 때는 인터넷 연결이 필요합니다. 호환되는 기존 UE4SS와 PalSchema는 그대로 두며, 팰크래프트를 제거해도 두 모드는 남습니다. 새 설치에는 UE4SS 4.0.0과 PalSchema 0.6.73을 사용합니다. 게임 콘텐츠는 beta.2와 같습니다.
+
+- [**Installer-and-Overlay-r2.zip**](https://github.com/invi-si/PalCraft/releases/download/v1.2.0-beta.2/PalCraft-v1.2.0-beta.2-Installer-and-Overlay-r2.zip) 하나로 설치, 개인용 ZIP 생성, 제거가 가능합니다. 전체 압축을 풀고 Install-PalCraft.bat 또는 Make-Overlay.bat 중 하나만 실행하세요.
 - **Uninstaller.zip**은 설치 폴더를 지운 사용자를 위한 별도 제거기입니다. 게임 폴더에 남은 설치 기록을 읽습니다.
-- **SHA256SUMS.txt**는 위 파일 두 개의 검증용입니다. 아래 Source code는 개발용입니다.
+- **SHA256SUMS-r2.txt**는 r2 설치기 검증용입니다. 기존 SHA256SUMS.txt는 구형 설치기와 별도 제거기용입니다. 아래 Source code는 개발용입니다.
 
 Palworld용 UE4SS 및 PalSchema 0.6.71 이상이 필요합니다. Workshop 4.0은 0.6.72 이상을 사용하세요. 본인 소유의 Minecraft Java Edition 1.21.11 바닐라를 먼저 실행하세요. 각 PC에서 로컬 리소스를 가져오므로 완성된 개인용 ZIP은 재배포하지 마세요.
 
@@ -22,4 +24,4 @@ Palworld용 UE4SS 및 PalSchema 0.6.71 이상이 필요합니다. Workshop 4.0�
 
 월드에 따라 위더나 워든의 이동·공격이 멈출 수 있습니다. 일부 PalSchema 0.6.72 환경에서 게임 함수 네 개를 찾지 못해 잘못된 아이템의 자동 정리가 동작하지 않을 수 있습니다. 첫 메뉴를 열 때 지연도 발생할 수 있습니다.
 
-**English** · Public beta for Windows single player. Back up saves. Extract Installer-and-Overlay and run Install-PalCraft.bat or Make-Overlay.bat. You need UE4SS for Palworld, compatible PalSchema and a local vanilla Minecraft Java 1.21.11 installation. Never redistribute generated overlays. [English guide](https://github.com/invi-si/PalCraft/blob/main/README.en.md).
+**English** · Public beta for Windows single player. Back up saves. Extract Installer-and-Overlay and run Install-PalCraft.bat or Make-Overlay.bat. Installer r2 downloads only missing prerequisites from the official GitHub releases and checks SHA-256. A clean install uses UE4SS 4.0.0 and PalSchema 0.6.73. Compatible installations are preserved. Never combine Workshop and manual loaders. Uninstalling PalCraft leaves shared dependencies intact. Launch vanilla Minecraft Java 1.21.11 once first. Never redistribute generated overlays. [English guide](https://github.com/invi-si/PalCraft/blob/main/README.en.md).

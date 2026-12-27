@@ -40,7 +40,7 @@ if ($Mode -eq 'Remove') {
   return
 }
 if ($Preview) { throw 'Preview is for removal only.' }
-$dep=Get-DependencyInfo $Target
+$dep=Get-PalCraftPlan $Target
 foreach ($issue in @(Get-DependencyProblems $dep)) {
   if ($issue.Level -eq 'error') { throw (Format-DependencyProblem $issue) }
 }
@@ -75,6 +75,7 @@ $receipt.game_dir='.'
 foreach ($item in Get-ChildItem -LiteralPath $work -Force -Recurse) {
   if ($item.Attributes -band [IO.FileAttributes]::ReparsePoint) { throw 'Unexpected link in output.' }
   if ($item.PSIsContainer) { continue }
+  if ($dep.PSObject.Properties["AddedFiles"] -and $dep.AddedFiles.ContainsKey($item.FullName)) { continue }
   $rel=Get-RelPath $work $item.FullName
   if ($rel -notmatch ('^('+[regex]::Escape($dep.ModsPrefix)+'/(PalCraft/|PalSchema/mods/PalCraft_[^/]+/)|Pal/Content/Paks/~mods/PalCraft/[^/]+\.pak$)')) { throw "Unexpected output: $rel" }
 }

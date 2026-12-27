@@ -4,12 +4,24 @@
 
 - Windows 싱글 플레이용입니다. Xbox 및 Game Pass 설치 경로와 멀티플레이는 지원 대상으로 안내하지 않습니다.
 - 게임을 종료하고 세이브, 모드 설정, 개인 스킨을 백업합니다. 기존 버전에서 수동 설치로 넘어간다면 기존 제거기를 먼저 실행하세요.
-- [Palworld용 UE4SS](https://github.com/Okaetsu/RE-UE4SS/releases/tag/experimental-palworld), [PalSchema](https://github.com/Okaetsu/PalSchema/releases) 0.6.71 이상을 준비합니다. Workshop 4.0 사용 시 0.6.72 이상이 필요합니다.
+- **설치기 r2**는 빠진 선행 모드만 공식 GitHub에서 받아 SHA-256으로 확인합니다. 처음 설치할 때는 인터넷 연결이 필요합니다. 호환되는 기존 UE4SS와 PalSchema는 그대로 두며, 팰크래프트를 제거해도 두 모드는 남습니다.
 - 본인이 보유한 Minecraft Java 1.21.11 바닐라를 한 번 실행하세요. 리소스 폴더는 보통 `%APPDATA%\.minecraft`입니다. 다른 버전의 jar나 리소스 팩만으로 대체할 수 없습니다.
+
+## 선행 모드를 고르는 방식
+
+| 기존 상태 | 설치기 r2 동작 |
+|---|---|
+| 둘 다 없음 | [UE4SS 4.0.0](https://github.com/Okaetsu/RE-UE4SS/releases/tag/palworld-4.0.0)과 [PalSchema 0.6.73](https://github.com/Okaetsu/PalSchema/releases/tag/0.6.73) 설치 |
+| UE4SS 4.0.0만 있음 | PalSchema 0.6.73만 추가 |
+| UE4SS 2281fa31만 있음 | [PalSchema 0.6.71](https://github.com/Okaetsu/PalSchema/releases/tag/0.6.71)만 추가 |
+| 호환되는 두 모드가 있음 | 다운로드와 선행 모드 설치 생략 |
+| 중복 로더, 불완전한 설치, 호환되지 않는 구버전 | 덮어쓰지 않고 중단. 기존 설치처에서 호환 버전을 맞춘 후 다시 실행 |
+
+Workshop판과 수동판 UE4SS를 함께 로드하면 충돌합니다. 다른 로더 경로나 비활성화된 모드는 자동으로 판별하지 못할 수 있습니다. 4.0.0에는 PalSchema 0.6.72 이상이 필요합니다. 수동 ZIP에는 생성 당시 빠져 있던 선행 모드가 들어가므로 같은 PC에서 설치 상태가 바뀌기 전에만 적용하세요. GitHub 연결이나 해시 검증이 실패하면 파일을 임의로 바꾸지 말고 오류를 제보하세요.
 
 ## 설치
 
-[Releases](https://github.com/invi-si/PalCraft/releases/tag/v1.2.0-beta.2) → Assets에서 Installer-and-Overlay.zip을 받으세요. 선택 사항으로 PowerShell의 `Get-FileHash 파일명.zip` 결과를 같은 릴리스의 SHA256SUMS.txt와 비교할 수 있습니다. 둘이 다르면 실행하지 마세요. ZIP 전체를 짧은 경로에 풀고 아래 중 하나만 선택하세요.
+[Releases](https://github.com/invi-si/PalCraft/releases/tag/v1.2.0-beta.2) → Assets에서 [Installer-and-Overlay-r2.zip](https://github.com/invi-si/PalCraft/releases/download/v1.2.0-beta.2/PalCraft-v1.2.0-beta.2-Installer-and-Overlay-r2.zip)을 받으세요. 선택 사항으로 PowerShell의 `Get-FileHash 파일명.zip` 결과를 같은 릴리스의 SHA256SUMS-r2.txt와 비교할 수 있습니다. 둘이 다르면 실행하지 마세요. ZIP 전체를 짧은 경로에 풀고 아래 중 하나만 선택하세요.
 
 | 원하는 방식 | 실행 파일 | 절차 |
 |---|---|---|
