@@ -1,3 +1,5 @@
+> **v1.2.0-beta.2** See [the release manifest](release/manifest-v1.2.0-beta.2.json) and [installation guide](INSTALL.md). The historical v1.1 steps below cannot rebuild the complete beta archive.
+
 > **v1.1 accepted:** current release is PalCraft-v1.1.zip. The VF payload is
 > preserved exactly during RV promotion. Historical candidate instructions below
 > describe earlier build stages; they do not revoke the recorded v1.1 acceptance.
