@@ -19,7 +19,7 @@
     "WeaponEquip": false,
     "Hp": 150,
     "MeleeAttack": 130,
-    "ShotAttack": 90,
+    "ShotAttack": 95,
     "Defense": 140,
     "Support": 100,
     "CraftSpeed": 100,
@@ -95,11 +95,11 @@
     "PassiveSkill4": "None",
     "FirstDefeatRewardItemID": "None",
     "IsUncapturable": false,
-    "BlueprintAssetPath": "/Game/CustomPalsA1/BP_Mossback.BP_Mossback_C",
+    "BlueprintAssetPath": "/Game/Fleet292/BP_Mossback.BP_Mossback_C",
     "IconAssetPath": "/Game/CustomPalsA1/T_MossbackIcon.T_MossbackIcon",
     "AbilitiesByLevel": [
       {
-        "WazaID": "EPalWazaID::Unique_PinkCat_CatPunch",
+        "WazaID": "EPalWazaID::Unique_CP_Mossback_Bash",
         "Level": 1
       }
     ],

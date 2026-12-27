@@ -1,11 +1,7 @@
 {
   "DT_PartnerSkillParameter": {
     "MC_EnderDragon": {
-      "RestrictionItems": [
-        {
-          "Key": "MC_Saddle"
-        }
-      ],
+      "RestrictionItems": [],
       "ActiveSkill": {
         "SkillName": "Unknown",
         "WazaID": "None",
@@ -22,19 +18,214 @@
       },
       "PassiveSkills": [
         {
-          "SkillAndParametersArray": []
+          "SkillAndParametersArray": [
+            {
+              "SkillName": {
+                "Key": "PC_Species_MC_EnderDragon"
+              },
+              "Parameters": {
+                "DelayTime": 0,
+                "WorkType": "None",
+                "bAssignPassiveIgnoreCurrentWorkType": false,
+                "MapObjectId": [],
+                "ItemId": [],
+                "AssignOthers": false,
+                "TargetElementType": "None",
+                "PalTribeIds": [],
+                "bNotAssignSelf": false,
+                "TriggerParam": {
+                  "TargetTribeIds": []
+                },
+                "ItemParam": {
+                  "ItemTypeA": "None",
+                  "ItemTypeB": "None",
+                  "ItemIds": [],
+                  "ExcludedItemIds": [],
+                  "bIsContainNoItemId": false,
+                  "WeaponType": "None",
+                  "WeaponTypes": [],
+                  "bMeleeOnly": false
+                },
+                "RegeneParam": {
+                  "Interval": 0
+                },
+                "OtherOtomoConditionParam": {
+                  "TargetElementType": "None",
+                  "TargetElementTypes": [],
+                  "PalTribeIds": []
+                },
+                "FloatValue1": 0
+              }
+            }
+          ]
         },
         {
-          "SkillAndParametersArray": []
+          "SkillAndParametersArray": [
+            {
+              "SkillName": {
+                "Key": "PC_Species_MC_EnderDragon"
+              },
+              "Parameters": {
+                "DelayTime": 0,
+                "WorkType": "None",
+                "bAssignPassiveIgnoreCurrentWorkType": false,
+                "MapObjectId": [],
+                "ItemId": [],
+                "AssignOthers": false,
+                "TargetElementType": "None",
+                "PalTribeIds": [],
+                "bNotAssignSelf": false,
+                "TriggerParam": {
+                  "TargetTribeIds": []
+                },
+                "ItemParam": {
+                  "ItemTypeA": "None",
+                  "ItemTypeB": "None",
+                  "ItemIds": [],
+                  "ExcludedItemIds": [],
+                  "bIsContainNoItemId": false,
+                  "WeaponType": "None",
+                  "WeaponTypes": [],
+                  "bMeleeOnly": false
+                },
+                "RegeneParam": {
+                  "Interval": 0
+                },
+                "OtherOtomoConditionParam": {
+                  "TargetElementType": "None",
+                  "TargetElementTypes": [],
+                  "PalTribeIds": []
+                },
+                "FloatValue1": 0
+              }
+            }
+          ]
         },
         {
-          "SkillAndParametersArray": []
+          "SkillAndParametersArray": [
+            {
+              "SkillName": {
+                "Key": "PC_Species_MC_EnderDragon"
+              },
+              "Parameters": {
+                "DelayTime": 0,
+                "WorkType": "None",
+                "bAssignPassiveIgnoreCurrentWorkType": false,
+                "MapObjectId": [],
+                "ItemId": [],
+                "AssignOthers": false,
+                "TargetElementType": "None",
+                "PalTribeIds": [],
+                "bNotAssignSelf": false,
+                "TriggerParam": {
+                  "TargetTribeIds": []
+                },
+                "ItemParam": {
+                  "ItemTypeA": "None",
+                  "ItemTypeB": "None",
+                  "ItemIds": [],
+                  "ExcludedItemIds": [],
+                  "bIsContainNoItemId": false,
+                  "WeaponType": "None",
+                  "WeaponTypes": [],
+                  "bMeleeOnly": false
+                },
+                "RegeneParam": {
+                  "Interval": 0
+                },
+                "OtherOtomoConditionParam": {
+                  "TargetElementType": "None",
+                  "TargetElementTypes": [],
+                  "PalTribeIds": []
+                },
+                "FloatValue1": 0
+              }
+            }
+          ]
         },
         {
-          "SkillAndParametersArray": []
+          "SkillAndParametersArray": [
+            {
+              "SkillName": {
+                "Key": "PC_Species_MC_EnderDragon"
+              },
+              "Parameters": {
+                "DelayTime": 0,
+                "WorkType": "None",
+                "bAssignPassiveIgnoreCurrentWorkType": false,
+                "MapObjectId": [],
+                "ItemId": [],
+                "AssignOthers": false,
+                "TargetElementType": "None",
+                "PalTribeIds": [],
+                "bNotAssignSelf": false,
+                "TriggerParam": {
+                  "TargetTribeIds": []
+                },
+                "ItemParam": {
+                  "ItemTypeA": "None",
+                  "ItemTypeB": "None",
+                  "ItemIds": [],
+                  "ExcludedItemIds": [],
+                  "bIsContainNoItemId": false,
+                  "WeaponType": "None",
+                  "WeaponTypes": [],
+                  "bMeleeOnly": false
+                },
+                "RegeneParam": {
+                  "Interval": 0
+                },
+                "OtherOtomoConditionParam": {
+                  "TargetElementType": "None",
+                  "TargetElementTypes": [],
+                  "PalTribeIds": []
+                },
+                "FloatValue1": 0
+              }
+            }
+          ]
         },
         {
-          "SkillAndParametersArray": []
+          "SkillAndParametersArray": [
+            {
+              "SkillName": {
+                "Key": "PC_Species_MC_EnderDragon"
+              },
+              "Parameters": {
+                "DelayTime": 0,
+                "WorkType": "None",
+                "bAssignPassiveIgnoreCurrentWorkType": false,
+                "MapObjectId": [],
+                "ItemId": [],
+                "AssignOthers": false,
+                "TargetElementType": "None",
+                "PalTribeIds": [],
+                "bNotAssignSelf": false,
+                "TriggerParam": {
+                  "TargetTribeIds": []
+                },
+                "ItemParam": {
+                  "ItemTypeA": "None",
+                  "ItemTypeB": "None",
+                  "ItemIds": [],
+                  "ExcludedItemIds": [],
+                  "bIsContainNoItemId": false,
+                  "WeaponType": "None",
+                  "WeaponTypes": [],
+                  "bMeleeOnly": false
+                },
+                "RegeneParam": {
+                  "Interval": 0
+                },
+                "OtherOtomoConditionParam": {
+                  "TargetElementType": "None",
+                  "TargetElementTypes": [],
+                  "PalTribeIds": []
+                },
+                "FloatValue1": 0
+              }
+            }
+          ]
         }
       ],
       "TextReferencePassiveSkills": []

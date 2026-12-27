@@ -1,4 +1,4 @@
-<#
+﻿<#
   PalCraft installer - Windows PowerShell 5.1 + WinForms, no extra runtimes.
   Launch through Install-PalCraft.bat (or: powershell -ExecutionPolicy Bypass -File PalCraft-Installer.ps1).
   See README.md in this folder for the developer documentation.
@@ -24,7 +24,7 @@ param(
   [switch]$LibraryOnly      # dot-source: define functions only (used by tests)
 )
 
-$script:InstallerVersion = '1.1-CANDIDATE'
+$script:InstallerVersion = '1.2.0-beta.2'
 $script:SteamAppId = '1623730'
 $script:SupportedMcVersions = @('1.21.11')   # versions whose data bindings passed equivalence (Initialize-LocalData enforces it)
 $script:MinPalSchema = [version]'0.6.71'
@@ -261,7 +261,12 @@ function Get-DependencyInfo {
   if ($info.Ue4ssOk) {
     $ij = Join-Path $info.Ue4ssDir 'Info.json'
     if (Test-Path -LiteralPath $ij -PathType Leaf) {
-      try { $o = [IO.File]::ReadAllText($ij, [Text.Encoding]::UTF8) | ConvertFrom-Json; $info.Ue4ssName = [string]$o.ModName; $info.Ue4ssVersion = [string]$o.Version } catch { }
+      try {
+        $o = [IO.File]::ReadAllText($ij, [Text.Encoding]::UTF8) | ConvertFrom-Json
+        $info.Ue4ssName = [string]$o.ModName
+        $info.Ue4ssVersion = [string]$o.Version
+        if ($o.PackageName -eq 'UE4SSExperimentalPW') { $info.Ue4ssName = 'UE4SS Palworld Workshop' }
+      } catch { }
     }
   }
   if ($info.PalSchemaOk) {
@@ -279,9 +284,11 @@ function Get-DependencyProblems {
   $p = New-Object System.Collections.ArrayList
   if (-not $Dep.Ue4ssOk) { [void]$p.Add([pscustomobject]@{ Level = 'error'; Key = 'deps_missing_ue4ss'; Args = @(); Dep = 'ue4ss' }) }
   else {
+    $pw4 = $Dep.Ue4ssName -eq 'UE4SS Palworld Workshop' -and $Dep.Ue4ssVersion -eq '4.0.0'
+    $minimum = if ($pw4) { [version]'0.6.72' } else { $script:MinPalSchema }
     if ($Dep.Ue4ssName -and $Dep.Ue4ssName -notmatch 'Palworld') {
       [void]$p.Add([pscustomobject]@{ Level = 'warn'; Key = 'deps_ue4ss_vanilla'; Args = @($Dep.Ue4ssName); Dep = 'ue4ss' })
-    } elseif ($Dep.Ue4ssVersion -and $Dep.Ue4ssVersion -ne $script:BaselineUe4ss) {
+    } elseif (-not $pw4 -and $Dep.Ue4ssVersion -and $Dep.Ue4ssVersion -ne $script:BaselineUe4ss) {
       [void]$p.Add([pscustomobject]@{ Level = 'warn'; Key = 'deps_ue4ss_version'; Args = @($Dep.Ue4ssVersion, $script:BaselineUe4ss); Dep = 'ue4ss' })
     }
     if (-not $Dep.PalSchemaOk) { [void]$p.Add([pscustomobject]@{ Level = 'error'; Key = 'deps_missing_palschema'; Args = @(); Dep = 'palschema' }) }
@@ -289,10 +296,12 @@ function Get-DependencyProblems {
     else {
       $pv = $Dep.PalSchemaVersion   # file versions are 4-part (0.6.71.0); compare major.minor.build only
       $pv3 = New-Object Version($pv.Major, $pv.Minor, [Math]::Max(0, $pv.Build))
-      if ($pv3 -lt $script:MinPalSchema) {
-        [void]$p.Add([pscustomobject]@{ Level = 'error'; Key = 'deps_palschema_old'; Args = @($pv3.ToString(), $script:MinPalSchema.ToString()); Dep = 'palschema' })
-      } elseif ($pv3 -gt $script:MinPalSchema) {
-        [void]$p.Add([pscustomobject]@{ Level = 'warn'; Key = 'deps_palschema_newer'; Args = @($pv3.ToString(), $script:MinPalSchema.ToString()); Dep = 'palschema' })
+      if ($pv3 -lt $minimum) {
+        [void]$p.Add([pscustomobject]@{ Level = 'error'; Key = 'deps_palschema_old'; Args = @($pv3.ToString(), $minimum.ToString()); Dep = 'palschema' })
+      } elseif ($pv3 -gt $minimum -and -not $pw4) {
+        [void]$p.Add([pscustomobject]@{ Level = 'warn'; Key = 'deps_palschema_newer'; Args = @($pv3.ToString(), $minimum.ToString()); Dep = 'palschema' })
+      } elseif ($pw4 -and $pv3 -eq $minimum) {
+        [void]$p.Add([pscustomobject]@{ Level = 'warn'; Key = 'deps_palschema_cleanup'; Args = @(); Dep = 'palschema' })
       }
     }
   }
@@ -922,31 +931,210 @@ function Invoke-Uninstall {
   return $removed
 }
 
+function Get-PalCraftDefinitionKeys {
+  param([string]$Path, [ValidateSet('items','pals')][string]$Kind)
+  try {
+    $data = [IO.File]::ReadAllText($Path, [Text.Encoding]::UTF8) | ConvertFrom-Json -ErrorAction Stop
+    if ($data -isnot [pscustomobject]) { throw 'Expected a definition object' }
+  } catch { throw (New-InstallError 2 (T ($Kind + '_invalid') @($Path))) }
+  foreach ($key in $data.PSObject.Properties.Name) {
+    if ($key -and $key -ne '$schema') { $key }
+  }
+}
+
+function Assert-PalCraftItemContinuity {
+  # Compare the effective payload (last pack wins) with definitions this upgrade would remove.
+  param([string]$Game, $Manifest, [string]$PayloadDir, [string[]]$Packs)
+  Assert-PalCraftDefinitionContinuity $Game $Manifest $PayloadDir $Packs 'items'
+  Assert-PalCraftDefinitionContinuity $Game $Manifest $PayloadDir $Packs 'pals'
+}
+
+function Assert-PalCraftDefinitionContinuity {
+  param([string]$Game, $Manifest, [string]$PayloadDir, [string[]]$Packs,
+        [ValidateSet('items','pals')][string]$Kind)
+  $oldKeys = @{}
+  foreach ($row in @($Manifest.files)) {
+    $rel = ([string]$row.path).Replace('\','/')
+    if ($rel -notmatch ("/PalSchema/mods/PalCraft_[^/]+/" + $Kind + '/[^/]+\.json$')) { continue }
+    $path = Resolve-UnderRoot $Game $rel
+    if (Test-Path -LiteralPath $path -PathType Leaf) {
+      foreach ($key in (Get-PalCraftDefinitionKeys $path $Kind)) { $oldKeys[$key] = $true }
+    }
+  }
+  if (-not $oldKeys.Count) { return }
+  $files = @{}
+  foreach ($pack in (@('core') + $Packs)) {
+    $root = Join-Path (Join-Path $PayloadDir $pack) 'Mods/NativeMods/UE4SS/Mods/PalSchema/mods'
+    if (-not (Test-Path -LiteralPath $root -PathType Container)) { continue }
+    foreach ($dir in (Get-ChildItem -LiteralPath $root -Directory -Filter 'PalCraft_*' -ErrorAction Stop)) {
+      $items = Join-Path $dir.FullName $Kind
+      if (-not (Test-Path -LiteralPath $items -PathType Container)) { continue }
+      foreach ($f in (Get-ChildItem -LiteralPath $items -File -Filter '*.json' -ErrorAction Stop)) {
+        $files[$dir.Name + '/' + $f.Name] = $f.FullName
+      }
+    }
+  }
+  foreach ($file in $files.Values) {
+    foreach ($key in (Get-PalCraftDefinitionKeys $file $Kind)) { $oldKeys.Remove($key) }
+  }
+  if ($oldKeys.Count) {
+    $sample = @($oldKeys.Keys | Sort-Object | Select-Object -First 5) -join ', '
+    if ($Kind -eq 'pals' -and $Packs -notcontains 'islands_animals') {
+      Write-Log (T 'pals_pack_disabled' @($oldKeys.Count, $sample)) 'WARN'
+      return
+    }
+    throw (New-InstallError 2 (T ($Kind + '_would_disappear') @($oldKeys.Count, $sample)))
+  }
+}
+
+function Get-PalCraftPreferences {
+  # Only carry gameplay options. Recompute pack choices, timestamps and data bindings.
+  param([string]$Config, [string[]]$Packs)
+  $chosen = $Packs -contains 'hud_skins'
+  $values = [ordered]@{
+    creative_mode = $(if ($chosen) { '1' } else { '0' })
+    mc_melee_damage_multiplier = '1.0'
+    ender_pearl_animation = 'minecraft'
+  }
+  if ($Config -and (Test-Path -LiteralPath $Config -PathType Leaf)) {
+    $ini = Get-Item -LiteralPath $Config -Force
+    if ($ini.Length -gt 65536 -or ($ini.Attributes -band [IO.FileAttributes]::ReparsePoint)) {
+      throw (New-InstallError 2 (T 'preferences_invalid'))
+    }
+    $old = @{}
+    foreach ($line in [IO.File]::ReadAllLines($ini.FullName, [Text.Encoding]::UTF8)) {
+      if (($line -replace '[;#].*$','') -cmatch '^\s*(packs|creative_mode|mc_melee_damage_multiplier|ender_pearl_animation)\s*=\s*(.*?)\s*$') {
+        $old[$Matches[1]]=$Matches[2]
+      }
+    }
+    # The installer forces Creative off on island-only installs. That value
+    # is not an opt-out when the HUD is first added.
+    if ($chosen -and (-not $old.packs -or ($old.packs -split '[,\s]+') -contains 'hud_skins') -and
+        $old.creative_mode -match '^[01]$') { $values.creative_mode=$old.creative_mode }
+    if ($old.ender_pearl_animation -cin @('palworld','minecraft')) { $values.ender_pearl_animation=$old.ender_pearl_animation }
+    $value = 0.0
+    if ([double]::TryParse($old.mc_melee_damage_multiplier, [Globalization.NumberStyles]::Float,
+                            [Globalization.CultureInfo]::InvariantCulture, [ref]$value) -and
+        $value -ge 0.25 -and $value -le 4.0) {
+      $values.mc_melee_damage_multiplier = $value.ToString('R',[Globalization.CultureInfo]::InvariantCulture)
+    }
+  }
+  return $values
+}
+
+function Assert-PalCraftPayload {
+  # Check the selected files before uninstalling a previous build. This is a
+  # consistency check. The download hash remains the external trust anchor.
+  param([string]$PayloadDir, $Manifest, [string[]]$Packs, [bool]$MapOn,
+        [string]$HelperRoot = (Split-Path -Parent $PayloadDir), [string]$ListPath = '')
+  $bad = T 'payload_incomplete'
+  if ($Manifest.product -ne 'PalCraft' -or -not $Manifest.files -or
+      ($Manifest.status -eq 'READY' -and @($Manifest.incomplete_reasons).Count -gt 0)) {
+    throw (New-InstallError 2 $bad)
+  }
+  $want = @('core') + $Packs
+  if ($MapOn) { $want += 'map_art' }
+  $seen = @{}
+  $expected = @{}
+  $counts = @{}
+  $installFiles = @{}
+  $installFolders = @{}
+  foreach ($row in $Manifest.files) {
+    $rel = [string]$row.path
+    if ($rel -match '(^/|[\\:]|//|(^|/)\.{1,2}(/|$)|[. ](/|$))' -or $seen.ContainsKey($rel)) {
+      throw (New-InstallError 2 $bad)
+    }
+    $seen[$rel] = $true
+    if ($rel -match '^payload/([^/]+)/(.+)$') {
+      $pack = $Matches[1]
+      $dst = $Matches[2].Normalize()
+      if ($want -notcontains $pack) { continue }
+      if ($dst -notmatch '^(Pal/Content/Paks/~mods/PalCraft/[^/]+\.pak|Mods/NativeMods/UE4SS/Mods/(PalCraft/.+|PalSchema/mods/PalCraft_[^/]+/.+))$' -or
+          $installFiles.ContainsKey($dst) -or $installFolders.ContainsKey($dst)) {
+        throw (New-InstallError 2 $bad)
+      }
+      $installFiles[$dst] = $true
+      while ($dst.Contains('/')) {
+        $dst = $dst.Substring(0,$dst.LastIndexOf('/'))
+        if ($installFiles.ContainsKey($dst)) { throw (New-InstallError 2 $bad) }
+        $installFolders[$dst] = $true
+      }
+      $counts[$pack] = 1
+      $expected[$rel.Substring(8)] = $row
+    } elseif ($rel -match '^(asset-runtime|installer)/') {
+      $file = Resolve-UnderRoot $HelperRoot $rel
+      if ($ListPath -and $rel -eq 'installer/required_assets.json') { $file=$ListPath }
+      if (-not (Test-Path -LiteralPath $file -PathType Leaf) -or
+          (Get-Item -LiteralPath $file).Length -ne $row.bytes -or
+          (Get-Sha256 $file) -ne $row.sha256) { throw (New-InstallError 2 $bad) }
+    }
+  }
+  foreach ($required in @('asset-runtime/Build-TextureCache.ps1','asset-runtime/Patch-CookedPaks.ps1','installer/required_assets.json',
+                           'installer/Initialize-LocalData.ps1','installer/migrate-legacy.ps1','installer/legacy_inventory.json')) {
+    if (-not $seen.ContainsKey($required)) { throw (New-InstallError 2 $bad) }
+  }
+  foreach ($pack in $want) {
+    if (-not $counts[$pack] -and $pack -ne 'map_art') { throw (New-InstallError 2 $bad) }
+    $root = Join-Path $PayloadDir $pack
+    if (-not (Test-Path -LiteralPath $root -PathType Container)) {
+      if ($pack -eq 'map_art' -and -not $counts[$pack]) { continue }
+      throw (New-InstallError 2 $bad)
+    }
+    $folders = New-Object 'System.Collections.Generic.Stack[string]'
+    $folders.Push($root)
+    while ($folders.Count) {
+      $dir = Get-Item -LiteralPath $folders.Pop() -Force -ErrorAction Stop
+      if ($dir.Attributes -band ([IO.FileAttributes]::ReparsePoint -bor [IO.FileAttributes]::Hidden -bor [IO.FileAttributes]::System)) { throw (New-InstallError 2 $bad) }
+      foreach ($file in (Get-ChildItem -LiteralPath $dir.FullName -Force -ErrorAction Stop)) {
+        if ($file.Attributes -band ([IO.FileAttributes]::ReparsePoint -bor [IO.FileAttributes]::Hidden -bor [IO.FileAttributes]::System)) { throw (New-InstallError 2 $bad) }
+        if ($file.PSIsContainer) { $folders.Push($file.FullName); continue }
+        $rel = Get-RelPath $PayloadDir $file.FullName
+        $row = $expected[$rel]
+        if (-not $row -or $file.Length -ne $row.bytes -or
+            (Get-Sha256 $file.FullName) -ne $row.sha256) { throw (New-InstallError 2 $bad) }
+        $expected.Remove($rel)
+      }
+    }
+  }
+  if ($expected.Count) { throw (New-InstallError 2 $bad) }
+}
+
 function Invoke-Install {
   param(
     [string]$Game, [string]$Choice, [bool]$WithMapArt, $Mc, $Dep,
     [string]$PayloadDir, [string]$ListPath
   )
   $buildManifest = Join-Path (Split-Path -Parent $PayloadDir) 'manifest.json'
+  $buildInfo = $null
   if (Test-Path -LiteralPath $buildManifest -PathType Leaf) {
     $buildInfo = [IO.File]::ReadAllText($buildManifest, [Text.Encoding]::UTF8) | ConvertFrom-Json
-    if ($buildInfo.status -ne 'READY') {
+    if ($buildInfo.status -ceq 'BETA' -and $buildInfo.version -ceq '1.2.0-beta.2') {
+      Write-Log 'Public beta. Test in a separate world and back up saves before playing.' 'WARN'
+    } elseif ($buildInfo.status -ne 'READY') {
       if (-not ($CandidateTest -and $Silent -and $buildInfo.status -eq 'CANDIDATE')) { throw 'This is an incomplete review candidate. Build a READY release before installation.' }
       Write-Log 'CANDIDATE TEST ONLY: native release gates remain unverified; this does not authorize distribution.' 'WARN'
     }
   }
+  if (-not $buildInfo -and -not $LibraryOnly) { throw (New-InstallError 2 (T 'payload_incomplete')) }
   Write-Log "INSTALL v$($script:InstallerVersion) game=$Game packs=$Choice mapArt=$WithMapArt mc=$($Mc.Version) dry=$($script:Dry)"
   $pcRel = $Dep.ModsPrefix + '/PalCraft'
   $pc = Resolve-UnderRoot $Game $pcRel
   $packs = Resolve-PackList $Choice
   $mapOn = ($WithMapArt -and ($packs -contains 'islands_animals'))
   Assert-InstallPreflight $Game $Dep $Mc $packs $mapOn $PayloadDir $ListPath
+  if ($buildInfo) { Assert-PalCraftPayload $PayloadDir $buildInfo $packs $mapOn (Split-Path -Parent $script:ScriptDir) $ListPath }
 
   # replace an earlier install cleanly (also handles switching packs); saves are never touched here
   $old = Find-Manifest $Game
+  $previousConfig = Join-Path $pc 'config.ini'
   if ($old) {
-    Write-Log "previous install found; removing its files first"
     $om = Read-Manifest $old
+    Assert-PalCraftItemContinuity $Game $om $PayloadDir $packs
+    $previousConfig = Resolve-UnderRoot $Game ($om.palcraft_dir + '/config.ini')
+  }
+  $preferences = Get-PalCraftPreferences $previousConfig $packs
+  if ($old) {
+    Write-Log "previous install found; item and Pal continuity checked"
     [void](Remove-ManifestFiles $Game $om $false)
   }
 
@@ -975,6 +1163,9 @@ function Invoke-Install {
   try {
     Set-Progress 5 'core'
     [void](Copy-PayloadPack $Game $Dep $PayloadDir 'core' $true)
+    # The skin loader writes decoded images before the first world opens.
+    # Empty directories are not guaranteed to survive ZIP extraction.
+    Ensure-Dir (Join-Path $pc 'skins\_cache')
     $i = 0
     foreach ($p in $packs) { $i++; Set-Progress (10 + 10 * $i) $p; [void](Copy-PayloadPack $Game $Dep $PayloadDir $p $false) }
     if ($mapOn) { Set-Progress 30 'map_art'; [void](Copy-PayloadPack $Game $Dep $PayloadDir 'map_art' $false) }
@@ -1035,7 +1226,9 @@ function Invoke-Install {
       ('; written by PalCraft-Installer ' + $script:InstallerVersion),
       ('packs = ' + ($packs -join ',')),
       ('map_art = ' + $(if ($mapOn) { '1' } else { '0' })),
-      ('creative_mode = ' + $(if ($packs -contains 'hud_skins') { '1' } else { '0' })),
+      ('creative_mode = ' + $preferences.creative_mode),
+      ('mc_melee_damage_multiplier = ' + $preferences.mc_melee_damage_multiplier),
+      ('ender_pearl_animation = ' + $preferences.ender_pearl_animation),
       ('mc_version = ' + $Mc.Version),
       ('mc_jar_sha256 = ' + $(if ($dataSource) { $dataSource.jar_sha256 } else { 'dry-run' })),
       ('installed_at = ' + (Get-Date).ToString('yyyy-MM-ddTHH:mm:sszzz'))

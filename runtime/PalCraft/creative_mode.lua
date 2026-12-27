@@ -8,6 +8,26 @@ return function(ctx)
  function G:available()return ctx.config.creative_mode==true and ctx.config.creative~=false end
  function G:mode()return ctx.readMode()=='creative'and'creative'or'survival'end
  function G:enabled()return self:available()and self:mode()=='creative'end
+ function G:flightSpeed()return math.max(300,math.min(45000,tonumber(ctx.config.creative_fly_speed)or 900))end
+ local flightFields={'MaxFlySpeed','OverrideFlySpeed','OverrideFlySprintSpeed','FlySpeed_Default','FlySprintSpeed_Default'}
+ function G:applyFlightSpeed(env)
+  local f=self.fly;if not f or f.owner~=self:identity(env)then return end
+  local m=env.player.CharacterMovement;f.speeds=f.speeds or{MaxFlySpeed=f.speed}
+  for _,name in ipairs(flightFields)do
+   local value=m[name]
+   if type(value)=='number'then
+    if f.speeds[name]==nil then f.speeds[name]=value end
+    m[name]=self:flightSpeed()
+   end
+  end
+ end
+ function G:cycleFlightSpeed(env)
+  local speeds={450,900,1800,2700,3600,4500,9000,13500,18000,22500,27000,36000,45000};local speed=self:flightSpeed();local nextSpeed=speeds[1]
+  for _,v in ipairs(speeds)do if v>speed then nextSpeed=v;break end end
+  ctx.config.creative_fly_speed=nextSpeed
+  self:applyFlightSpeed(env)
+  log('FLIGHT_SPEED value='..nextSpeed);return nextSpeed
+ end
  function G:protects(env)return self:enabled()and env~=nil and env.status~='dead'end
  function G:identity(env)
   return ctx.world()..':'..env.player:GetAddress()..':'..env.player.CharacterParameterComponent:GetAddress()..':'..env.player:GetFullName()
@@ -17,7 +37,7 @@ return function(ctx)
   local f=self.fly or self.retiredFly
   if f and f.owner==self:identity(env)then
    local m=env.player.CharacterMovement
-   m.MaxFlySpeed=f.speed
+   for name,value in pairs(f.speeds or{MaxFlySpeed=f.speed})do m[name]=value end
    if m.MovementMode==5 then m:StopMovementImmediately();m:SetMovementMode(m:IsMovingOnGround()and 1 or 3,0)end
    log('FLIGHT_OFF reason='..tostring(reason))
   end
@@ -90,7 +110,7 @@ return function(ctx)
   local glider=m.MovementMode==6 and m:GetCustomMovementMode()==4
   if m.MovementMode~=1 and m.MovementMode~=3 and not glider then return false end
   self.fly={owner=self:identity(env),epoch=ctx.epoch(),speed=m.MaxFlySpeed,at=now()}
-  m.MaxFlySpeed=ctx.config.creative_fly_speed or 900
+  self:applyFlightSpeed(env)
   m:StopMovementImmediately();m:SetMovementMode(5,0)
   log('FLIGHT_ON native_mode=5');return true
  end

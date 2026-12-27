@@ -8,13 +8,20 @@ return function(ctx)
  end
  function L:load()
   local path=ctx.UE.worldScope65:path('island-loot88');if path==self.path then return end
-  self.path=path;self.state={version=1,chests={}};local f=io.open(path,'rb');if f then self.state=J.decode(f:read('*a'));f:close()end
+  self.path=path;self.state=nil;self.locked=false
+  local scope=ctx.UE.worldScope65
+  local ok,row=pcall(scope.readRecord,scope,J,path)
+  if ok and not row then row={version=1,chests={}} end
+  if not ok or type(row.chests)~='table'then
+   self.locked=true;ctx.log('PC143_LOOT_INVALID');return
+  end
+  self.state=row
  end
  function L:save()
-  local f=assert(io.open(self.path..'.tmp','wb'));f:write(J.encode(self.state));f:close()
-
-  local old=io.open(self.path,'rb');if old then local text=old:read('*a');old:close();local b=assert(io.open(self.path..'.previous','wb'));b:write(text);b:close()end
-  local out=assert(io.open(self.path,'wb'));out:write(J.encode(self.state));out:close()
+  local scope=ctx.UE.worldScope65
+  local ok,err=pcall(scope.writeRecord,scope,J,self.path,self.state)
+  if not ok then self.locked=true;ctx.log('PC143_LOOT_LOCK '..tostring(err));return false end
+  return true
  end
  function L:near(e)
   local p=e.player:K2_GetActorLocation();local island=ctx.island:at(p);if not island or not island.admitted or not island.data.chests then return end
@@ -25,12 +32,13 @@ return function(ctx)
   return best
  end
  function L:collect(e,n)
+  if self.locked or not self.state then return end
   local key=tostring(n);if self.state.chests[key]then self:notice('Empty');return end
   local before={};local index=tonumber(tostring(n):match('(%d+)$'));local bundle=key=='x8_mineshaft'and dofile(ctx.base..'/slice_x8_data.lua').reward.loot or bundles[index];assert(bundle,'Unknown static chest');local free=0;local c=N:container(e,0)
   for i=0,c:Num()-1 do if not N:id(c:Get(i))then free=free+1 end end
   if free<#bundle then self:notice('Make room in inventory');return end
   for _,v in ipairs(bundle)do assert(ctx.valid(ctx.items:data(v[1])));before[v[1]]=count(e,v[1])end
-  local receipt={state='pending',before=before,loot=bundle};self.state.chests[key]=receipt;self:save()
+  local receipt={state='pending',before=before,loot=bundle};self.state.chests[key]=receipt;if not self:save()then return end
   local after={};local ok=true
   for _,v in ipairs(bundle)do N:inventory(e):AddItem_ServerInternal(ctx.UE.FindOrAddFName(v[1]),v[2],false,0,true);after[v[1]]=count(e,v[1]);ok=ok and after[v[1]]==before[v[1]]+v[2]end
   receipt.after=after;receipt.state=ok and'claimed'or'recovery-required';self:save();ctx.items.dirty=true
@@ -64,7 +72,7 @@ return function(ctx)
   L.handle=T.loop(250,function()
    local input=L.input;L.input=nil;if not ctx.ready()then return false end
    local e=ctx.environment();if not e or not ctx.gameplayInput(e)then return false end
-   L:load();local hatch=L:hatch(e);local n=not hatch and L:near(e);local prompt=hatch and('hatch'..hatch)or n
+   L:load();if L.locked or not L.state then return false end;local hatch=L:hatch(e);local n=not hatch and L:near(e);local prompt=hatch and('hatch'..hatch)or n
    if prompt~=L.prompt then L.prompt=prompt;if hatch then L:notice(hatch==13 and'[F] Enter treasure chamber'or'[F] Return to pyramid')elseif n then L:notice(L.state.chests[tostring(n)]and'Empty'or'[F] Collect treasure')end end
    if input then if hatch then L:moveHatch(e,hatch)elseif n then L:collect(e,n)end end
    return false

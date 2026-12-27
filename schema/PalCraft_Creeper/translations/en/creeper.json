@@ -7,5 +7,11 @@
   },
   "DT_PalLongDescriptionText": {
     "PAL_LONG_DESC_MC_Creeper": "A creeper that wanders in the dark. It swells with a warning hiss before bursting into a cloud of smoke."
+  },
+  "DT_SkillNameText": {
+    "PARTNERSKILL_MC_Creeper": "Short Fuse"
+  },
+  "DT_PalFirstActivatedInfoText": {
+    "PAL_FIRST_SPAWN_DESC_MC_Creeper": "Speed +12%  ATK +7%"
   }
 }

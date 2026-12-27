@@ -2,7 +2,7 @@
 -- Copyright Invi
 local R={width=24,height=36}
 function R.render(image,model)
- local pixels={};for i=1,R.width*R.height do pixels[i]={0,0,0,0}end
+ local pixels={};for i=1,R.width*R.height do pixels[i]={139,139,139,255}end
  local arm=model=='slim'and 3 or 4
  local function face(x,y,w,h,u,v)
   for yy=0,h-1 do for xx=0,w-1 do

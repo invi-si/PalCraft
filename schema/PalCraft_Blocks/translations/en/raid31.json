@@ -1,0 +1,21 @@
+{
+  "DT_HumanNameText": {
+    "NAME_PC31_Unknown": "???"
+  },
+  "DT_PalNameText": {
+    "NAME_PC31_Unknown": "???",
+    "PAL_NAME_PC31_JetDragon": "Glitched Jetragon",
+    "PAL_NAME_PC31_IceHorse": "Glitched Frostallion",
+    "PAL_NAME_PC31_KingBahamut_Dragon": "Glitched Blazamut Ryu"
+  },
+  "DT_ItemNameText": {
+    "ITEM_NAME_MC_Shield": "Shield",
+    "ITEM_NAME_MC_UnknownSummon": "??? Summoning Piece",
+    "ITEM_NAME_MC_CreativeSword": "Creative Sword"
+  },
+  "DT_ItemDescriptionText": {
+    "ITEM_DESC_MC_Shield": "Equip in Accessories > Shield. Hold right mouse with a melee weapon or empty hand to block frontal hits. Axes disable blocking briefly.",
+    "ITEM_DESC_MC_UnknownSummon": "Offer at Palworld's Summoning Altar. An extreme encounter against ??? and three companions. They cannot be captured.",
+    "ITEM_DESC_MC_CreativeSword": "Creative testing sword. One successful hit defeats a damageable enemy. Native invulnerability and friendly-fire rules are preserved."
+  }
+}

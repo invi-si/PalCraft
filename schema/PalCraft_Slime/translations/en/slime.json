@@ -7,5 +7,11 @@
   },
   "DT_PalLongDescriptionText": {
     "PAL_LONG_DESC_MC_Slime": "A hopping night creature that scatters smaller slime shapes when defeated."
+  },
+  "DT_SkillNameText": {
+    "PARTNERSKILL_MC_Slime": "Gel Cushion"
+  },
+  "DT_PalFirstActivatedInfoText": {
+    "PAL_FIRST_SPAWN_DESC_MC_Slime": "HP +12%  DEF +5%"
   }
 }

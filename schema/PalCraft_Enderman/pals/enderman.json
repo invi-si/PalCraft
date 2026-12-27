@@ -2,8 +2,8 @@
   "MC_Enderman": {
     "OverrideNameTextID": "None",
     "NamePrefixID": "None",
-    "OverridePartnerSkillNameTextID": "PARTNERSKILL_PinkCat",
-    "OverridePartnerSkillDescTextID": "PAL_FIRST_SPAWN_DESC_PinkCat",
+    "OverridePartnerSkillNameTextID": "PARTNERSKILL_MC_Enderman",
+    "OverridePartnerSkillDescTextID": "PAL_FIRST_SPAWN_DESC_MC_Enderman",
     "IsPal": true,
     "Tribe": "EPalTribeID::MC_Enderman",
     "BPClass": "MC_Enderman",
@@ -17,10 +17,10 @@
     "Organization": "None",
     "Weapon": "None",
     "WeaponEquip": false,
-    "Hp": 100,
-    "MeleeAttack": 70,
-    "ShotAttack": 70,
-    "Defense": 70,
+    "Hp": 120,
+    "MeleeAttack": 145,
+    "ShotAttack": 125,
+    "Defense": 95,
     "Support": 100,
     "CraftSpeed": 100,
     "Friendship_HP": 5.5,
@@ -28,14 +28,14 @@
     "Friendship_Defense": 3.700000047683716,
     "Friendship_CraftSpeed": 0,
     "EnemyMaxHPRate": 1.0,
-    "EnemyReceiveDamageRate": 2.0,
+    "EnemyReceiveDamageRate": 1.0,
     "EnemyInflictDamageRate": 1.0,
     "EnemyWazaCoolTimeRate": 1.0,
     "CaptureRateCorrect": 2.0,
     "ExpRatio": 1.0,
     "Price": 436.0,
     "StatusResistUpRate": 1.0,
-    "AIResponse": "Friendly",
+    "AIResponse": "Warlike",
     "AISightResponse": "None",
     "SlowWalkSpeed": 30,
     "WalkSpeed": 90,
@@ -95,12 +95,12 @@
     "PassiveSkill4": "None",
     "FirstDefeatRewardItemID": "None",
     "IsUncapturable": false,
-    "BlueprintAssetPath": "/Game/MinecraftHosts99/BP_MC_Hidden_PinkCat.BP_MC_Hidden_PinkCat_C",
+    "BlueprintAssetPath": "/Game/Fleet295/BP_Enderman.BP_Enderman_C",
     "IconAssetPath": "/Game/MinecraftHostiles107/T_MC_EndermanIcon.T_MC_EndermanIcon",
     "AbilitiesByLevel": [
       {
-        "WazaID": "EPalWazaID::Unique_PinkCat_CatPunch",
-        "Level": 1
+        "Level": 1,
+        "WazaID": "EPalWazaID::Unique_MC_Enderman_Ambush"
       }
     ],
     "Loot": [

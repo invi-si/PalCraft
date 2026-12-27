@@ -23,7 +23,7 @@ return function(ctx)
  function M:changed(old,new)
   if self.resources then self.resources:changed(old,new)end
   if ctx.cancelSave then ctx.cancelSave()end
-  local c=new or old;local k=key(c.x,c.y,c.z);self:indexCell(k,new);self.dirty=true;self.changes=self.changes+1
+  local c=new or old;local k=key(c.x,c.y,c.z);self:indexCell(k,new);if ctx.phaseC and ctx.phaseC.cell167 then ctx.phaseC:cell167(k,new)end;self.dirty=true;self.changes=self.changes+1
   if old and not new then self.detonating[k]=nil end
   if old and isLog(old)and not isLog(new)then
    for dz=-6,6 do for dy=-6,6 do local z,y=dz,dy;self:enqueue(function()
@@ -33,7 +33,9 @@ return function(ctx)
    end)end end
   end
  end
+ function M:space165(n)return not ctx.UE.space165 or ctx.UE.space165(n)end
  function M:put(c,env)
+  if not self:space165(1)then return false end
   local k=key(c.x,c.y,c.z);assert(not cells()[k],'Mechanics insertion occupied '..k)
   if isLeaf(c)and not c.state then c.state={persistent=true}end
   assert(ctx.mutate(k,c,env),'Mechanics insertion rejected');return k
@@ -108,6 +110,7 @@ return function(ctx)
   elseif id=='MC_WaterBucket'or id=='MC_LavaBucket'then
    local target=ctx.targetCell(env,true);if not target or cells()[key(target.x,target.y,target.z)]then return true end
    target.type=ctx.types[id=='MC_WaterBucket'and'water'or'lava'];target.variant=0;target.state=nil
+   if not self:space165(1)then return true end
    N:dispose(env,entry.slot,1);self:put(target,env);N:add(env,'MC_Bucket',1);ctx.save();ctx.log('MC23_BUCKET_PLACE '..key(target.x,target.y,target.z)..' id='..id);return true
   elseif id=='MC_FlintAndSteel'then
    if c and name(c)=='tnt'and not self.fuses[k]and self:durability(entry)then self:ignite(k,4);ctx.save()end;return true
@@ -115,7 +118,7 @@ return function(ctx)
    if c and(name(c)=='dirt'or name(c)=='grass_block')and not cells()[key(c.x,c.y,c.z+1)]and self:durability(entry)then self:replace(c,'farmland',{moist=0,dry=0},env);ctx.save();ctx.log('MC23_HOE '..k)end;return true
   elseif id=='MC_WheatSeeds'or id=='MC_Carrot'or id=='MC_Potato'then
    if c and name(c)=='farmland'then
-    local above=key(c.x,c.y,c.z+1);if not cells()[above]then
+    local above=key(c.x,c.y,c.z+1);if not cells()[above]and self:space165(1)then
      local plant=id=='MC_WheatSeeds'and'wheat_crop'or id=='MC_Carrot'and'carrot_crop'or'potato_crop'
      N:dispose(env,entry.slot,1);self:put({x=c.x,y=c.y,z=c.z+1,type=ctx.types[plant],variant=0,state={age=0}},env);ctx.save();ctx.log('MC23_PLANT '..above..' name='..plant)
     end;return true
@@ -125,11 +128,65 @@ return function(ctx)
  end
  function M:ignite(k,seconds)
   local c=cells()[k];if not c or name(c)~='tnt'or self.fuses[k]or self.detonating[k]then return end
+  local fx=ctx.UE.zombie77 and ctx.UE.zombie77.bossD
+  if fx and fx.prime219 then fx:prime219()end
   self.fuses[k]={at=os.clock()+seconds,flashAt=0};state(c).lit=true;self:indexCell(k,c);self.dirty=true;ctx.log('MC23_TNT_LIT '..k..' fuse_s='..seconds)
  end
+
+ local bosses220={MC_EnderDragon=true,MC_Warden=true,MC_Wither=true}
+ local function blastRate220(meters,boss,maxHP)
+  return ((boss and .10 or .40)+500/math.max(1,maxHP))*math.max(0,math.min(1,(6-meters)/5))
+ end
+ local function unwrap220(v)return v:get()end
+ local function impact220(a,p,seen)
+  if type(a)=='userdata'then
+   local ok,obj=pcall(unwrap220,a)
+   if ok then a=obj end
+  end
+  if not ctx.valid(a)then return end
+  local address=a:GetAddress()
+  if seen[address]then return end
+  seen[address]=true
+  local q=a:K2_GetActorLocation()
+  local d2=(p.X-q.X)^2+(p.Y-q.Y)^2+(p.Z-q.Z)^2
+  if d2>=360000 or not a:GetActiveActorFlag()then return end
+  local cp=a.CharacterParameterComponent
+  if not ctx.valid(cp)or cp:IsDead()or cp:GetIsCapturedProcessing()then return end
+  local hp=cp:GetMaxHP().Value
+  if hp<=0 then return end
+  local ip=cp:GetIndividualParameter()
+  local id=ctx.valid(ip)and ip:GetCharacterID():ToString()or 'unknown'
+  local key=id:upper()
+  local boss=bosses220[id]or key:match('^BOSS_')or key:match('^GYM_')or key:match('^RAID_')or key:match('^PREDATOR_')
+  local amount=math.max(1,math.floor(hp/1000*blastRate220(math.sqrt(d2)/100,boss,hp/1000)+.5))
+  local before=cp:GetHP().Value
+  
+  local sent=ctx.UE.damage118.apply(a.DamageReactionComponent,amount)
+  local delta=ctx.valid(cp)and (before-cp:GetHP().Value)/1000 or 'removed'
+  ctx.log('MC220_TNT id='..id..' requested='..amount..' sent='..tostring(sent)..' hp_delta='..delta)
+  return sent
+ end
+ local function blastActors220(e,p)
+  local U=ctx.UE
+  if U.raid31 and U.raid31.active or ctx.quiesced()or e.epoch~=ctx.epoch()then return end
+  local out,seen,count={}, {[e.player:GetAddress()]=true},0
+  _G.MC_OUT_K('GetAllActorsOfClass',U.Object('/Script/Engine.Default__GameplayStatics'),e.player,U.Object('/Script/Pal.PalCharacter'),out)
+  local first
+  for _,a in ipairs(out)do
+   local ok,sent=pcall(impact220,a,p,seen)
+   if not ok then first=first or tostring(sent):sub(1,140)
+   elseif sent then count=count+1 end
+  end
+  ctx.log('MC220_BLAST actors='..#out..' sent='..count..' radius_m=6 error='..(first or 'none'))
+ end
+
  function M:blast(center,env,damageFn)
-  if ctx.UE.effects66 then ctx.UE.effects66:emit(env,'explosion',pos(center))end
-  if ctx.UE.mobs66 then ctx.UE.mobs66:blast66(env,pos(center))end
+  local fx=ctx.UE.zombie77 and ctx.UE.zombie77.bossD
+  local ok,shown=false,false
+  if fx and fx.burst219 then ok,shown=pcall(fx.burst219,fx,env,pos(center))end
+  if not (ok and shown)and ctx.UE.effects66 then ctx.UE.effects66:emit(env,'explosion',pos(center))end
+  local pass,why=pcall(blastActors220,env,pos(center))
+  if not pass then ctx.log('MC220_BLAST_FAILED '..tostring(why):sub(1,150))end
   local list={};local radius=4
   for k,c in pairs(cells())do
    local dx,dy,dz=c.x-center.x,c.y-center.y,c.z-center.z;local dist=math.sqrt(dx*dx+dy*dy+dz*dz);local n=name(c)
@@ -168,8 +225,10 @@ return function(ctx)
   if ctx.flashJobs then for _,job in ipairs(ctx.flashJobs(center,env))do self:enqueue(job)end
   elseif ctx.flash then self:enqueue(function(e)ctx.flash(center,e)end)end
   local p=env.player:K2_GetActorLocation();local q=pos(center);local distance=math.sqrt((p.X-q.X)^2+(p.Y-q.Y)^2+(p.Z-q.Z)^2)/100
-  if distance<4 then self:enqueue(function(e)
-   if damageFn then damageFn(e,.3*(1-distance/4))else self:damage(e,.3*(1-distance/4),'tnt')end
+  local rate=blastRate220(distance,false,env.player.CharacterParameterComponent:GetMaxHP().Value/1000)
+  if ctx.UE.raid31 and ctx.UE.raid31.active then rate=.3*(1-distance/4)end
+  if rate>0 then self:enqueue(function(e)
+   if damageFn then damageFn(e,rate)else self:damage(e,rate,'tnt')end
   end)end
   ctx.log('MC23_EXPLOSION_START center='..key(center.x,center.y,center.z)..' candidates='..#list..' radius=4')
  end
@@ -205,10 +264,10 @@ return function(ctx)
   self.growing[root]=true;local blocked=false;local added=0
   for i=1,h do local q=planned[i];self:enqueue(function(current)if not ctx.emptyNative(q,current)then blocked=true end end)end
   self:enqueue(function(current)
-   if blocked or cells()[root]~=c then self.growing[root]=nil;return end
+   if blocked or cells()[root]~=c or not self:space165(#planned-1)then self.growing[root]=nil;return end
    assert(ctx.mutate(root,nil,current))
    for _,p in ipairs(planned)do local q=p;self:enqueue(function(e)
-    if not cells()[key(q.x,q.y,q.z)]and(trunk[key(q.x,q.y,q.z)]or ctx.emptyNative(q,e))then self:put(q,e);added=added+1 end
+    if not cells()[key(q.x,q.y,q.z)]and(trunk[key(q.x,q.y,q.z)]or ctx.emptyNative(q,e))then if self:put(q,e)then added=added+1 end end
    end)end
    self:enqueue(function()self.growing[root]=nil;self.dirty=true;ctx.log('MC23_TREE_GROWN root='..root..' height='..h..' added='..added)end)
   end);return true
@@ -285,6 +344,7 @@ return function(ctx)
  function M:cancel()if self.handle then Timers.cancel(self.handle);self.handle=nil end;if ctx.cancelSave then ctx.cancelSave()end;self.queue={};self.head=1;self.fuses={};self.growing={}end
  Timers.onEpoch('mechanics',function()M:cancel();M.index={};M.positions={}end)
  dofile(ctx.base..'/decor70.lua')(ctx,M)
+ if ctx.UE then ctx.UE.islandTools={phase=ctx.phaseC,items=ctx.items,cells=ctx.cells,key=ctx.key,mechanics=M,save=ctx.save}end
  M.name=name;M.state=state;M.isLeaf=isLeaf;M.isLog=isLog
  return M
 end

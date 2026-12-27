@@ -39,15 +39,15 @@
     "AISightResponse": "None",
     "SlowWalkSpeed": 80,
     "WalkSpeed": 130,
-    "RunSpeed": 450,
-    "RideSprintSpeed": 750,
+    "RunSpeed": 730,
+    "RideSprintSpeed": 1250,
     "TransportSpeed": 450,
     "SwimSpeed": 600,
     "SwimDashSpeed": 600,
     "IsBoss": true,
     "IsTowerBoss": false,
     "IsRaidBoss": false,
-    "UseBossHPGauge": true,
+    "UseBossHPGauge": false,
     "BattleBGM": "Cute",
     "IgnoreLeanBack": false,
     "IgnoreBlowAway": false,
@@ -95,12 +95,12 @@
     "PassiveSkill4": "None",
     "FirstDefeatRewardItemID": "None",
     "IsUncapturable": false,
-    "BlueprintAssetPath": "/Game/MinecraftBossD/BP_MC_Hidden_HawkBird.BP_MC_Hidden_HawkBird_C",
+    "BlueprintAssetPath": "/Game/Fleet295/BP_Wither.BP_Wither_C",
     "IconAssetPath": "/Game/MinecraftBossD/T_MC_WitherIcon.T_MC_WitherIcon",
     "AbilitiesByLevel": [
       {
-        "WazaID": "EPalWazaID::AirCanon",
-        "Level": 1
+        "Level": 1,
+        "WazaID": "EPalWazaID::Unique_MC_Wither_Barrage"
       }
     ],
     "Loot": [

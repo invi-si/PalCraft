@@ -3,10 +3,17 @@
 return function(ctx,costume)
  local UE,valid=ctx.UE,ctx.valid;local T=dofile(ctx.base..'/timers.lua')
  local P={pending={},rows={},events={}}
+
+ function P:native149()return not (UE.raid31 and UE.raid31.active)end
  function P:engage(s,target,now)
+  if self:native149()then return end
   if valid(target)then s.archerVA=s.archerVA or{next=now};s.archerVA.target=target;s.archerVA.seen=now end
  end
- function P:archer(s,e,now)
+ function P:archer(s,e,now,drawing)
+  if self:native149()then
+   s.archerVA=nil;s.usingBow=s.bowEquipped and drawing==true or false
+   return
+  end
   local mobs=UE.mobs66
   if not mobs or not mobs.arrowsVA then return end
   if not mobs.poolReady or not mobs:guard(e)or not valid(s.host)or s.parameter:IsDead()or s.parameter:GetIsCapturedProcessing()then s.archerVA=nil;s.usingBow=false;return end
@@ -24,6 +31,9 @@ return function(ctx,costume)
    g.target=target
   end
   local target=g.target
+  if valid(target)and g.address135~=target:GetAddress()then
+   g.address135=target:GetAddress();g.draw=nil;g.sightAt=nil;g.release=nil
+  end
   if not valid(target)then s.usingBow=false;g.draw=nil;return end
   local q=target:K2_GetActorLocation();local dx,dy=q.X-p.X,q.Y-p.Y;local distance=math.sqrt(dx*dx+dy*dy)
   local cp=target:IsA(UE.Object('/Script/Pal.PalCharacter'))and target.CharacterParameterComponent
@@ -37,20 +47,21 @@ return function(ctx,costume)
   end
   local sight=g.sight;local ai=s.host:GetController()
   if valid(ai)then
-   ai:WaitForSeconds(1)
+   if sight and distance<=1400 then ai:WaitForSeconds(.2)end
    local yaw=math.deg(math.atan(dy,dx));ai:SetControlRotation({Pitch=0,Yaw=yaw,Roll=0});s.host:K2_SetActorRotation({Pitch=0,Yaw=yaw,Roll=0},true)
    if now>=(g.steer or 0)then g.steer=now+.5
-    if distance>1400 or not sight then ai:PalMoveToLocation({X=q.X,Y=q.Y,Z=q.Z},1100,false,true,true,false,nil,true)
+    if distance>1400 or not sight then ai:PalMoveToLocation({X=q.X,Y=q.Y,Z=q.Z},sight and 1100 or 110,false,true,true,false,nil,true)
     else ai:StopMovement()end
    end
   end
-  if not sight then g.draw=nil;s.usingBow=false;return end
+  if not sight then g.draw=nil;g.release=nil;s.usingBow=false;return end
   if not g.draw and now>=g.next then g.draw=now;g.release=now+1;s.attackStart=now end
   s.usingBow=g.draw~=nil;s.aggressive=true
   if g.draw and now>=g.release then
    local from={X=p.X,Y=p.Y,Z=feet.Z+150}
-   for i,d in ipairs(s.models or{})do if d.name=='bow'then local b=s.parts[i]:K2_GetComponentLocation();from={X=b.X,Y=b.Y,Z=b.Z};break end end
-   if mobs.arrowsVA:fire(e,s,target,from)then g.next=now+2;g.draw=nil;s.usingBow=false end
+   for i,d in ipairs(s.models or{})do if d.name=='bow'then local b=(s.rig261 and s.blade251 or s.parts[i]):K2_GetComponentLocation();from={X=b.X,Y=b.Y,Z=b.Z};break end end
+   local fired=mobs.arrowsVA:fire(e,s,target,from)
+   g.next=now+(fired and 2 or .25);g.draw=nil;g.release=nil;s.usingBow=false
   end
  end
  for _,kind in ipairs({'BowAndArrow','Arrow'})do
@@ -61,7 +72,8 @@ return function(ctx,costume)
  end
  local function unwrap(v)local ok,o=pcall(function()return v:get()end);return ok and o or v end
  function P:tick(e)
-  local pending=self.pending;self.pending={}
+  self.visible258=false
+  local pending=self.pending;if #pending>0 then self.pending={}end
   for _,row in ipairs(pending)do
    if row.epoch==T.epoch and valid(row.actor)and row.actor:GetClass():GetFullName():find('BP_SkillEffect_Unique_RobinHood_Snipe_'..row.kind..'_C',1,true)then
     row.identityZ1=row.actor:GetFullName();row.classZ1=row.actor:GetClass():GetAddress()
@@ -75,17 +87,16 @@ return function(ctx,costume)
   for address,row in pairs(self.rows)do
    local a=row.actor
    if not valid(a)or row.epoch~=T.epoch or a:GetFullName()~=row.identityZ1 or a:GetClass():GetAddress()~=row.classZ1 then
-    if row.wasActive and row.witch and row.lastPosition then costume.hostiles107:burst(e,row.lastPosition);P.events[#P.events+1]={kind='splash',at=os.clock()}end
     self.rows[address]=nil else
 
     local resolved,owner=pcall(function()return a:GetOwnerCharacter()end)
     if not resolved then self.rows[address]=nil;ctx.log('MCZ1_PROJECTILE_RETIRED stale_owner_wrapper=true');owner=nil end
-    local ours=false;local witch=false
+    local ours=false
     if valid(owner)and valid(owner.CharacterParameterComponent)then
      local ip=owner.CharacterParameterComponent:GetIndividualParameter()
-     local id=valid(ip)and ip:GetCharacterID():ToString();witch=id=='MC_Witch';ours=id=='MC_Skeleton'or witch
+     local id=valid(ip)and ip:GetCharacterID():ToString();ours=id=='MC_Skeleton'
     end
-    if ours and not witch and UE.mobs66 and UE.mobs66.arrowsVA then
+    if ours and not self:native149() and UE.mobs66 and UE.mobs66.arrowsVA then
      if not row.collisionVE then
       row.collisionVE={actor=a:GetActorEnableCollision(),parts={}}
       for _,v in ipairs(a:K2_GetComponentsByClass(UE.Object('/Script/Engine.PrimitiveComponent')))do
@@ -104,11 +115,25 @@ return function(ctx,costume)
      for _,part in ipairs(row.collisionVE.parts)do if valid(part.co)then part.co:SetCollisionEnabled(part.collision);part.co:SetGenerateOverlapEvents(part.overlap)end end
      row.collisionVE=nil;row.suppressedVE=nil
     end
+    local active258=ours and not a.bHidden and not a.bIsInactiveInObjectPool
+    if active258 then
+     self.visible258=true
+     local s=costume.hosts[owner:GetAddress()]
+     if s and s.kind=='skeleton' and self:native149() and not s.deadAt and not s.recall108 and not s.capturing then
+      local at=os.clock()
+      if row.kind=='BowAndArrow' and (not s.shot258 or s.shot258<(s.bow186 or 0) or not row.wasActive) then
+       if not row.wasActive then s.bow186=at;s.shot258=nil end
+       s.draw258=at+.16;s.usingBow=true
+      elseif row.kind=='Arrow' and not row.wasActive then
+       s.shot258=at;s.draw258=nil;s.bow186=s.bow186 or at-.59;s.usingBow=false
+      end
+     end
+    end
     if ours and not row.meshes then
      row.meshes={}
-     for _,class in ipairs({'/Script/Engine.SkeletalMeshComponent','/Script/Niagara.NiagaraComponent'})do
+     for _,class in ipairs({'/Script/Engine.SkeletalMeshComponent','/Script/Niagara.NiagaraComponent','/Script/Engine.StaticMeshComponent','/Script/Engine.ParticleSystemComponent'})do
       for _,v in ipairs(a:K2_GetComponentsByClass(UE.Object(class)))do
-       local c=unwrap(v);if valid(c)then row.meshes[#row.meshes+1]={component=c,visible=c:IsVisible()}end
+       local c=unwrap(v);if valid(c) and not c:ComponentHasTag(UE.FindOrAddFName("MC91Arrow"))then row.meshes[#row.meshes+1]={component=c,visible=c:IsVisible()}end
       end
      end
      if row.kind=='Arrow'then
@@ -120,26 +145,21 @@ return function(ctx,costume)
        local c=a:AddComponentByClass(UE.Object('/Script/Engine.StaticMeshComponent'),false,tf,false);row.arrow=c
        c.ComponentTags={UE.FindOrAddFName('MC91Arrow')};c:SetMobility(2);c:SetCollisionEnabled(0);c:SetGenerateOverlapEvents(false)
        assert(c:K2_AttachToComponent(a.RootComponent,UE.FindOrAddFName('None'),2,2,2,false))
-       c:SetStaticMesh(costume:asset(witch and'/Game/MinecraftHostiles107/SM_potion_body.SM_potion_body'or'/Game/MinecraftMobs/Task45/SM_arrow_shaft.SM_arrow_shaft'));row.witch=witch
+       c:SetStaticMesh(costume:asset('/Game/MinecraftMobs/Task45/SM_arrow_shaft.SM_arrow_shaft'))
+       c:SetAbsolute(false,false,true);c:SetRelativeScale3D({X=1,Y=1,Z=1})
       end
      end
     end
-    if valid(row.arrow)and ours and row.witch~=witch then row.arrow:SetStaticMesh(costume:asset(witch and'/Game/MinecraftHostiles107/SM_potion_body.SM_potion_body'or'/Game/MinecraftMobs/Task45/SM_arrow_shaft.SM_arrow_shaft'));row.witch=witch end
     if row.meshes then
      for _,v in ipairs(row.meshes)do if valid(v.component)then
+      if ours and not row.ours then v.visible=v.component:IsVisible()end
       if ours and v.component:IsVisible()then v.component:SetVisibility(false,false)
       elseif not ours and row.ours then v.component:SetVisibility(v.visible,false)end
      end end
      if valid(row.arrow)then row.arrow:SetVisibility(ours and not a.bHidden and not a.bIsInactiveInObjectPool,false)end
     end
     local active=ours and not a.bHidden and not a.bIsInactiveInObjectPool
-    if (witch or row.witch)and row.kind=='Arrow'then
-     if active then
-      local p=a:K2_GetActorLocation();row.lastPosition={X=p.X,Y=p.Y,Z=p.Z}
-      if not row.wasActive then P.events[#P.events+1]={kind='potion',at=os.clock(),owner=owner:GetAddress()};ctx.log('MC107_WITCH_POTION native_damage=true')end
-     elseif row.wasActive and row.lastPosition then costume.hostiles107:burst(e,row.lastPosition);P.events[#P.events+1]={kind='splash',at=os.clock()};ctx.log('MC107_WITCH_SPLASH')end
-    end
-    row.wasActive=active;row.witch=witch
+    row.wasActive=active
     if #P.events>40 then table.remove(P.events,1)end
     if ours~=row.ours then
      row.ours=ours

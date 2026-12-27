@@ -1,0 +1,20 @@
+PalCraft v1.2.0-beta.2 | 공개 베타 / Public beta
+
+싱글 플레이 테스트용입니다. 세이브 백업 후 새 월드에서 먼저 확인하세요. 월드별 전투 차이와 UI 문제가 남아 있을 수 있습니다.
+Windows용 Palworld, Palworld용 UE4SS, PalSchema 0.6.71 이상(Workshop 4.0은 0.6.72 이상),
+본인이 보유한 Minecraft Java 1.21.11이 필요합니다. 먼저 바닐라 버전을 한 번 실행하세요.
+이 파일에는 마인크래프트 원본 리소스, 다른 모드, 촬영 도구 및 음악이 포함되지 않습니다.
+일부 레이드 연출과 아이콘은 개발판과 다를 수 있습니다.
+
+사용 방법
+1. 게임을 종료하고 세이브를 백업하세요. 압축을 짧은 경로에 전부 푸세요.
+2. Install-PalCraft.bat에서 게임 폴더와 .minecraft 폴더를 확인하세요.
+3. 수동 설치를 원하면 설치 대신 Make-Overlay.bat를 실행하세요.
+   설치된 UE4SS 경로에 맞는 개인용 ZIP이 생성됩니다. 파일을 재배포하지 마세요.
+   기존 버전은 먼저 제거하고 Palworld.exe가 있는 폴더에 ZIP 내용물을 풀어 주세요.
+   mods.txt로 모드를 직접 관리 중이라면 PalCraft 항목도 활성화하세요.
+4. 제거하려면 Uninstall-PalCraft.bat에서 게임 폴더를 선택하고 YES를 입력하세요.
+   설치 기록에 있는 팰크래프트 파일은 백업으로 옮기며 사용자 스킨과 세이브는 유지합니다.
+
+Public beta. Back up saves and use a separate world. Keep the whole folder together.
+Use Minecraft Java 1.21.11 from your own launcher. Personal overlays must not be shared.

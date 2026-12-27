@@ -7,5 +7,11 @@
   },
   "DT_PalLongDescriptionText": {
     "PAL_LONG_DESC_MC_Zombie": "A zombie that wanders the darkness with a low groan. When it spots prey, it stretches out its arms and follows relentlessly."
+  },
+  "DT_SkillNameText": {
+    "PARTNERSKILL_MC_Zombie": "Graveguard"
+  },
+  "DT_PalFirstActivatedInfoText": {
+    "PAL_FIRST_SPAWN_DESC_MC_Zombie": "DEF +10%  Melee +6%"
   }
 }

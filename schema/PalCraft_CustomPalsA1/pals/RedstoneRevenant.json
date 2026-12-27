@@ -18,8 +18,8 @@
     "Weapon": "None",
     "WeaponEquip": false,
     "Hp": 115,
-    "MeleeAttack": 100,
-    "ShotAttack": 120,
+    "MeleeAttack": 105,
+    "ShotAttack": 135,
     "Defense": 110,
     "Support": 100,
     "CraftSpeed": 100,
@@ -95,11 +95,11 @@
     "PassiveSkill4": "None",
     "FirstDefeatRewardItemID": "None",
     "IsUncapturable": false,
-    "BlueprintAssetPath": "/Game/CustomPalsA1/BP_RedstoneRevenant.BP_RedstoneRevenant_C",
+    "BlueprintAssetPath": "/Game/Fleet292/BP_RedstoneRevenant.BP_RedstoneRevenant_C",
     "IconAssetPath": "/Game/CustomPalsA1/T_RedstoneRevenantIcon.T_RedstoneRevenantIcon",
     "AbilitiesByLevel": [
       {
-        "WazaID": "EPalWazaID::Unique_PinkCat_CatPunch",
+        "WazaID": "EPalWazaID::Unique_CP_RedstoneRevenant_ChargePunch",
         "Level": 1
       }
     ],

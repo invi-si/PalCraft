@@ -7,5 +7,11 @@
   },
   "DT_PalLongDescriptionText": {
     "PAL_LONG_DESC_MC_Cat": "평원 마을 근처에 사는 고양이. 위험을 피하는 조용한 동료입니다."
+  },
+  "DT_SkillNameText": {
+    "PARTNERSKILL_MC_Cat": "가벼운 발걸음"
+  },
+  "DT_PalFirstActivatedInfoText": {
+    "PAL_FIRST_SPAWN_DESC_MC_Cat": "이속 +14%  재사용 시간 -5%"
   }
 }

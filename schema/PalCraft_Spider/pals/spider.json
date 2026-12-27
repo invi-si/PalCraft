@@ -2,8 +2,8 @@
   "MC_Spider": {
     "OverrideNameTextID": "None",
     "NamePrefixID": "None",
-    "OverridePartnerSkillNameTextID": "PARTNERSKILL_Garm",
-    "OverridePartnerSkillDescTextID": "PAL_FIRST_SPAWN_DESC_Garm",
+    "OverridePartnerSkillNameTextID": "PARTNERSKILL_MC_Spider",
+    "OverridePartnerSkillDescTextID": "PAL_FIRST_SPAWN_DESC_MC_Spider",
     "IsPal": true,
     "Tribe": "EPalTribeID::MC_Spider",
     "BPClass": "MC_Spider",
@@ -17,10 +17,10 @@
     "Organization": "None",
     "Weapon": "None",
     "WeaponEquip": false,
-    "Hp": 70,
-    "MeleeAttack": 80,
-    "ShotAttack": 70,
-    "Defense": 70,
+    "Hp": 85,
+    "MeleeAttack": 115,
+    "ShotAttack": 100,
+    "Defense": 80,
     "Support": 100,
     "CraftSpeed": 100,
     "Friendship_HP": 5.0,
@@ -95,12 +95,12 @@
     "PassiveSkill4": "None",
     "FirstDefeatRewardItemID": "None",
     "IsUncapturable": false,
-    "BlueprintAssetPath": "/Game/MinecraftHosts99/BP_MC_Hidden_Garm.BP_MC_Hidden_Garm_C",
+    "BlueprintAssetPath": "/Game/Fleet295/BP_Spider.BP_Spider_C",
     "IconAssetPath": "/Game/MinecraftSpider92/T_SpiderIcon.T_SpiderIcon",
     "AbilitiesByLevel": [
       {
-        "WazaID": "EPalWazaID::Unique_Garm_Bite",
-        "Level": 1
+        "Level": 1,
+        "WazaID": "EPalWazaID::Unique_MC_Spider_Pounce"
       }
     ],
     "Loot": [
@@ -109,12 +109,6 @@
         "DropChance": 100.0,
         "Min": 1,
         "Max": 2
-      },
-      {
-        "ItemId": "MC_SpiderEye",
-        "DropChance": 100.0,
-        "Min": 1,
-        "Max": 1
       }
     ]
   }

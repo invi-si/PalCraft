@@ -53,12 +53,37 @@ return function(ctx,U)
   if line~=''then flush()end;return out
  end
  local palette={white={R=1,G=1,B=1,A=1},gray={R=.667,G=.667,B=.667,A=1},darkgray={R=.333,G=.333,B=.333,A=1},blue={R=.333,G=.333,B=1,A=1},aqua={R=.333,G=1,B=1,A=1},yellow={R=1,G=1,B=.333,A=1},red={R=1,G=.333,B=.333,A=1},green={R=0,G=.667,B=0,A=1},purple={R=1,G=.333,B=1,A=1},gold={R=1,G=.667,B=0,A=1}}
+ local tooltipPlace23=dofile(ctx.base..'/tooltip_placement.lua')
+ local function bounds23(self,ns,data,x,y,unit,w,h)
+  local search=ns.creativeSearchBounds
+  local _,_,dpi,size=self:metrics(self.env);local right,bottom=size.X/(unit*dpi)/2,size.Y/(unit*dpi)/2;local offset=not ns.ui67 and(ns.navKind=='PC'or ns.navKind=='Palpedia')and 14 or 0
+  local shift=ns.navKind=='Inventory'and(ctx.UE.drawer67Shift or 0)or 0
+  
+  local ex=not ns.creativeCatalog and data.exclude or nil;local exclusions={};if ex then exclusions[1]=ex end
+  if search then exclusions[#exclusions+1]=search end
+  local portrait=({Pals={x=-36,y=-58,w=60,h=60},PC={x=67,y=-77,w=60,h=60},Palpedia={x=-4,y=-80,w=64,h=64}})[ns.navKind]
+  if portrait then exclusions[#exclusions+1]=portrait end
+  local bounds=tooltipPlace23(x,y,w,h,{left=-right-shift+2,right=right-shift-2,top=-bottom-offset+2,bottom=bottom-offset-2},exclusions)
+  return bounds
+ end
  function U:richTooltip(ns,data,x,y,unit)
-  local signature={tostring(x),tostring(y),tostring(unit),tostring(ns.creativeCatalog),data and data.title or'',data and data.source or'',data and data.color or''}
+  local signature={tostring(unit),tostring(ns.creativeCatalog),data and data.title or'',data and data.source or'',data and data.color or''}
   for _,r in ipairs(data and data.lines or{})do signature[#signature+1]=type(r)=='string'and r or tostring(r.text)..':'..tostring(r.color)end
   local ex=data and data.exclude;if ex then signature[#signature+1]=table.concat({ex.x,ex.y,ex.w,ex.h},':')end
   local search=ns.creativeSearchBounds;if search then signature[#signature+1]=table.concat({search.x,search.y,search.w,search.h},':')end
-  local key=table.concat(signature,'|');if ns.tip46Key==key then return end
+  local key=table.concat(signature,'|')
+  local previous=ns.tip46Layout23
+  if previous and previous.key==key and data then
+   if previous.x==x and previous.y==y then return end
+   local b=bounds23(self,ns,data,x,y,unit,previous.w,previous.h)
+   if not b then self:hideTooltip(ns);return end
+   previous.x,previous.y=x,y
+   self:position(ns.Tip46BG,b.x,b.y,previous.w,previous.h,unit);self:position(ns.Tip46Frame,b.x,b.y,previous.w,previous.h,unit)
+   for i,r in ipairs(previous.lines)do self:position(ns['Tip46Line'..i],b.x+4,b.y+4+(i-1)*10+(i>1 and 2 or 0),previous.w-8,r.italic and 8 or 10,unit)end
+   ns.tip46Bounds.x,ns.tip46Bounds.y=b.x,b.y
+   return
+  end
+  if not data and not previous then return end
   self:hideTooltip(ns)
   ns.tip46Key=key
   for i=1,18 do if valid(ns['Tip46Line'..i])then ns['Tip46Line'..i]:SetVisibility(1)end end
@@ -71,24 +96,19 @@ return function(ctx,U)
   end
   if data.source then lines[#lines+1]={text=data.source,color='blue',italic=true}end
   local w=32;for _,r in ipairs(lines)do w=math.max(w,self:textWidth53(r.text)*(r.italic and .75 or 1))end;w=math.min(178,w+8)
-  local h=#lines*10+8+2-(data.source and 2 or 0);local _,_,dpi,size=self:metrics(self.env);local right,bottom=size.X/(unit*dpi)/2,size.Y/(unit*dpi)/2;local offset=not ns.ui67 and(ns.navKind=='PC'or ns.navKind=='Palpedia')and 14 or 0
-  local shift=ns.navKind=='Inventory'and(ctx.UE.drawer67Shift or 0)or 0
-  
-  local ex=not ns.creativeCatalog and data.exclude or nil;local exclusions={};if ex then exclusions[1]=ex end
-  if search then exclusions[#exclusions+1]=search end
-  local portrait=({Pals={x=-36,y=-58,w=60,h=60},PC={x=67,y=-77,w=60,h=60},Palpedia={x=-4,y=-80,w=64,h=64}})[ns.navKind]
-  if portrait then exclusions[#exclusions+1]=portrait end
-  local bounds=dofile(ctx.base..'/tooltip_placement.lua')(x,y,w,h,{left=-right-shift+2,right=right-shift-2,top=-bottom-offset+2,bottom=bottom-offset-2},exclusions)
+  local h=#lines*10+8+2-(data.source and 2 or 0);local bounds=bounds23(self,ns,data,x,y,unit,w,h)
   if not bounds then return end;local xx,yy=bounds.x,bounds.y
   local bg=self:makeNode(ns,'Tip46BG','Image');local frame=self:makeNode(ns,'Tip46Frame','Image')
   self:brush(bg,'T_MC_UI_tooltip_background');self:brush(frame,'T_MC_UI_tooltip_frame');self:position(bg,xx,yy,w,h,unit);self:position(frame,xx,yy,w,h,unit);bg.Slot:SetZOrder(1000);frame.Slot:SetZOrder(1001);bg:SetVisibility(3);frame:SetVisibility(3);bg:SetRenderOpacity(1);frame:SetRenderOpacity(1)
   for i,r in ipairs(lines)do local n=self:makeNode(ns,'Tip46Line'..i,'TextBlock');self:setMeta(n,{dark=false});self:textStyle(n,unit,false,palette[r.color]or palette.white);local f=n.Font;local points=r.italic and 4.5 or 6;f.Size=self:fontSize(points,unit);n:SetFont(f);self:putText(n,r.text);self:position(n,xx+4,yy+4+(i-1)*10+(i>1 and 2 or 0),w-8,r.italic and 8 or 10,unit);n:SetClipping(1);n.Slot:SetZOrder(1002);n:SetRenderShear({X=r.italic and-.15 or 0,Y=0});n:SetVisibility(3);n:SetRenderOpacity(1)end
+  local ex=not ns.creativeCatalog and data.exclude or nil
+  ns.tip46Layout23={key=key,x=x,y=y,w=w,h=h,lines=lines}
   ns.tip46Bounds={x=xx,y=yy,w=w,h=h,exclude=ex and{x=ex.x,y=ex.y,w=ex.w,h=ex.h},title=data.title}
  end
  local hide=U.hideTooltip
  function U:hideTooltip(ns)
   hide(self,ns);for _,k in ipairs({'Tip46BG','Tip46Frame'})do if valid(ns[k])then ns[k]:SetVisibility(1)end end
-  for i=1,18 do if valid(ns['Tip46Line'..i])then ns['Tip46Line'..i]:SetVisibility(1)end end;ns.tip46Bounds=nil;ns.tip46Key=nil
+  for i=1,18 do if valid(ns['Tip46Line'..i])then ns['Tip46Line'..i]:SetVisibility(1)end end;ns.tip46Bounds=nil;ns.tip46Key=nil;ns.tip46Layout23=nil
  end
  function U:tooltip(ns,entry,label,x,y,unit)
   if not entry or not entry.id then return self:richTooltip(ns,nil,x,y,unit)end
@@ -98,14 +118,47 @@ return function(ctx,U)
   pcall(function()if d.DefenseValue>0 then lines[#lines+1]='';lines[#lines+1]='When on Body:';lines[#lines+1]={text='+'..d.DefenseValue..' Defense',color='blue'}elseif d.AttackValue>0 then lines[#lines+1]='';lines[#lines+1]='When in Main Hand:';lines[#lines+1]={text=d.AttackValue..' Attack',color='green'}end end)
   pcall(function()if valid(entry.slot)and d.Durability>0 then local out={};if _G.MC_OUT_K('TryGetDynamicItemData',entry.slot,out)and valid(out.OutDynamicItemData)then local value=out.OutDynamicItemData.Durability;if value<d.Durability then lines[#lines+1]='Durability: '..math.floor(value)..' / '..math.floor(d.Durability)end end end end)
   if entry.have~=nil then lines[#lines+1]='Have: '..entry.have end
+  if entry.recipe and entry.recipeStock then
+   local ko=UE.language57 and UE.language57.lang=='ko'
+   local r,need=entry.recipe,entry.recipeNeed
+   if need then
+    lines[#lines+1]={text=(ko and '부족한 재료  'or'Missing  ')..B:label(need),color='red'}
+   else
+    lines[#lines+1]={text=ko and '제작 가능' or 'Materials ready',color='green'}
+   end
+   local counts,order={},{}
+   for _,opts in ipairs(r.cells or r.ingredients)do
+    if opts and #opts==1 then
+     local id=opts[1]
+     if not counts[id]then order[#order+1]=id end
+     counts[id]=(counts[id]or 0)+1
+    end
+   end
+   for _,id in ipairs(order)do
+    local n=entry.recipeStock[id]or 0
+    lines[#lines+1]={text=B:label(id)..'  '..n..' / '..counts[id],color=n>=counts[id]and'green'or'red'}
+   end
+  end
   if self.env.controller:IsInputKeyDown({KeyName=UE.FindOrAddFName('LeftShift')})or self.env.controller:IsInputKeyDown({KeyName=UE.FindOrAddFName('RightShift')})then local mc=id:sub(1,3)=='MC_';lines[#lines+1]={text=(mc and'minecraft:'or'palworld:')..(mc and id:sub(4):gsub('(%l)(%u)','%1_%2'):lower()or id),color='darkgray'}end
   local rarity=valid(d)and d.Rarity or 0
+  local E=B.enchant
+  if E then
+   if E.books[id]and entry.kind==0 then lines[#lines+1]={text='Right-click to enchant one item.',color='purple'}end
+   if valid(entry.slot)then local row=E:item(entry.slot);if row and row.enchant then lines[#lines+1]={text=E.names[row.enchant],color='purple'};label=label..' *';rarity=3 end end
+  end
   self:richTooltip(ns,{title=label,lines=lines,color=({'white','yellow','aqua','purple','gold'})[math.max(0,math.min(4,rarity))+1],source=id:sub(1,3)=='MC_'and'Minecraft'or'Palworld',exclude=entry.exclude},x,y,unit)
  end
  
  function U:recipeBook(ns,env,B)
-  B.recipeBook=false;B.bookSlots={};B:layout().creative=nil
-  for _,k in ipairs({'CreativeButton','CreativeLabel','GuiList','GuiTabLabel1','GuiTabLabel2','GuiTabLabel3','CreativeSearch'})do if valid(ns[k])then ns[k]:SetVisibility(1)end end
+  for _,k in ipairs({'CreativeButton','CreativeLabel','GuiList','GuiTabLabel1','GuiTabLabel2','GuiTabLabel3'})do if valid(ns[k])then ns[k]:SetVisibility(1)end end
+  if self.recipeDrawer and B.uiUnit then
+   local _,_,dpi,size=self:metrics(env)
+   local available=not B.creative and not B.mode and valid(ns.CreativeSearch)
+    and not (B.size==2 and UE.drawer67Open)
+    and size.X/(2*dpi*B.uiUnit)+(B.drawerShift67 or 0)>=179
+   if not available and B.recipeBook and self:editing()then self:clearField()end
+   self:recipeDrawer(ns,env,B,available)
+  else B.recipeBook=false;B.bookSlots={};B:layout().creative=nil end
   if B.size==2 and not B.mode then self:navTabs(ns,env,'Inventory')end
  end
  function U:techTree(ns,env,E)

@@ -3,7 +3,7 @@
 return function(ctx,Z)
  local UE,valid=ctx.UE,ctx.valid;local T=dofile(ctx.base..'/timers.lua');local G={events={}}
  local function vec(p)return{X=p.X,Y=p.Y,Z=p.Z}end
- local hostiles={zombie=true,skeleton=true,spider=true,creeper=true,husk=true,witch=true,slime=true,enderman=true}
+ local hostiles={zombie=true,skeleton=true,spider=true,creeper=true,slime=true,enderman=true}
  function G:select(s,e,now)
   if now<(s.golemSearchP or 0)then return end;s.golemSearchP=now+.5
   if not valid(s.host)or not valid(s.parameter)or s.parameter:IsDead()or s.parameter:GetIsCapturedProcessing()or s.host.bHidden or not s.host:GetActiveActorFlag()then return end
@@ -81,13 +81,14 @@ return function(ctx,Z)
    if distance<=320 and math.abs(q.Z-p.Z)<=220 then
     local hit={};local color={R=0,G=0,B=0,A=0}
     if not _G.MC_OUT_K('LineTraceSingle',UE.GetKismetSystemLibrary(),e.player,p,q,0,false,{s.host,target},0,hit,true,color,color,0)then
-     local info={Attacker=s.host,Defender=target,HitComponent=target.CapsuleComponent,Power=40,Category=0,Element=1,AttackType=0,WeaponType=0,
-      HitLocation=vec(q),HitInfo={bBlockingHit=true,ImpactPoint=vec(q),Location=vec(q)},IsLeanBack=false,IsBlow=false,BlowVelocity={X=0,Y=0,Z=0},
+     local heavy=Z.identity186.uppercut239(s,now,UE.raid31 and UE.raid31.active)
+     local info={Attacker=s.host,Defender=target,HitComponent=target.CapsuleComponent,Power=heavy and 120 or 40,Category=0,Element=1,AttackType=0,WeaponType=0,
+      HitLocation=vec(q),HitInfo={bBlockingHit=true,ImpactPoint=vec(q),Location=vec(q)},IsLeanBack=false,IsBlow=heavy,BlowVelocity={X=0,Y=0,Z=heavy and 540 or 0},
       SneakAttackRate=1,DamageRatePerCollision=1,PvPBuildingDamageRate=1,PvPPlayerToGuildPalDamageRate=1,CollectionObjectDamageRate=1,WeaponDamageRatePvP=1,
       AttackStaticItemID=UE.FindOrAddFName('None'),bAttackableToFriend=false,IgnoreShield=false,CameraShake=1}
      local before=cp:GetHP().Value
      UE.Object('/Script/Pal.Default__PalUtility'):ProcessDamageAndPlayEffects(s.host,target,info)
-     self:event('HIT',s,{swing=g.swing,before=before,after=cp:GetHP().Value,distance=distance})
+     self:event(heavy and 'UPPERCUT'or 'HIT',s,{swing=g.swing,before=before,after=cp:GetHP().Value,distance=distance})
     else self:event('OCCLUDED',s)end
    else self:event('DODGED',s,{distance=distance})end
   end

@@ -53,6 +53,7 @@ return function(ctx,Z)
  function E:bind(s)
   s.attackObject108b=nil;s.windup108b=nil
   E.golem:clear(s)
+  if s.main291 then return end
   local archer=s.kind=='skeleton'and UE.mobs66 and UE.mobs66.arrowsVA
   local special=s.kind=='irongolem'or s.kind=='warden'or archer or s.definition.bossD
   local path=special and golemAction or actions[s.definition.host];if path then self:hookAction(path,special and'golem'or'attack')end
@@ -87,7 +88,9 @@ return function(ctx,Z)
   return changed
  end
  function E:golemAI(s)
-  if s.kind~='irongolem'then return end
+
+  if s.kind~='irongolem'and not(s.solo186 and s.owned108 and not (UE.raid31 and UE.raid31.active)
+   and (s.kind=='zombie'or s.kind=='skeleton'))then return end
   local ai=s.host:GetController();local component=valid(ai)and ai.AIActionComponent
   if not valid(component)then return end
   local action=component:GetCurrentTopParentAction_BP()
@@ -118,10 +121,13 @@ return function(ctx,Z)
        if valid(target)then self.golem:engage(s,target,now)end
        event('GOLEM_QUICK_READY',s)
       end
-     elseif row.kind=='golem'then
+     elseif row.kind=='golem'and not(UE.raid31 and UE.raid31.active)and Z.identity186.ordinary197(s)then
+      
+     elseif row.kind=='golem'and (not s.owned108 or not Z.identity186.boss186(s)or
+       (s.signature186==true and Z.identity186.enemy186(s,e,a:GetActionTarget(),valid)))then
        if s.kind=='skeleton'then Z.projectiles:engage(s,a:GetActionTarget(),now)elseif s.definition.bossD then Z.bossD:engage(s,a:GetActionTarget(),now)elseif s.kind=='warden'then Z.wardenC:engage(s,a:GetActionTarget(),now)else self.golem:engage(s,a:GetActionTarget(),now)end
       event('GOLEM_TIMER_TARGET',s,{nativeAt=row.at})
-     elseif s.kind~='irongolem'then
+     elseif row.kind~='golem'and s.kind~='irongolem'then
       s.attackObject108b=a:GetAddress();s.windup108b={nativeAt=row.at,observedAt=now,object=s.attackObject108b}
        Z:beginAttack(s,e,row.at,a);s.aggressive=true
        Z:animate(s,now,0)

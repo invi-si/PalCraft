@@ -58,8 +58,6 @@ return function(ctx)
  function W:close(e)
   if not self.open then return end;self.open=false;U:releaseInput(self.widget)
   if ctx.valid(self.widget)then self.widget:SetRenderOpacity(0)end
-  e.controller:ResetIgnoreMoveInput();e.controller:ResetIgnoreLookInput();e.controller.bShowMouseCursor=false
-  UE.Object('/Script/UMG.Default__WidgetBlueprintLibrary'):SetInputMode_GameOnly(e.controller,true)
   ctx.items.escapeUntil=os.clock()+.5;ctx.menu.escapeDirty=nil;ctx.menu.escapeDue=nil;ctx.log('MC83_TRAVEL_MENU_CLOSED')
  end
  function W:go(target,e)

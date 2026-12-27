@@ -18,8 +18,8 @@
         "PalList": [
           {
             "PalId": "CP_Mossback",
-            "Level": 14,
-            "Level_Max": 18,
+            "Level": 23,
+            "Level_Max": 26,
             "Num": 1,
             "Num_Max": 1
           }

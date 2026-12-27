@@ -66,8 +66,13 @@ local function builtin(c,n,d,a,o)
 end
 invoke=function(c,n,d,a,o,key)
  local handled,v=builtin(c,n,d,a,o);if handled then return v end
- key=key or c..'.'..n..d;local m=assert(D.methods[key],'unported method '..key);local loc={};local li=0
- if compiled and compiled[key]then return compiled[key](a,o)end
+ key=key or c..'.'..n..d
+ local m=D.methods[key]
+ if not m then error('unported method '..key)end
+ 
+ local fn=compiled and compiled[key]
+ if fn then return fn(a,o)end
+ local loc={};local li=0
  if not m.static then loc[0]=o;li=1 end
  for j,t in ipairs(m.args)do loc[li]=a[j]or NULL;li=li+((t=='J'or t=='D')and 2 or 1)end
  local stack={};local sp=0;local function push(x)sp=sp+1;stack[sp]=x==nil and NULL or x end

@@ -25,7 +25,7 @@ return function(ctx)
    while index<=#jobs do
     local began=ctx.now();jobs[index]();local ms=ctx.now()-began
     ctx.log('MC35_STARTUP_SLICE index='..index..' work_ms='..ms..' elapsed_ms='..math.floor(ctx.now()-self.worldAt));index=index+1;done=done+1
-    
+
     if done>=16 or ctx.now()-slice>=16 then return false end
    end
    if done>0 then return false end

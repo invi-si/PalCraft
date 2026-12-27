@@ -1,0 +1,30 @@
+{
+  "MC_CocoaBeans": {
+    "ItemBaseName": "None",
+    "IconTexture": "/Game/PCIslandLife/T_PC_CocoaBeans.T_PC_CocoaBeans",
+    "TypeA": "Material",
+    "TypeB": "MaterialProccessing",
+    "Rank": 1,
+    "Rarity": 0,
+    "Price": 10,
+    "MaxStackCount": 64,
+    "SortId": 5891,
+    "bNotConsumed": false,
+    "bNotAvailableInPVP": false,
+    "actorClass": "",
+    "StaticMeshPath": "",
+    "VisualBlueprintClassSoft": "/Game/Pal/Blueprint/Item/VisualModel/BP_Item_Stone.BP_Item_Stone_C",
+    "DropItemType": "None",
+    "Weight": 0.1,
+    "Durability": 0,
+    "PassiveSkill": "None",
+    "PassiveSkill2": "None",
+    "PassiveSkill3": "None",
+    "PassiveSkill4": "None",
+    "CorruptionFactor": 0,
+    "FloatValue1": 0,
+    "Type": "Generic",
+    "Name": "Cocoa Beans",
+    "Description": "Harvested from jungle pods. Trade with Iris for cookies."
+  }
+}

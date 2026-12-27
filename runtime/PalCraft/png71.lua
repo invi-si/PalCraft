@@ -70,7 +70,7 @@ function P.decode(s,texture)
  if texture then assert(w>0 and h>0 and w<=8192 and h<=8192 and w*h<=16777216,'Texture dimensions exceed budget')
  else assert(w==64 and(h==32 or h==64),'Skin size must be 64x64 or 64x32')end
  assert(comp==0 and filter==0 and interlace==0,'Interlaced PNG unsupported')
- local channels=({[0]=1,[2]=3,[3]=1,[4]=2,[6]=4})[color];assert(channels and(depth==8 or color==3 and(depth==1 or depth==2 or depth==4)),'Unsupported PNG bit depth')
+ local channels=({[0]=1,[2]=3,[3]=1,[4]=2,[6]=4})[color];assert(channels and(depth==8 or (color==3 or color==0)and(depth==1 or depth==2 or depth==4)),'Unsupported PNG bit depth')
  assert(color~=3 or palette,'Indexed PNG needs a palette');local stride=math.ceil(w*channels*depth/8);local bpp=math.max(1,math.ceil(channels*depth/8));local raw=P.inflate(table.concat(idat),(stride+1)*h);assert(#raw==(stride+1)*h)
  local pixels,previous={},{};local at=1
  for y=0,h-1 do
@@ -80,6 +80,10 @@ function P.decode(s,texture)
    if color==6 then r,g,b,a=row[i],row[i+1],row[i+2],row[i+3]
    elseif color==2 then r,g,b,a=row[i],row[i+1],row[i+2],255;if alpha and #alpha==6 then local rr,gg,bb=string.unpack('>I2I2I2',alpha);if r==rr and g==gg and b==bb then a=0 end end
    elseif color==3 then local bit=x*depth;local index=(row[math.floor(bit/8)+1]>>(8-depth-bit%8))&((1<<depth)-1);r,g,b=palette:byte(index*3+1,index*3+3);assert(b,'Palette index');a=alpha and alpha:byte(index+1)or 255
+   elseif color==0 and depth<8 then
+    local bit=x*depth;local mask=(1<<depth)-1
+    local value=(row[bit//8+1]>>(8-depth-bit%8))&mask
+    r=value*255//mask;g,b=r,r;a=alpha and value==string.unpack('>I2',alpha)and 0 or 255
    else r=row[i];g,b=r,r;a=color==4 and row[i+1]or(alpha and r==string.unpack('>I2',alpha)and 0 or 255)end
    pixels[y*w+x+1]={r,g,b,a}
   end;previous=row

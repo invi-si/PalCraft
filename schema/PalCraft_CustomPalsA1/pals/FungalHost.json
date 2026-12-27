@@ -17,10 +17,10 @@
     "Organization": "None",
     "Weapon": "None",
     "WeaponEquip": false,
-    "Hp": 80,
-    "MeleeAttack": 70,
-    "ShotAttack": 65,
-    "Defense": 75,
+    "Hp": 95,
+    "MeleeAttack": 80,
+    "ShotAttack": 100,
+    "Defense": 90,
     "Support": 100,
     "CraftSpeed": 100,
     "Friendship_HP": 5.5,
@@ -95,11 +95,11 @@
     "PassiveSkill4": "None",
     "FirstDefeatRewardItemID": "None",
     "IsUncapturable": false,
-    "BlueprintAssetPath": "/Game/CustomPalsA1/BP_FungalHost.BP_FungalHost_C",
+    "BlueprintAssetPath": "/Game/Fleet292/BP_FungalHost.BP_FungalHost_C",
     "IconAssetPath": "/Game/CustomPalsA1/T_FungalHostIcon.T_FungalHostIcon",
     "AbilitiesByLevel": [
       {
-        "WazaID": "EPalWazaID::Unique_PinkCat_CatPunch",
+        "WazaID": "EPalWazaID::Unique_CP_FungalHost_SporePuff",
         "Level": 1
       }
     ],

@@ -7,5 +7,11 @@
   },
   "DT_PalLongDescriptionText": {
     "PAL_LONG_DESC_MC_Slime": "밤에 뛰어다니는 생물. 쓰러지면 작은 슬라임 형상으로 흩어집니다."
+  },
+  "DT_SkillNameText": {
+    "PARTNERSKILL_MC_Slime": "젤 쿠션"
+  },
+  "DT_PalFirstActivatedInfoText": {
+    "PAL_FIRST_SPAWN_DESC_MC_Slime": "체력 +12%  방어 +5%"
   }
 }

@@ -65,7 +65,9 @@ return function(ctx)
    if ctx.streamReady and not ctx.streamReady(alive)then self.quiet=0;return false end
    self.quiet=self.quiet+1;if self.quiet<2 then return false end
    local begin=os.clock()
+
    self.preloadOB=self.preloadOB or 1
+
    while data.chunks[self.preloadOB]do
     local chunk=data.chunks[self.preloadOB];local path='/Game/MinecraftIslandX6/'..islandKey..'/R2/'..chunk.name..'.'..chunk.name
     local cached=ctx.UE.islandAssetsOC and ctx.UE.islandAssetsOC[path]
@@ -88,6 +90,7 @@ return function(ctx)
      local lib=ctx.UE.GetKismetSystemLibrary()
      local cls=ctx.UE.Native109(lib,'LoadClassAsset_Blocking',lib:Conv_SoftClassPathToSoftClassRef(lib:MakeSoftClassPath(classPath)))
      assert(typed(cls,'/Script/CoreUObject.Class')and cls:GetFullName()=='BlueprintGeneratedClass '..classPath,'Cooked island class not admitted')
+
      if ctx.retain then ctx.retain(cls)end
      self.cls=cls;self.classMsZ3=(os.clock()-begin)*1000;self.operations[#self.operations+1]={kind='class',ms=self.classMsZ3};self.maxMs=math.max(self.maxMs,self.classMsZ3)
      ctx.log('MCZ3_ISLAND_CLASS_READY key='..islandKey..' ms='..self.classMsZ3)

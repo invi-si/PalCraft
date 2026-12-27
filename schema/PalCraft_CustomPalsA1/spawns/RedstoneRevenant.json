@@ -18,8 +18,8 @@
         "PalList": [
           {
             "PalId": "CP_RedstoneRevenant",
-            "Level": 12,
-            "Level_Max": 15,
+            "Level": 27,
+            "Level_Max": 30,
             "Num": 1,
             "Num_Max": 1
           }

@@ -1,109 +1,25 @@
-# PalCraft v1.1 — 17 October 2026
+# PalCraft v1.2.0-beta.2 · 공개 베타
 
-**READY for offline delivery under Opus's RV acceptance.** This release promotes
-the exact VF final candidate (`7f88c0c15da1a908a3c1f22571888c973eac47c63d52a14a335ac174b3286f83`),
-with `live_verified=true` under VF1/VF2. Every runtime, installer, schema and
-cooked-asset byte is preserved. Promotion changes documentation and metadata.
+**Windows 싱글 플레이** · 기존 세이브를 백업한 뒤 별도 월드에서 먼저 확인하세요. [설치 안내](https://github.com/invi-si/PalCraft/blob/main/INSTALL.md) · [오류 제보](https://github.com/invi-si/PalCraft/issues/new?template=bug.yml)
 
-## New since v1.0.1
+## 다운로드
 
-- Minecraft sounds via install-time patching: 360 authored silent SoundWave
-  templates in three audio-only paks accept original local Ogg bytes. Source,
-  template, Ogg and pak hashes are checked; invalid/missing sounds stay silent.
-  Reduced HUD/Islands choices cover 115/358 sounds. No user audio is distributed.
-- Per-world Creative mode with confirmed switching, a vanilla-style catalog,
-  icon tabs, keyboard search, scroll/drag, carried counts, hotbar and trash slot.
-  Includes pick block, free placement, instant no-drop breaking, flight and local
-  damage/hunger/stamina guards. Survival restoration keeps obtained items.
-- Installer hardening preserves concurrent changes and adds robust validation,
-  owned-file tracking and bilingual layout checks. SA's merged installer passed
-  118 robustness checks; production installer bytes are retained exactly.
-- Bow ammunition compatibility bridges legacy MC_Arrow to native Arrow with
-  conservation/rollback. VA exercised 25 real releases; VF repeated 110→109.
-- Skeletons use bounded shared physical arrows, with terrain/target collision
-  and moving-target attachment. Captured skeleton native-enemy hits were verified
-  in VE All and Islands; that bridge remains unchanged in VF. Player arrows keep
-  native physics/ammunition/damage. Coverage is limited to tested routes.
-- Held swords, shovel, potion and idle skeleton bow use corrected transforms.
-  VD retained front/side motion/reference checks; references are independent
-  vanilla-layer reconstructions, not Minecraft screenshots.
-- More vanilla-like mob approach uses capsule/ground/line-of-sight checks,
-  wall sliding, swept strafes and bounded recovery/give-up. Multiple nearby Pals
-  can be targets. The exact farm corner remains a documented limitation.
-- Pal melee damage requires actual native contact within reach/line of sight;
-  ranged damage requires native projectile contact. VD verified Mossback,
-  Sheepball and HawkBird cases, not every species or skill.
-- New-player fixes retain use-time hotbar block selection, Pals-screen Summon,
-  respawn Palbox-prompt masking and shared saved-item icon dependencies for
-  HUD-only. NP acceptance remains partial; see the limits below.
-- Covered per-slot hotbar warmup, in-world title-scan fencing and deferred
-  noncritical sound prewarm reduce measured startup spikes without removing
-  arrow, contact or AI services. First-use menu construction remains deferred.
+- **Installer-and-Overlay.zip** 하나로 설치, 개인용 ZIP 생성, 제거가 가능합니다. 전체 압축을 풀고 Install-PalCraft.bat 또는 Make-Overlay.bat 중 하나만 실행하세요.
+- **Uninstaller.zip**은 설치 폴더를 지운 사용자를 위한 별도 제거기입니다. 게임 폴더에 남은 설치 기록을 읽습니다.
+- **SHA256SUMS.txt**는 위 파일 두 개의 검증용입니다. 아래 Source code는 개발용입니다.
 
-## Performance
+Palworld용 UE4SS 및 PalSchema 0.6.71 이상이 필요합니다. Workshop 4.0은 0.6.72 이상을 사용하세요. 본인 소유의 Minecraft Java Edition 1.21.11 바닐라를 먼저 실행하세요. 각 PC에서 로컬 리소스를 가져오므로 완성된 개인용 ZIP은 재배포하지 마세요.
 
-VF measured two fresh-process All world entries at **15.152178 s** and
-**15.348525 s**, from actual world-start mouse release to cover end. Their first
-60-second post-cover native simulation maxima were **87.321803 ms** and
-**61.863199 ms**; first-visible deltas are included. Island admission measured
-3/2 ms. These are acceptance-machine observations, without OS-cache flushing,
-not GPU/present latency or a promise of hitch-free menus.
+## 이번 베타
 
-The final night scene held four zombies, two skeletons and two spiders for
-**300.02 s**, with exactly eight mobs, zero missed frames and zero registry
-growth. Maximum native delta was **92.548802 ms**, with **one frame above 60 ms**;
-the earlier 60 ms soak reference was missed. Heap range was 2.807236 MiB and
-maximum GC time about 5 ms. This bounded observation does not prove unlimited
-stability. First-use menus can still pause while their UI is built.
+- 섬과 보스 전투, 제작 및 인벤토리 관련 변경을 포함합니다. beta.1에서 누락된 마법 부여된 책과 네더의 별 아이콘, 크리에이티브 탭 이미지 12개, 개인 스킨 캐시 생성을 수정했습니다.
+- 테스트한 beta.2와 같은 게임 파일을 사용하며, 공개 베타용 설치기와 안내문을 갱신했습니다. [읽기 전용 개발 MCP](https://github.com/invi-si/PalCraft/blob/main/docs/MCP.ko.md)는 소스 저장소에서 선택해 사용할 수 있습니다.
+- 개인 촬영 도구, 별도 모드, 마인크래프트 원본 리소스와 음악은 배포하지 않습니다. 일부 레이드 연출과 아이콘은 영상과 다를 수 있습니다.
 
-## Validation scope
+## 확인한 범위와 알려진 문제
 
-VF's final All, HUD-only and Islands-only runs recorded zero production Lua
-errors and zero new crash folders. Offline checks compiled 327 source and 249
-packaged Lua modules, six pack/map graphs and 37 VA behavior assertions. VF real
-input covered bow, Creative/catalog/Survival and Rina/Bram/Alex trade deltas.
-Alex used disposable placement; VE's unchanged native-enemy arrow evidence is
-retained by reference. Earlier real death/respawn evidence is not relabeled as a
-fresh VF final-build respawn test. Startup screenshots sample frames and do not
-prove every reveal frame. Whole-task diagnostic failures remain in private
-evidence; zero production errors does not mean no failed harness experiments.
+테스트 월드에서 스킨·인벤토리·제작법·퀘스트·크리에이티브 목록을 확인했습니다. 공개용 ZIP의 전체 설치, 별도 제거 및 개인용 ZIP 생성은 게임과 분리한 폴더에서 검증했습니다. 새 설치기 GUI부터 모든 보스까지 다시 플레이한 검증은 남아 있습니다.
 
-## Known limitations
+월드에 따라 위더나 워든의 이동·공격이 멈출 수 있습니다. 일부 PalSchema 0.6.72 환경에서 게임 함수 네 개를 찾지 못해 잘못된 아이템의 자동 정리가 동작하지 않을 수 있습니다. 첫 메뉴를 열 때 지연도 발생할 수 있습니다.
 
-- A mob can remain trapped in one penetrating farm-border corner. Recovery and
-  bounded give-up run; no penetration teleport is used. Other tested curb and
-  farm-border approaches reached contact.
-- The 300-second soak includes one 92.55 ms frame above the earlier 60 ms
-  reference. No owner attribution was captured for that frame.
-- Palworld's native previous-session/mod warning can appear after a normal
-  save/title return. Its cause is unresolved. A rare upstream UE4SS async-load
-  crash remains a known limitation; the final VF pack runs recorded no new crash.
-- Alex's original full-pack legacy anchor still lacks verified footing. VF
-  verified her trade using a disposable placement on existing owned floor;
-  production terrain and the legacy anchor were unchanged.
-- Minecraft sounds are reconstructed locally for existing sound bindings. Real
-  player footsteps and bow retain their native audio routes. SA's isolated
-  footstep sample correlation was 0.845659, below its strict 0.85 check.
-- HUD-only custom-species portraits require assets from Islands & Animals.
-- New-player coverage is partial: basic crafting, harvesting, statue, two
-  deaths/respawns and save/reload were exercised; a complete shelter, first
-  capture, natural-night mob encounter and full village route were not completed.
-  First-person aim/table selection, empty-armor display, intermittent shoulder
-  artifacts and native UI remnants remain reported issues. No complete new-player
-  or zero-native-HUD-frame claim is made.
-- Five original source texture packages remain excluded. Deleted historical cook
-  inputs have not been recovered; source is not a complete clean-rebuild kit.
-  Candidate recovery and deterministic repacking preserve existing cooked bytes.
-- Initial installation and first-use setup can take several minutes. The
-  blank-font diagnostic fallback is unreadable and is not normal play.
-
-## Install and source
-
-Use `dist/PalCraft-v1.1.zip` and its `.sha256`, then follow INSTALL.md. Windows,
-Palworld 1.0.5.102999, separate UE4SS/PalSchema and owned Minecraft Java 1.21.11
-are required. The installer works offline. Never redistribute patched local
-assets. Source has the same five explicit provenance exclusions as v1.0.1;
-existing cleared source content is preserved. The public repository adds a third
-commit by Invi and an annotated v1.1 tag. RV performs no launch, remote addition,
-push or publication. Final hashes are added to the external release notes only
-after archive sealing, avoiding circular self-hashes.
+**English** · Public beta for Windows single player. Back up saves. Extract Installer-and-Overlay and run Install-PalCraft.bat or Make-Overlay.bat. You need UE4SS for Palworld, compatible PalSchema and a local vanilla Minecraft Java 1.21.11 installation. Never redistribute generated overlays. [English guide](https://github.com/invi-si/PalCraft/blob/main/README.en.md).

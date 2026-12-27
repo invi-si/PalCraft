@@ -15,6 +15,10 @@ return function(ctx)
   return g.A~=0 or g.B~=0 or g.C~=0 or g.D~=0
  end
  function C:mask(s)
+  if s.primary275 then
+   if s.main291 and not s.mesh.bRenderInMainPass then s.mesh:SetRenderInMainPass(true)end
+   return
+  end
 
   if s.mesh.bRenderInMainPass then s.mesh:SetRenderInMainPass(false)end
   if s.mesh.bRenderInDepthPass then s.mesh:SetRenderInDepthPass(false)end
@@ -73,6 +77,7 @@ return function(ctx)
    return false
   end
   if s.recall108 then
+    if s.direct259 and valid(s.body251)then s.body251:SetComponentTickEnabled(true)end
     s.root:SetAbsolute(false,s.lookAbsoluteT or false,false)
    s.recall108=nil;s.footing108=nil;s.scale=nil;s.deadAt=nil;s.lastHP=nil;s.lastMotionPosition=nil
    ctx.log('MC108_REACTIVATE id='..s.species)
@@ -87,8 +92,11 @@ return function(ctx)
    
    local scale=math.max(.001,amount)
    s.root:SetRelativeScale3D(v(r.scale.X*scale,r.scale.Y*scale,r.scale.Z*scale))
-   s.actor:SetActorHiddenInGame(amount<=0)
-   if amount<=0 then r.finished=true;ctx.log('MC108_RECALL_END id='..s.species..' attached=true donorRender=false')end
+   if s.direct259 then
+    s.hidden259=amount<=0;s.root:SetHiddenInGame(s.hidden259,not s.primary275)
+    if s.primary275 and valid(s.blade251)then s.blade251:SetHiddenInGame(s.hidden259,false)end
+   else s.actor:SetActorHiddenInGame(amount<=0)end
+   if amount<=0 then if s.direct259 and valid(s.body251)then s.body251:SetComponentTickEnabled(false)end;r.finished=true;ctx.log('MC108_RECALL_END id='..s.species..' attached=true donorRender=false')end
   end
   return true
  end

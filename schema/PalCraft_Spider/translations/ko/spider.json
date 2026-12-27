@@ -7,5 +7,11 @@
   },
   "DT_PalLongDescriptionText": {
     "PAL_LONG_DESC_MC_Spider": "여덟 다리로 재빠르게 움직이는 거미. 어둠 속에서 붉은 눈을 빛내며 먹잇감에게 달려든다."
+  },
+  "DT_SkillNameText": {
+    "PARTNERSKILL_MC_Spider": "매복"
+  },
+  "DT_PalFirstActivatedInfoText": {
+    "PAL_FIRST_SPAWN_DESC_MC_Spider": "근접 +10%  이속 +10%"
   }
 }

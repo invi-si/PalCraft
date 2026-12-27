@@ -7,5 +7,11 @@
   },
   "DT_PalLongDescriptionText": {
     "PAL_LONG_DESC_MC_Fox": "숲 가장자리에 사는 빠른 여우. 위험을 만나면 달아납니다."
+  },
+  "DT_SkillNameText": {
+    "PARTNERSKILL_MC_Fox": "교활한 급습"
+  },
+  "DT_PalFirstActivatedInfoText": {
+    "PAL_FIRST_SPAWN_DESC_MC_Fox": "이속 +12%  근접 +8%"
   }
 }

@@ -76,7 +76,7 @@ return function(ctx,A)
  function A:prime67(env)
   if self.open or self.epoch==ctx.epoch()and valid(self.widget)then return end
   self:create(env);self.epoch=ctx.epoch();self:paint(env)
-  self.widget:SetRenderOpacity(0);self.widget:SetVisibility(3)
+  self.widget.bIsFocusable=false;self.widget:SetRenderOpacity(0);self.widget:SetVisibility(3);self.widget:RemoveFromParent()
   ctx.log('MC67_ALEX_PRIMED once_per_epoch=true')
  end
  function A:show(env)

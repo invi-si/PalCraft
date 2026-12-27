@@ -3,6 +3,7 @@
 return function(ctx,h)
     local Timers=dofile(ctx.base..'/timers.lua')
     local UE,valid,log=ctx.UE,ctx.valid,ctx.log
+    local raidDex=dofile(ctx.base..'/raid40_dex.lua')(ctx)
     local F={page=0,quantity=1};local nodes,kind,owner,model,setting,concrete,rows
     local utility
     local function getUtility()if not valid(utility)then utility=UE.Object('/Script/Pal.Default__PalUtility')end;return utility end
@@ -99,23 +100,48 @@ return function(ctx,h)
         log('MC_G_RECIPE_UNAVAILABLE '..id)
     end
     function F:setMax(env)assert(kind=='Production');self.quantity=math.max(1,setting:CalcMaxProductableNum());self:refreshProduction(env);log('MC_H_QTY_MAX_READY quantity='..self.quantity)end
-    function F:palRows(env)
+    function F:prime156(env,display)
+        if self.catalog55 and self.catalog55.epoch==ctx.epoch()then return true end
+        if not valid(display)then return false end
+        local epoch=ctx.epoch()
+        local data=display.displayInfoArray
+        if not data then return false end
+        local raw=array(data)
+        if #raw==0 or epoch~=ctx.epoch()then return false end
+        self:palRows(env,display,raw)
+        return epoch==ctx.epoch()and self.catalog55 and self.catalog55.epoch==epoch
+    end
+    function F:palRows(env,display,raw)
+        local current=display or owner
+        local started=ctx.epoch()
         local language=UE.language57 and UE.language57.generation
         if self.catalog55 and self.catalog55.epoch==ctx.epoch()and self.catalog55.language~=language then
             local db=getUtility():GetDatabaseCharacterParameter(env.player)
-            for _,r in ipairs(self.catalog55.rows)do local out={};_G.MC_OUT_K('GetLocalizedCharacterName',db,r.name,out);r.label=out.OutText and txt(out.OutText)or r.id end
+            for _,r in ipairs(self.catalog55.rows)do local out={};_G.MC_OUT_K('GetLocalizedCharacterName',db,r.name,out);local label=out.OutText and txt(out.OutText)or r.id;r.label=label~=''and label or r.id end
             self.catalog55.language=language
         end
         if self.catalog55 and self.catalog55.epoch==ctx.epoch()then rows=self.catalog55.rows;return end
-        rows={};local db=getUtility():GetDatabaseCharacterParameter(env.player)
-        for _,r in ipairs(array(owner.displayInfoArray))do
-            local id=name(r.baseCharacterName);local out={};_G.MC_OUT_K('GetLocalizedCharacterName',db,r.baseCharacterName,out)
+        if not valid(current)then return false end
+        local candidate={}
+        local db=getUtility():GetDatabaseCharacterParameter(env.player)
+        for _,r in ipairs(raw or array(current.displayInfoArray))do
+            local id=name(r.baseCharacterName)
+            do
+            local out={};_G.MC_OUT_K('GetLocalizedCharacterName',db,r.baseCharacterName,out)
             local label=out.OutText and txt(out.OutText)or id
-            rows[#rows+1]={id=id,name=r.baseCharacterName,index=r.Index,suffix=name(r.IndexSuffix),number=name(r.CombinedIndexString),detail=r.detailType,label=label,icon=palIcon(env,id)}
+            candidate[#candidate+1]={id=id,name=r.baseCharacterName,index=r.Index,suffix=name(r.IndexSuffix),number=name(r.CombinedIndexString),detail=r.detailType,label=label,icon=palIcon(env,id)}
+            end
         end
-        table.sort(rows,function(a,b)return a.index==b.index and a.suffix<b.suffix or a.index<b.index end)
-        self.catalog55={epoch=ctx.epoch(),language=language,owner=owner:GetAddress(),rows=rows}
-        log('MC_G_PALPEDIA_DATA rows='..#rows..' unlocked='..env.controller:GetPalPlayerState():GetRecordData():GetUnlockedPaldexCount())
+        local added;candidate,added=raidDex:supplement(candidate,function(id)
+            local fn=UE.FindOrAddFName(id);local out={};_G.MC_OUT_K('GetLocalizedCharacterName',db,fn,out)
+            return{name=fn,label=out.OutText and txt(out.OutText)or id,icon=palIcon(env,id)}
+        end)
+        raidDex:applyDiscovery(candidate)
+        table.sort(candidate,function(a,b)return a.index==b.index and a.suffix<b.suffix or a.index<b.index end)
+        if started~=ctx.epoch()or not valid(current)then return false end
+        self.catalog55={epoch=started,language=language,owner=current:GetAddress(),rows=candidate}
+        if not display then rows=candidate end
+        log('MC_G_PALPEDIA_DATA rows='..#candidate..' supplement='..added..' unlocked='..env.controller:GetPalPlayerState():GetRecordData():GetUnlockedPaldexCount())
     end
     function F:refreshPalpedia(env)
         self.filtered={};local q=(self.search or''):lower()
@@ -123,6 +149,7 @@ return function(ctx,h)
         self.page=math.min(self.page,math.max(0,math.ceil(#self.filtered/(ctx.config.task20_ui and(kind=='Production'and 20 or 14)or 30))-1))
         for i=1,30 do local r=i<=(ctx.config.task20_ui and(kind=='Production'and 20 or 14)or 30)and self.filtered[self.page*(ctx.config.task20_ui and(kind=='Production'and 20 or 14)or 30)+i];h.icon(nodes['DexIcon'..i],r and r.icon);h.text(nodes['DexLabel'..i],r and(r.number..' '..(r.detail>=2 and r.label or'???'))or'')
             nodes['DexIcon'..i]:SetColorAndOpacity(r and r.detail>=2 and{R=1,G=1,B=1,A=1}or{R=0,G=0,B=0,A=1});local sphere=r and r.detail==3 and ctx.items:icon('PalSphere');texture(nodes['Caught'..i],sphere)
+            if r and r.icon and raidDex:seed(r.id)then raidDex:paint(nodes['DexIcon'..i],h.asset(r.icon),r.id,r.detail)end
             h.text(nodes['CaughtText'..i],r and r.detail==3 and not valid(sphere)and'O'or'')
         end
         h.text(nodes.Page,(self.page+1)..'/'..math.max(1,math.ceil(#self.filtered/(ctx.config.task20_ui and(kind=='Production'and 20 or 14)or 30))))
@@ -130,6 +157,7 @@ return function(ctx,h)
     end
     function F:palDetail(env,r)
         self.dropIds46,self.workRows46,self.workRects46={},{},{};self.description54=nil;self.selected=r;h.text(nodes.Selected,r.number..' '..(r.detail>=2 and r.label or'???'));h.icon(nodes.Portrait,r.icon);nodes.Portrait:SetColorAndOpacity(r.detail>=2 and{R=1,G=1,B=1,A=1}or{R=0,G=0,B=0,A=1})
+        if r.icon and raidDex:seed(r.id)then raidDex:paint(nodes.Portrait,h.asset(r.icon),r.id,r.detail)end
         for _,n in ipairs({'Types','Work','Drops','Description','Bonus'})do h.text(nodes[n],'')end
         if r.detail<2 then h.text(nodes.Description,'Not encountered');if ctx.config.task20_ui then ctx.uiKit:dexDetails(nodes,env,self,r,{},0,0);ctx.uiKit:dexWork46(nodes,env,self,r,{})end;return end
         local db=getUtility():GetDatabaseCharacterParameter(env.player);local a,b={},{};db:GetElementType(r.name,a,b);local types={}
@@ -140,7 +168,7 @@ return function(ctx,h)
         local description=h.nativeText(env,'GetPalLongDescription',r.name);self.description54=ctx.uiKit:cleanDescription(description,env);if ctx.config.task20_ui then description=ctx.uiKit:wrap(description,124,5)end;h.text(nodes.Description,description)
         local out={};local drops,dropIds={},{};if _G.MC_OUT_K('GetDropItemData',db,r.name,1,out)then local d=out.OutData or out;for i=1,10 do local id=name(d['ItemId'..i]);if id~='None'then drops[#drops+1]=ctx.items:label(id);dropIds[#dropIds+1]=id end end end;h.text(nodes.Drops,'Drops: '..table.concat(drops,', '))
         
-        local caughtCount,bonusCount=r.capture55 or 0,r.bonus55 or 0;local native=valid(owner)and owner.WBP_Paldex or nil;if valid(native)then native:ClickByCharacterID(r.name)
+        local caughtCount,bonusCount=r.capture55 or 0,r.bonus55 or 0;local native=valid(owner)and owner.WBP_Paldex or nil;if not r.supplement40 and valid(native)then native:ClickByCharacterID(r.name)
             local info=native.WBP_Paldex_PalInfo_00;if valid(info)then
                 local count=info.Text_CaptureNumValue;local task=info.WBP_Paldex_Task
                 local bonus=valid(task)and task.Text_CaptureNumOutGame
@@ -150,6 +178,7 @@ return function(ctx,h)
         end
         if ctx.config.task20_ui then self.dropIds46=dropIds;self.works46=works;ctx.uiKit:dexDetails(nodes,env,self,r,dropIds,caughtCount,bonusCount);ctx.uiKit:dexWork46(nodes,env,self,r,works)end
         r.capture55,r.bonus55=caughtCount,bonusCount
+        if raidDex:seed(r.id)then h.text(nodes.Bonus,'Raid only / Uncapturable')end
         log('MC_G_PALPEDIA_DETAIL id='..r.id..' state='..r.detail..' works='..#works..' drops='..#drops)
     end
     function F:prepare67(env,root)
@@ -159,6 +188,7 @@ return function(ctx,h)
             for _,entry in ipairs(array(record[key].Items))do target[name(entry.Key):lower()]=entry.Value end
         end
         for _,r in ipairs(rows)do local id=r.id:lower();r.capture55=counts[id]or 0;r.bonus55=bonuses[id]or 0;r.detail=math.max(r.detail,r.capture55>0 and 3 or flags[id]and 2 or 0)end
+        raidDex:applyDiscovery(rows)
     end
     function F:show(env,mode,view,root)
         if mode=='Palpedia'and view.dex55 and view.dex55.epoch==ctx.epoch()and self.catalog55 and self.catalog55.epoch==ctx.epoch()then
@@ -189,6 +219,7 @@ return function(ctx,h)
             local detail=math.max(r.detail,captured>0 and 3 or flags[id]and 2 or 0)
             if r.capture55~=captured or r.bonus55~=bonus or r.detail~=detail then r.capture55,r.bonus55,r.detail=captured,bonus,detail;changed=true end
         end
+        changed=raidDex:applyDiscovery(rows)or changed
         if changed then self:refreshPalpedia(env);if self.selected then self:palDetail(env,self.selected)end;self:cacheDex55();log('MC55_DEX_RECORD_REFRESH native=true')end
     end
     function F:tick(env,tick)

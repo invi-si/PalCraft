@@ -7,5 +7,11 @@
   },
   "DT_PalLongDescriptionText": {
     "PAL_LONG_DESC_MC_Cow": "A peaceful cow from the Plains island."
+  },
+  "DT_SkillNameText": {
+    "PARTNERSKILL_MC_Cow": "Sturdy Frame"
+  },
+  "DT_PalFirstActivatedInfoText": {
+    "PAL_FIRST_SPAWN_DESC_MC_Cow": "HP +10%  DEF +6%"
   }
 }

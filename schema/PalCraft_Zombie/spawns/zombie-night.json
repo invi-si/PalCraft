@@ -2,16 +2,103 @@
   {
     "Type": "Sheet",
     "Location": {
-      "X": -346650.0,
-      "Y": 267650.0,
-      "Z": 5300.0
+      "X": -334150.0,
+      "Y": 305650.0,
+      "Z": -1400.0
     },
     "Rotation": {
       "Pitch": 0.0,
       "Yaw": 0.0,
       "Roll": 0.0
     },
-    "SpawnerName": "MC77_Night_Base",
+    "SpawnerName": "MC77_Night_Plains",
+    "SpawnGroupList": [
+      {
+        "Weight": 100,
+        "OnlyTime": "Night",
+        "PalList": [
+          {
+            "PalId": "MC_Zombie",
+            "Level": 3,
+            "Level_Max": 3,
+            "Num": 2,
+            "Num_Max": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "Type": "Sheet",
+    "Location": {
+      "X": -473900.0,
+      "Y": 395100.0,
+      "Z": 200.0
+    },
+    "Rotation": {
+      "Pitch": 0.0,
+      "Yaw": 0.0,
+      "Roll": 0.0
+    },
+    "SpawnerName": "PC136_Zombie_Desert",
+    "SpawnGroupList": [
+      {
+        "Weight": 100,
+        "OnlyTime": "Night",
+        "PalList": [
+          {
+            "PalId": "MC_Zombie",
+            "Level": 3,
+            "Level_Max": 3,
+            "Num": 2,
+            "Num_Max": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "Type": "Sheet",
+    "Location": {
+      "X": -398900.0,
+      "Y": 309700.0,
+      "Z": -1300.0
+    },
+    "Rotation": {
+      "Pitch": 0.0,
+      "Yaw": 0.0,
+      "Roll": 0.0
+    },
+    "SpawnerName": "PC136_Zombie_Mushroom",
+    "SpawnGroupList": [
+      {
+        "Weight": 100,
+        "OnlyTime": "Night",
+        "PalList": [
+          {
+            "PalId": "MC_Zombie",
+            "Level": 3,
+            "Level_Max": 3,
+            "Num": 2,
+            "Num_Max": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "Type": "Sheet",
+    "Location": {
+      "X": -404500.0,
+      "Y": 395300.0,
+      "Z": -1400.0
+    },
+    "Rotation": {
+      "Pitch": 0.0,
+      "Yaw": 0.0,
+      "Roll": 0.0
+    },
+    "SpawnerName": "PC136_Zombie_Jungle",
     "SpawnGroupList": [
       {
         "Weight": 100,

@@ -144,14 +144,13 @@ return function(ctx)
  function A:close(env)
   if not self.open then return end;if self.inFlight then self:message('Trade in progress');return end
   self.open=false;U:releaseInput(self.widget);if valid(self.widget)then self.widget:SetRenderOpacity(0);self.widget:SetVisibility(3)end
-  local c=env.controller;c:ResetIgnoreMoveInput();c:ResetIgnoreLookInput();c.bShowMouseCursor=false;UE.Object('/Script/UMG.Default__WidgetBlueprintLibrary'):SetInputMode_GameOnly(c,true);ctx.items.escapeUntil=os.clock()+.5;ctx.menu.escapeDirty=nil;ctx.log('MC62_TRADE_CLOSED')
+  ctx.items.escapeUntil=os.clock()+.5;ctx.menu.escapeDirty=nil;ctx.log('MC62_TRADE_CLOSED')
   local expected=ctx.epoch()
   T.after(350,function()
    if expected~=ctx.epoch()or A.open or ctx.items.open or ctx.menu.open then return end
    local current=ctx.environment();if not current then return end
    if ctx.menu.nativeBypass or(UE.nativeInputG4 and UE.nativeInputG4:blocksMenu())then return end
-   if UE.nativeInputG4 then UE.nativeInputG4:releaseMain(current)end
-   local pc=current.controller;pc:ResetIgnoreMoveInput();pc:ResetIgnoreLookInput();pc.bShowMouseCursor=false;UE.Object('/Script/UMG.Default__WidgetBlueprintLibrary'):SetInputMode_GameOnly(pc,true);ctx.log('MC62_TRADE_INPUT_READY')
+   U.input57:release44()
   end,'alex-close-input')
  end
  function A:mouse(env)

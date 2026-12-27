@@ -19,8 +19,8 @@
         "PalList": [
           {
             "PalId": "CP_PatchworkBruteAlpha",
-            "Level": 16,
-            "Level_Max": 16,
+            "Level": 30,
+            "Level_Max": 30,
             "Num": 1,
             "Num_Max": 1
           }

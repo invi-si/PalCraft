@@ -7,5 +7,11 @@
   },
   "DT_PalLongDescriptionText": {
     "PAL_LONG_DESC_MC_Pig": "A peaceful pig from the Plains island."
+  },
+  "DT_SkillNameText": {
+    "PARTNERSKILL_MC_Pig": "Forager"
+  },
+  "DT_PalFirstActivatedInfoText": {
+    "PAL_FIRST_SPAWN_DESC_MC_Pig": "Work +12%  HP +8%"
   }
 }

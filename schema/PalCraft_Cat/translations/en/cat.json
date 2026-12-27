@@ -7,5 +7,11 @@
   },
   "DT_PalLongDescriptionText": {
     "PAL_LONG_DESC_MC_Cat": "A Minecraft Cat from the plains island."
+  },
+  "DT_SkillNameText": {
+    "PARTNERSKILL_MC_Cat": "Light Paws"
+  },
+  "DT_PalFirstActivatedInfoText": {
+    "PAL_FIRST_SPAWN_DESC_MC_Cat": "Speed +14%  Cooldown -5%"
   }
 }

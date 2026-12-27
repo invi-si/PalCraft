@@ -58,11 +58,23 @@ return function(ctx,h)
         net:RequestSwap_ToServer_Rep(sid(source),sid(target));self.carry=nil;self:checkMove(env)
     end
     function E:checkMove(env)
-        local p=self.pending;if not p then return end;local total=self:total()
-        if total~=p.before then self.stopped=true;self.pending=nil;self.carry=nil;log('MC_E_PC_COUNT_FAIL before='..p.before..' after='..total..' moves_disabled=true');return end
-        local a,b=p.source:GetHandle(),p.target:GetHandle();local aa,bb=valid(a)and a:GetAddress()or 0,valid(b)and b:GetAddress()or 0
-        if aa==p.b and bb==p.a then self.pending=nil;self.lastTotal=total;log('MC_E_PC_MOVE_PASS total='..total..' swap='..tostring(p.b~=0)..' from='..p.from..' to='..p.to);self:refreshPC(env)
-        else p.ticks=p.ticks+1;if p.ticks>=20 then self.pending=nil;log('MC_E_PC_MOVE_REJECT native_request_not_settled total='..total)end end
+        local p=self.pending;if not p then return end
+        local a,b=p.source:GetHandle(),p.target:GetHandle()
+        local aa,bb=valid(a)and a:GetAddress()or 0,valid(b)and b:GetAddress()or 0
+        local done=aa==p.b and bb==p.a
+        p.ticks=p.ticks+1
+        if not done and p.ticks<20 then return end
+        local total=self:total()
+        if total~=p.before and p.ticks<20 then return end
+        self.pending=nil
+        if total~=p.before then
+            self.stopped=true;self.carry=nil
+            log('MC_E_PC_COUNT_FAIL before='..p.before..' after='..total..' moves_disabled=true')
+        elseif done then
+            self.lastTotal=total
+            log('MC_E_PC_MOVE_PASS total='..total..' swap='..tostring(p.b~=0)..' from='..p.from..' to='..p.to)
+            self:refreshPC(env)
+        else log('MC_E_PC_MOVE_REJECT native_request_not_settled total='..total)end
     end
     function E:quick(env,source,inParty)
         local target=inParty and box or party
@@ -76,15 +88,15 @@ return function(ctx,h)
         table.sort(result,function(a,b)return a.row.LevelCap==b.row.LevelCap and a.id<b.id or a.row.LevelCap<b.row.LevelCap end);rows=result;self.rows67=result
         log('MC_E_TECH_DATA rows='..#rows..' max_level='..max..' points='..data:GetTechnologyPoints()..' ancient='..data:GetBossTechnologyPoints())
     end
-    function E:techIcon(env,e)
-        local name=fname(e.row.IconName);local exact=lower[name:lower()];if exact then return h.asset(exact)end
+    function E:techIcon(env,e,pathOnly)
+        local name=fname(e.row.IconName);local exact=lower[name:lower()];if exact then return pathOnly and exact or h.asset(exact)end
         
         if not self.iconSignature then self.iconSignature=true;local fn=StaticFindObject('/Game/Pal/Blueprint/UI/System/BP_PalUIFunctionLibrary.BP_PalUIFunctionLibrary_C:GetTechnologyIcon')
             if valid(fn)then fn:ForEachProperty(function(p)log('MC_E_ICON_PARAM '..p:GetFullName())end)end end
         local library=StaticFindObject('/Game/Pal/Blueprint/UI/System/BP_PalUIFunctionLibrary.Default__BP_PalUIFunctionLibrary_C')
         if valid(library)then
             for _,id in ipairs({e.row.IconName,e.name})do local out={};local ok=pcall(function()_G.MC_OUT_K('GetTechnologyIcon',library,id,env.player,out)end)
-                if ok and out.SoftIconTexture then local path=fname(UE.GetKismetSystemLibrary():Conv_SoftObjectReferenceToString(out.SoftIconTexture));if path~=''then return h.asset(path)end end end
+                if ok and out.SoftIconTexture then local path=fname(UE.GetKismetSystemLibrary():Conv_SoftObjectReferenceToString(out.SoftIconTexture));if path~=''then return pathOnly and path or h.asset(path)end end end
         end
         return nil
     end

@@ -43,7 +43,7 @@ function P.tickStep(s,move)
  s.previous=copy(s.p);s.previousYaw=s.yaw;s.previousHeadYaw=s.headYaw;s.previousWalk=s.walk;s.previousWeight=s.walkWeight
 
  if math.abs(s.vx or 0)<.003 then s.vx=0 end;if math.abs(s.vy or 0)<.003 then s.vy=0 end;if math.abs(s.vz or 0)<.003 then s.vz=0 end
- local dx,dy=0,0;local target=s.route and s.route[s.routeAt or 1]or s.goal
+ local dx,dy=0,0;local target=s.moveIntent~=false and not s.fuse and (s.route and s.route[s.routeAt or 1]or s.goal)
  if target then
   dx,dy=target.X-s.p.X,target.Y-s.p.Y;local n=math.sqrt(dx*dx+dy*dy)
   if n<20 and s.route and s.routeAt<#s.route then s.routeAt=s.routeAt+1;target=s.route[s.routeAt];dx,dy=target.X-s.p.X,target.Y-s.p.Y;n=math.sqrt(dx*dx+dy*dy)end
@@ -101,7 +101,7 @@ function P.angles(kind,part,s,now,headYaw,headPitch)
  local pi=math.pi;local x,y,z=0,0,0;local r=s.render or s;local phase=(r.walk or 0)*.6662;local w=r.walkWeight or 0;local side=part.side or 0
  local age=(now-(s.bornAt or now))*20;local idleZ=math.cos(age*.09)*.05+.05;local idleX=math.sin(age*.067)*.05
  if part.name=='head'then x=-math.rad(headPitch);y=math.rad(headYaw)
- elseif (kind=='zombie'or kind=='husk')and part.name:find('_arm',1,true)then
+ elseif (kind=='zombie')and part.name:find('_arm',1,true)then
   local a=s.attackStart and clamp((now-s.attackStart)/.3,0,1)or 0;local swing=math.sin(pi*a);local ease=math.sin((1-(1-a)^2)*pi)
   x=-pi/(s.aggressive and 1.5 or 2.25)+1.2*swing-.4*ease+side*idleX;y=side*(-.1+.6*swing);z=side*idleZ
  elseif kind=='skeleton'and part.name:find('_arm',1,true)then
@@ -148,7 +148,6 @@ function P.angles(kind,part,s,now,headYaw,headPitch)
   x=x-1.5*math.sin(swing*pi)
  end
  if kind=='enderman'and part.name:find('_leg',1,true)then x=math.max(-.4,math.min(.4,x))end
- if kind=='witch'and part.name=='arms'then x=s.aggressive and -1.2 or -.75 end
  if kind=='horse'and part.name=='tail'then x=.15*w;y=.15*math.sin(phase)*w end
  if kind=='camel'and part.name=='tail'then z=.12*math.sin(phase)*w end
  if kind=='rabbit'and part.name:find('leg',1,true)==1 then

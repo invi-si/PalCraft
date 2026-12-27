@@ -7,5 +7,11 @@
   },
   "DT_PalLongDescriptionText": {
     "PAL_LONG_DESC_MC_Wolf": "A Minecraft Wolf from the plains island."
+  },
+  "DT_SkillNameText": {
+    "PARTNERSKILL_MC_Wolf": "Pack Hunter"
+  },
+  "DT_PalFirstActivatedInfoText": {
+    "PAL_FIRST_SPAWN_DESC_MC_Wolf": "Melee +12%  ATK +8%"
   }
 }

@@ -7,5 +7,11 @@
   },
   "DT_PalLongDescriptionText": {
     "PAL_LONG_DESC_MC_Sheep": "평원 섬에서 살아가는 온순한 양."
+  },
+  "DT_SkillNameText": {
+    "PARTNERSKILL_MC_Sheep": "양털 보호막"
+  },
+  "DT_PalFirstActivatedInfoText": {
+    "PAL_FIRST_SPAWN_DESC_MC_Sheep": "방어 +8%  얼음 내성 +20%"
   }
 }

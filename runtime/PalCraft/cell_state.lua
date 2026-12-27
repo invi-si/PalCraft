@@ -1,5 +1,37 @@
 -- SPDX-License-Identifier: GPL-3.0-or-later
 -- Copyright Invi
+local islandNodes215={
+ ["guard207_FungalHost_0"]=true,
+ ["guard207_FungalHost_1"]=true,
+ ["guard207_FungalHost_2"]=true,
+ ["guard207_FungalHost_3"]=true,
+ ["guard207_IvoryRattle_0"]=true,
+ ["guard207_IvoryRattle_1"]=true,
+ ["guard207_IvoryRattle_2"]=true,
+ ["guard207_IvoryRattle_3"]=true,
+ ["guard207_IvoryRattle_4"]=true,
+ ["guard207_IvoryRattle_5"]=true,
+ ["guard207_Mossback_0"]=true,
+ ["guard207_Mossback_1"]=true,
+ ["guard207_Mossback_2"]=true,
+ ["guard207_Mossback_3"]=true,
+ ["guard207_RedstoneRevenant_0"]=true,
+ ["guard207_RedstoneRevenant_1"]=true,
+ ["guard207_RedstoneRevenant_2"]=true,
+ ["guard207_RedstoneRevenant_3"]=true,
+ ["guard207_RedstoneRevenant_4"]=true,
+ ["guard207_RedstoneRevenant_5"]=true,
+ ["x8_plains_ledge_69_11"]=true,
+ ["x8_plains_ledge_72_20"]=true,
+ ["x8_plains_ledge_75_11"]=true,
+ ["x8_plains_ledge_77_20"]=true,
+ ["x8_plains_ledge_81_11"]=true,
+ ["x8_plains_ledge_83_20"]=true,
+ ["x8_plains_ledge_87_11"]=true,
+ ["x8_plains_ledge_91_11"]=true,
+ ["x8_plains_ledge_94_20"]=true,
+ ["x8_plains_ledge_98_11"]=true,
+}
 local S={}
 local numbers={age=7,moist=7,dry=120,distance=7,facing=3,half=1,embed=35,cookLeft=30}
 local flags={persistent=true,decay=true,lit=true,cooked=true}
@@ -14,7 +46,7 @@ function S.copy(state,name,saving)
   elseif k=='resource'then
    local ore=type(v)=='string'and v:match('^island_ore_(%d%d%d)$');ore=ore and tonumber(ore)
    local plains=v=='x8_plains_coal'or v=='x8_plains_copper'or v=='x8_plains_iron'
-   assert(type(v)=='string'and(v:match('^island_tree_%d%d$')or v:match('^island_ore_%d%d$')or(ore and ore>=101 and ore<=139)or plains),'Invalid resource node');result[k]=v;n=n+1
+   assert(type(v)=='string'and(v:match('^island_tree_%d%d$')or v:match('^island_ore_%d%d$')or(ore and ore>=101 and ore<=139)or plains or islandNodes215[v]),'Invalid resource node');result[k]=v;n=n+1
   elseif k=='fuse'then assert(type(v)=='number'and v>=0 and v<=80,'Invalid fuse')
   else error('Unknown cell state '..tostring(k))end
  end

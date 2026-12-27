@@ -3,6 +3,7 @@
 return function(ctx,A)
  local UE,U,valid=ctx.UE,ctx.uiKit,ctx.valid
  local D=dofile(ctx.base..'/slice_x8_data.lua')
+ dofile(ctx.base..'/trades29.lua')(D)
  local Core=dofile(ctx.base..'/slice_trade_core_x8.lua')
  local Native=dofile(ctx.base..'/slice_native_x8.lua')
  local J=dofile(ctx.base..'/json.lua')
@@ -12,7 +13,7 @@ return function(ctx,A)
  local function engine()
   local path=UE.worldScope65:path('plains-trades-x8')
   if A.pathX8~=path then
-   A.pathX8=path;A.journalX8=Journal(J,path)
+   A.pathX8=path;A.journalX8=Journal(J,path,UE.worldScope65)
    local ok,state=pcall(A.journalX8.load)
    local made,core=pcall(Core.new,ok and state or nil)
    A.coreX8=made and core or Core.new();if not ok or not made then A.coreX8.locked=true end
@@ -29,7 +30,13 @@ return function(ctx,A)
    local category=r.tier=='gear'and'Equipment'or'Items'
    if self.tab==r.tab and(self.category=='All'or category==self.category)and(R.contains(ctx.items:label(r.id),self.query)or R.contains(r.key,self.query))then list[#list+1]=r end
   end
-  self.list=list;self.selected=math.max(1,math.min(self.selected,#list))
+  self.pages67=self.pages67 or {Buy=0,Sell=0}
+  local page=R.page(self.pages67[self.tab],#list,7)
+  self.pages67[self.tab]=page
+  if self.selected<=page*7 or self.selected>math.min(page*7+7,#list)then
+   self.selected=page*7+1;self.quantity=1
+  end
+  self.list=list
   return d
  end
  function A:showVendorX8(env,vendor)
@@ -65,7 +72,7 @@ return function(ctx,A)
   self.reason67=reason
   local V=View(ctx,U,ns,self.unit)
   V:sprite('Panel',-300,-137,600,274,'T_MC_UI_panel')
-  V:text('Title',-290,-129,255,self.vendorX8..' - '..D.roles[self.vendorX8])
+  V:text('Title',-290,-129,255,self.vendorX8..' - '..((UE.language57 and UE.language57.lang=='ko'and D.roles233[self.vendorX8])or D.roles[self.vendorX8]))
   V:text('Balance',-30,-129,320,(d.counts.Eemerald or 0)..' Emeralds / '..d.gold..' Gold',true,nil,1,2)
   V:button('Buy',-290,-111,83,'Buy','Buy',false,self.tab=='Buy');V:button('Sell',-201,-111,83,'Sell','Sell',false,self.tab=='Sell')
   V:field('Search',-111,-111,228,self.query,'Search offers...');V:button('Category',123,-111,167,self.category,'category')

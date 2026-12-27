@@ -1,15 +1,15 @@
 {
   "CP_PatchworkBruteAlpha": {
-    "OverrideNameTextID": "PAL_NAME_CP_PatchworkBruteAlpha",
+    "OverrideNameTextID": "PAL_NAME_CP_PatchworkBrute",
     "NamePrefixID": "None",
-    "OverridePartnerSkillNameTextID": "PARTNERSKILL_CP_PatchworkBrute",
-    "OverridePartnerSkillDescTextID": "PAL_FIRST_SPAWN_DESC_CP_PatchworkBrute",
+    "OverridePartnerSkillNameTextID": "PARTNERSKILL_CP_PatchworkBruteAlpha",
+    "OverridePartnerSkillDescTextID": "PAL_FIRST_SPAWN_DESC_CP_PatchworkBruteAlpha",
     "IsPal": true,
     "Tribe": "EPalTribeID::CP_PatchworkBrute",
     "BPClass": "CP_PatchworkBrute",
     "ZukanIndex": 1103,
     "ZukanIndexSuffix": "",
-    "Size": "L",
+    "Size": "M",
     "Rarity": 4,
     "ElementType1": "Normal",
     "ElementType2": "None",
@@ -17,10 +17,10 @@
     "Organization": "None",
     "Weapon": "None",
     "WeaponEquip": false,
-    "Hp": 110,
-    "MeleeAttack": 115,
-    "ShotAttack": 60,
-    "Defense": 100,
+    "Hp": 155,
+    "MeleeAttack": 155,
+    "ShotAttack": 130,
+    "Defense": 125,
     "Support": 100,
     "CraftSpeed": 100,
     "Friendship_HP": 5.5,
@@ -68,12 +68,12 @@
     "CombiRank": 999999,
     "CombiDuplicatePriority": 99999103,
     "IgnoreCombi": true,
-    "MeshCapsuleHalfHeight": 120.0,
-    "MeshCapsuleRadius": 82.76315307617188,
+    "MeshCapsuleHalfHeight": 36.24801528453827,
+    "MeshCapsuleRadius": 25.0,
     "MeshRelativeLocation": {
-      "X": 0,
-      "Y": 0,
-      "Z": -120
+      "X": 0.0,
+      "Y": 0.0,
+      "Z": -36.32516586780548
     },
     "BestWorkSuitability": "Handcraft",
     "WorkSuitability_EmitFlame": 0,
@@ -95,11 +95,11 @@
     "PassiveSkill4": "None",
     "FirstDefeatRewardItemID": "None",
     "IsUncapturable": false,
-    "BlueprintAssetPath": "/Game/CustomPalsA1/BP_PatchworkBrute.BP_PatchworkBrute_C",
+    "BlueprintAssetPath": "/Game/Fleet292/BP_PatchworkBruteAlpha.BP_PatchworkBruteAlpha_C",
     "IconAssetPath": "/Game/CustomPalsA1/T_PatchworkBruteIcon.T_PatchworkBruteIcon",
     "AbilitiesByLevel": [
       {
-        "WazaID": "EPalWazaID::Unique_PinkCat_CatPunch",
+        "WazaID": "EPalWazaID::Unique_CP_PatchworkBruteAlpha_GloveSlam",
         "Level": 1
       }
     ],

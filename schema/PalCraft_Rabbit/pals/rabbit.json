@@ -2,8 +2,8 @@
   "MC_Rabbit": {
     "OverrideNameTextID": "None",
     "NamePrefixID": "None",
-    "OverridePartnerSkillNameTextID": "PARTNERSKILL_Garm",
-    "OverridePartnerSkillDescTextID": "PAL_FIRST_SPAWN_DESC_Garm",
+    "OverridePartnerSkillNameTextID": "PARTNERSKILL_MC_Rabbit",
+    "OverridePartnerSkillDescTextID": "PAL_FIRST_SPAWN_DESC_MC_Rabbit",
     "IsPal": true,
     "Tribe": "EPalTribeID::MC_Rabbit",
     "BPClass": "MC_Rabbit",
@@ -17,10 +17,10 @@
     "Organization": "None",
     "Weapon": "None",
     "WeaponEquip": false,
-    "Hp": 50,
-    "MeleeAttack": 110,
-    "ShotAttack": 90,
-    "Defense": 75,
+    "Hp": 55,
+    "MeleeAttack": 70,
+    "ShotAttack": 65,
+    "Defense": 55,
     "Support": 100,
     "CraftSpeed": 100,
     "Friendship_HP": 5.0,
@@ -95,12 +95,12 @@
     "PassiveSkill4": "None",
     "FirstDefeatRewardItemID": "None",
     "IsUncapturable": false,
-    "BlueprintAssetPath": "/Game/MinecraftHosts99/BP_MC_Hidden_Garm.BP_MC_Hidden_Garm_C",
+    "BlueprintAssetPath": "/Game/Fleet295/BP_Rabbit.BP_Rabbit_C",
     "IconAssetPath": "/Game/MinecraftCreatures105/T_MC_RabbitIcon.T_MC_RabbitIcon",
     "AbilitiesByLevel": [
       {
-        "WazaID": "EPalWazaID::Unique_Garm_Bite",
-        "Level": 1
+        "Level": 1,
+        "WazaID": "EPalWazaID::Unique_MC_Rabbit_Kick"
       }
     ],
     "Loot": [

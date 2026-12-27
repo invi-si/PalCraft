@@ -20,7 +20,10 @@ return function(ctx,G)
   ctx.log('MCG4_RADIAL_HOOKS '..table.concat(self.hooks,','))
  end
  function R:tick(e)
-  if not self.dirty then return end
+  if not self.dirty then
+   if not self.radialOpen or os.clock()<(self.check197 or 0)then return end
+  end
+  self.check197=os.clock()+.2
   self.dirty=nil;self.row=nil
   for _,w in ipairs(FindAllOf('WBP_PlayerRadialMenu_C')or{})do
    if G:active(w,e.controller)and G:radialOpen(w)then self.row=G:capture(w);break end

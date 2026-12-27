@@ -7,5 +7,11 @@
   },
   "DT_PalLongDescriptionText": {
     "PAL_LONG_DESC_MC_Zombie": "낮게 신음하며 어둠 속을 떠도는 좀비. 먹잇감을 발견하면 두 팔을 뻗고 끈질기게 뒤쫓는다."
+  },
+  "DT_SkillNameText": {
+    "PARTNERSKILL_MC_Zombie": "무덤 파수꾼"
+  },
+  "DT_PalFirstActivatedInfoText": {
+    "PAL_FIRST_SPAWN_DESC_MC_Zombie": "방어 +10%  근접 +6%"
   }
 }

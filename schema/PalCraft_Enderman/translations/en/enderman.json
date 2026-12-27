@@ -7,5 +7,11 @@
   },
   "DT_PalLongDescriptionText": {
     "PAL_LONG_DESC_MC_Enderman": "A neutral night wanderer. Striking it provokes an attack and a purple teleport."
+  },
+  "DT_SkillNameText": {
+    "PARTNERSKILL_MC_Enderman": "Rift Step"
+  },
+  "DT_PalFirstActivatedInfoText": {
+    "PAL_FIRST_SPAWN_DESC_MC_Enderman": "Speed +15%  Dark +8%"
   }
 }

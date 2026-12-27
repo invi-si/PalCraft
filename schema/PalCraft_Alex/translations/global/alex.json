@@ -1,5 +1,12 @@
 {
   "DT_HumanNameText": {
-    "NAME_MC_Alex": "Alex"
+    "NAME_MC_Alex": "Alex",
+    "NAME_MC_Koa": "Koa",
+    "NAME_MC_Alex_IslandVendor": "Alex",
+    "NAME_MC_Bram_IslandVendor": "Bram",
+    "NAME_MC_Rina_IslandVendor": "Rina",
+    "NAME_MC_Nara_IslandVendor": "Nara",
+    "NAME_MC_Koa_JungleVendor": "Koa",
+    "NAME_MC_Iris_IslandVendor": "Iris"
   }
 }

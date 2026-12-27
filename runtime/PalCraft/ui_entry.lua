@@ -3,31 +3,24 @@
 return function(ctx)
  local E={roots={},remnants={},events=0,dirty=true};local T=dofile(ctx.base..'/timers.lua')
  local valid,UE=ctx.valid,ctx.UE
+ local nativeG=dofile(ctx.base..'/native_widgetG.lua')(UE,valid)
  local capture82=dofile(ctx.base..'/capture82.lua')(ctx)
  local rootClass='/Game/Pal/Blueprint/UI/WBP_PlayerUI.WBP_PlayerUI_C'
  local gauge='/Game/Pal/Blueprint/UI/UserInterface/InGame/PlayerGauge/WBP_Ingame_PlayerGauge_Separated.WBP_Ingame_PlayerGauge_Separated_C'
  local task49Rows={
-  {path='/Game/Pal/Blueprint/UI/WBP_PalInteractiveObjectIndicatorCanvas.WBP_PalInteractiveObjectIndicatorCanvas_C'},
-  {path='/Game/Pal/Blueprint/UI/WBP_PalInteractiveObjectIndicatorUI.WBP_PalInteractiveObjectIndicatorUI_C'},
   {path='/Game/Pal/Blueprint/UI/DebugInfo/WBP_PalDebugInfo.WBP_PalDebugInfo_C'},
   {path='/Game/Pal/Blueprint/UI/UserInterface/InGame/PalGet/WBP_PalGet_s.WBP_PalGet_s_C'},
-  {path='/Game/Pal/Blueprint/UI/UserInterface/InGame/Interact/WBP_Ingame_InteractDurability.WBP_Ingame_InteractDurability_C'},
-  {path='/Game/Pal/Blueprint/UI/UserInterface/InGame/Interact/WBP_Ingame_InteractMultiplayModifier.WBP_Ingame_InteractMultiplayModifier_C'},
   {path='/Game/Pal/Blueprint/UI/DamageText/WBP_PalDamageText.WBP_PalDamageText_C'},
   {path='/Game/Pal/Blueprint/UI/DamageText/WBP_PalDamageCanvas_OneShotText.WBP_PalDamageCanvas_OneShotText_C'}}
  local indicatorRows={
   {path='/Game/Pal/Blueprint/UI/UserInterface/InGame/AutoSave/WBP_AutoSave.WBP_AutoSave_C'},
-  {path='/Game/Pal/Blueprint/UI/UserInterface/InGame/Quest/WBP_InGame_Quest_StartClearSet.WBP_InGame_Quest_StartClearSet_C'},
-  {path='/Game/Pal/Blueprint/UI/UserInterface/InGame/Quest/WBP_InGame_Quest_StartClear_Main.WBP_InGame_Quest_StartClear_Main_C'},
-  {path='/Game/Pal/Blueprint/UI/UserInterface/InGame/Quest/WBP_InGame_Quest_StartClear_Sub.WBP_InGame_Quest_StartClear_Sub_C'},
   {path='/Game/Pal/Blueprint/UI/Log/WBP_BlinkedLog.WBP_BlinkedLog_C'},
   {path='/Game/Pal/Blueprint/UI/UserInterface/InGame/Notice/WBP_PalInfo.WBP_PalInfo_C'},
   {path='/Game/Pal/Blueprint/UI/UserInterface/InGame/Notice/WBP_Warning.WBP_Warning_C'},
   {path='/Game/Pal/Blueprint/UI/Log/WBP_PalLogWidget.WBP_PalLogWidget_C'},
   {path='/Game/Pal/Blueprint/UI/UserInterface/InGame/GameOver/WBP_GameOver_Defeat.WBP_GameOver_Defeat_C',death=true},
   {path='/Game/Pal/Blueprint/UI/WBP_GameOver_ForDIsplay.WBP_GameOver_ForDIsplay_C',death=true},
-  {path='/Game/Pal/Blueprint/UI/UserInterface/InGame/Notice/WBP_Notice_DeathAnnounce.WBP_Notice_DeathAnnounce_C',death=true},
-  {path='/Game/Pal/Blueprint/UI/CommonWidget/PalSaveParameterDisplayWidget/WBP_DroppedTimer.WBP_DroppedTimer_C',drop=true}}
+  {path='/Game/Pal/Blueprint/UI/UserInterface/InGame/Notice/WBP_Notice_DeathAnnounce.WBP_Notice_DeathAnnounce_C',death=true}}
  local function widget(o)return valid(o)and o:IsA(UE.Object('/Script/UMG.Widget'))end
  local function record(o)
   return {node=o,class=o:GetClass():GetAddress(),name=o:GetFName():ToString(),opacity=o:GetRenderOpacity()}
@@ -70,10 +63,11 @@ return function(ctx)
   if not self.flagOriginals[id]then
    self.flagOriginals[id]={name=settings:GetFullName(),bIsHideAllHUD=settings.bIsHideAllHUD,bIsNowHUDHide=settings.bIsNowHUDHide,bForceDisableDamagePopup=settings.bForceDisableDamagePopup}
   end
-  settings.bIsHideAllHUD=true
+  settings.bIsHideAllHUD=false
+  settings.bIsNowHUDHide=false
   settings.bForceDisableDamagePopup=true
-  assert(settings.bIsHideAllHUD and settings.bForceDisableDamagePopup,'Native HUD flags rejected')
-  ctx.log('MC49_NATIVE_FLAGS hideAllHUD=true disableDamagePopup=true nowHUDHide='..tostring(settings.bIsNowHUDHide)..' master_tick=true object='..settings:GetFullName())
+  assert(not settings.bIsHideAllHUD and settings.bForceDisableDamagePopup,'Native HUD flags rejected')
+  ctx.log('MC25_NATIVE_UI_POLICY hideAllHUD=false contextual_prompts=true selective_replacement=true')
  end
  function E:task49Status()
   local utility=StaticFindObject('/Script/Pal.Default__PalUtility');local settings=utility:GetPalDebugSetting()
@@ -112,15 +106,19 @@ return function(ctx)
   if not current(r)then
    r=record(w);self.roots[id]=r;self.events=self.events+1
    ctx.log('MC36_HUD_ROOT_ADMITTED event='..self.events..' reason='..reason..' master_tick=true')
+   
+   nativeG:visitReplacedHUD(w,function(n)
+    local key=n:GetAddress();if not current(self.remnants[key])then self.remnants[key]=record(n)end
+    mask(self.remnants[key],true)
+   end)
   end
-  mask(r,true)
  end
  function E:toggle(showNative)
   if not self:allowed()then return end
-  for _,rows in ipairs({self.roots,self.remnants})do for id,r in pairs(rows)do if not mask(r,not showNative)then rows[id]=nil end end end
+  for id,r in pairs(self.remnants)do if not mask(r,not showNative)then self.remnants[id]=nil end end
  end
  function E:maskIndicator(w,path)
-  if not self:allowed()or not transient(w,path)then return end
+  if not self:allowed()or not transient(w,path)or nativeG:preserveUI(w)then return end
   local id=w:GetAddress();local r=self.remnants[id]
   if not current(r)then r=record(w);self.remnants[id]=r;ctx.log('MC36_NATIVE_INDICATOR_ADMITTED '..path..' master_tick=true')end
   mask(r,true)
@@ -186,14 +184,14 @@ return function(ctx)
    else self.specificScan=nil;self.specificAt=math.huge end
   end
 
-  if self.dirty then for _,rows in ipairs({self.roots,self.remnants})do for id,r in pairs(rows)do if not mask(r,true)then rows[id]=nil end end end
+  if self.dirty then for id,r in pairs(self.remnants)do if not mask(r,true)then self.remnants[id]=nil end end
   else
    self.maskQueue61=self.maskQueue61 or{};self.maskIndex61=self.maskIndex61 or 1
    if self.maskIndex61>#self.maskQueue61 then
     local n=0
-    for _,rows in ipairs({self.roots,self.remnants})do for id,r in pairs(rows)do
-     n=n+1;local q=self.maskQueue61[n]or{};self.maskQueue61[n]=q;q.rows=rows;q.id=id;q.record=r
-    end end
+    for id,r in pairs(self.remnants)do
+     n=n+1;local q=self.maskQueue61[n]or{};self.maskQueue61[n]=q;q.rows=self.remnants;q.id=id;q.record=r
+    end
     for i=#self.maskQueue61,n+1,-1 do self.maskQueue61[i]=nil end
     self.maskIndex61=1
    end
@@ -245,9 +243,18 @@ return function(ctx)
     local cdo=utility:GetDefaultObject(cls)
     assert(widget(cdo),'Native HUD CDO is not Widget '..path)
 
-    cdo.RenderOpacity=0
-    assert(cdo:GetRenderOpacity()==0,'HUD CDO opacity rejected '..path)
-    ctx.log('MC44_HUD_DEFAULT_MASK '..path..' hooks=false')
+    if path==rootClass or path==gauge then
+     nativeG:visitReplacedHUD(cdo,function(n)n:SetRenderOpacity(0)end)
+     
+     local tree=cls.WidgetTree
+     if valid(tree)then
+      local root=tree.RootWidget
+      if valid(root)then
+       nativeG:visitReplacedHUD(root,function(n)n:SetRenderOpacity(0)end,path==gauge,path==rootClass)
+      end
+     end
+    else cdo.RenderOpacity=0 end
+    ctx.log('MC25_HUD_SELECTIVE_TEMPLATE '..path..' shell_retained='..tostring(path==rootClass or path==gauge))
    end end
    for _,row in ipairs(task49Rows)do jobs[#jobs+1]=function()
     local cls=ctx.loadNativeClass(row.path);self:retain(cls)
@@ -262,21 +269,7 @@ return function(ctx)
     visit(root,0);self.specificTemplates=self.specificTemplates or{};self.specificTemplates[row.path]=count
     ctx.log('MC49_HUD_TEMPLATE_MASK path='..row.path..' nodes='..count..' hooks=false master_tick=true')
    end end
-   jobs[#jobs+1]=function()
 
-    local path='/Game/Pal/Blueprint/UI/UserInterface/MainMenu/WBP_MainMenu_bg.WBP_MainMenu_bg_C'
-    local cls=ctx.loadNativeClass(path);self:retain(cls)
-    local cdo=StaticFindObject('/Script/Pal.Default__PalUtility'):GetDefaultObject(cls)
-    cdo.bIsDisplayFooter=false
-    local function visit(n,inside,depth)
-     if not widget(n)then return end;assert(depth<=20)
-     inside=inside or n:GetFName():ToString()=='IngameMenu_Foot'
-     if inside then n:SetRenderOpacity(0)end
-     if n:IsA(UE.Object('/Script/UMG.PanelWidget'))then for i=0,n:GetChildrenCount()-1 do visit(n:GetChildAt(i),inside,depth+1)end end
-    end
-    visit(cls.WidgetTree.RootWidget,false,0)
-    ctx.log('MC108_FOOTER_TEMPLATE_MASK subtree=IngameMenu_Foot ticking=true')
-   end
    jobs[#jobs+1]=function()T.loop(1,function()return self:tick()end,'hud-opacity-mask')end
   end
   if ctx.config.ui_hide_hooks~=false then

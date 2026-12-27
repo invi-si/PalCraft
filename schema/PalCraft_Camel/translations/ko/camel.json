@@ -9,9 +9,9 @@
     "PAL_LONG_DESC_MC_Camel": "다크울프 안장으로 탈 수 있습니다. 달리기로 빠르게 이동합니다."
   },
   "DT_SkillNameText": {
-    "PARTNERSKILL_MC_Camel": "안장 타기"
+    "PARTNERSKILL_MC_Camel": "사막의 대상"
   },
   "DT_PalFirstActivatedInfoText": {
-    "PAL_FIRST_SPAWN_DESC_MC_Camel": "다크울프 안장으로 탈 수 있습니다. 달리기로 빠르게 이동합니다."
+    "PAL_FIRST_SPAWN_DESC_MC_Camel": "다크울프 안장으로 탈 수 있습니다. 달리기로 빠르게 이동합니다. 화염 내성 +20%  체력 +5%"
   }
 }

@@ -2,16 +2,16 @@
   {
     "Type": "Sheet",
     "Location": {
-      "X": -344650.0,
-      "Y": 267650.0,
-      "Z": 5300.0
+      "X": -411800.0,
+      "Y": 384600.0,
+      "Z": -1100.0
     },
     "Rotation": {
       "Pitch": 0.0,
       "Yaw": 0.0,
       "Roll": 0.0
     },
-    "SpawnerName": "MC92_Night_Base",
+    "SpawnerName": "MC92_Night_Jungle",
     "SpawnGroupList": [
       {
         "Weight": 100,
@@ -23,6 +23,93 @@
             "Level_Max": 3,
             "Num": 2,
             "Num_Max": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "Type": "Sheet",
+    "Location": {
+      "X": -331700.0,
+      "Y": 313900.0,
+      "Z": -800.0
+    },
+    "Rotation": {
+      "Pitch": 0.0,
+      "Yaw": 0.0,
+      "Roll": 0.0
+    },
+    "SpawnerName": "PC136_Spider_Plains",
+    "SpawnGroupList": [
+      {
+        "Weight": 100,
+        "OnlyTime": "Night",
+        "PalList": [
+          {
+            "PalId": "MC_Spider",
+            "Level": 3,
+            "Level_Max": 3,
+            "Num": 1,
+            "Num_Max": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "Type": "Sheet",
+    "Location": {
+      "X": -483900.0,
+      "Y": 390700.0,
+      "Z": 500.0
+    },
+    "Rotation": {
+      "Pitch": 0.0,
+      "Yaw": 0.0,
+      "Roll": 0.0
+    },
+    "SpawnerName": "PC136_Spider_Desert",
+    "SpawnGroupList": [
+      {
+        "Weight": 100,
+        "OnlyTime": "Night",
+        "PalList": [
+          {
+            "PalId": "MC_Spider",
+            "Level": 3,
+            "Level_Max": 3,
+            "Num": 1,
+            "Num_Max": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "Type": "Sheet",
+    "Location": {
+      "X": -410100.0,
+      "Y": 314700.0,
+      "Z": -1400.0
+    },
+    "Rotation": {
+      "Pitch": 0.0,
+      "Yaw": 0.0,
+      "Roll": 0.0
+    },
+    "SpawnerName": "PC136_Spider_Mushroom",
+    "SpawnGroupList": [
+      {
+        "Weight": 100,
+        "OnlyTime": "Night",
+        "PalList": [
+          {
+            "PalId": "MC_Spider",
+            "Level": 3,
+            "Level_Max": 3,
+            "Num": 1,
+            "Num_Max": 1
           }
         ]
       }

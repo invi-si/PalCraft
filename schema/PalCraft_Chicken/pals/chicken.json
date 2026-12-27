@@ -2,8 +2,8 @@
   "MC_Chicken": {
     "OverrideNameTextID": "None",
     "NamePrefixID": "None",
-    "OverridePartnerSkillNameTextID": "PARTNERSKILL_ChickenPal",
-    "OverridePartnerSkillDescTextID": "PAL_FIRST_SPAWN_DESC_ChickenPal",
+    "OverridePartnerSkillNameTextID": "PARTNERSKILL_MC_Chicken",
+    "OverridePartnerSkillDescTextID": "PAL_FIRST_SPAWN_DESC_MC_Chicken",
     "IsPal": true,
     "Tribe": "EPalTribeID::MC_Chicken",
     "BPClass": "MC_Chicken",
@@ -18,7 +18,7 @@
     "Weapon": "None",
     "WeaponEquip": false,
     "Hp": 60,
-    "MeleeAttack": 70,
+    "MeleeAttack": 60,
     "ShotAttack": 60,
     "Defense": 60,
     "Support": 70,
@@ -28,7 +28,7 @@
     "Friendship_Defense": 4.099999904632568,
     "Friendship_CraftSpeed": 0,
     "EnemyMaxHPRate": 1.0,
-    "EnemyReceiveDamageRate": 2.0,
+    "EnemyReceiveDamageRate": 1.0,
     "EnemyInflictDamageRate": 1.0,
     "EnemyWazaCoolTimeRate": 1.0,
     "CaptureRateCorrect": 1.5,
@@ -95,12 +95,12 @@
     "PassiveSkill4": "None",
     "FirstDefeatRewardItemID": "None",
     "IsUncapturable": false,
-    "BlueprintAssetPath": "/Game/MinecraftHosts99/BP_MC_Hidden_ChickenPal.BP_MC_Hidden_ChickenPal_C",
+    "BlueprintAssetPath": "/Game/Fleet291/BP_Chicken.BP_Chicken_C",
     "IconAssetPath": "/Game/MinecraftAnimals95/T_MC_ChickenIcon.T_MC_ChickenIcon",
     "AbilitiesByLevel": [
       {
-        "WazaID": "EPalWazaID::AirCanon",
-        "Level": 1
+        "Level": 1,
+        "WazaID": "EPalWazaID::Unique_MC_Chicken_Peck"
       }
     ],
     "Loot": [

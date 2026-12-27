@@ -9,9 +9,9 @@
     "PAL_LONG_DESC_MC_Camel": "A Minecraft Camel. Ride with a Direhowl Saddle. Sprint to dash."
   },
   "DT_SkillNameText": {
-    "PARTNERSKILL_MC_Camel": "Saddled Ride"
+    "PARTNERSKILL_MC_Camel": "Desert Caravan"
   },
   "DT_PalFirstActivatedInfoText": {
-    "PAL_FIRST_SPAWN_DESC_MC_Camel": "A Minecraft Camel. Ride with a Direhowl Saddle. Sprint to dash."
+    "PAL_FIRST_SPAWN_DESC_MC_Camel": "A Minecraft Camel. Ride with a Direhowl Saddle. Sprint to dash. Fire resist +20%  HP +5%"
   }
 }

@@ -3,7 +3,7 @@
 return function(ctx)
  local I={rows={},wheelSamples=0,wheelNotches=0,wheelMaxDelta=0};local T=dofile(ctx.base..'/timers.lua')
  local function key(name)return{KeyName=ctx.UE.FindOrAddFName(name)}end
- local remaps={OtomoChangeIncrement='None',OtomoChangeDecrement='None',SphereChange='U',PartnerPalInstructions='H',Interact4='J',ChangeWeaponNext='None',ChangeWeaponPrev='None',ChangeFishingBaitNext='None',ChangeFishingBaitPrev='None',Reload='Y'}
+ local remaps={OtomoChangeIncrement='None',OtomoChangeDecrement='None',SphereChange='U',PartnerPalInstructions='H',Interact4='J',ChangeWeaponNext='None',ChangeWeaponPrev='None',ChangeFishingBaitNext='None',ChangeFishingBaitPrev='None',Reload='R'}
  function I:start(env)
   if self.controller==env.controller:GetAddress()then return end
   local input=env.controller.PlayerInput;assert(ctx.valid(input),'Native PlayerInput unavailable')
@@ -11,15 +11,6 @@ return function(ctx)
   for _,name in ipairs({'RidingSkill1','RidingSkill2','RidingSkill3'})do
    local keys=input:GetActionConfigKeys(ctx.UE.FindOrAddFName(name),0)
    self.rideKeysFA[name]={keys.MainKey.KeyName:ToString(),keys.SecondaryKey.KeyName:ToString()}
-  end
-  self.rows={}
-  for action,name in pairs(remaps)do
-   local a=ctx.UE.FindOrAddFName(action);local before=input:GetActionConfigKeys(a,0)
-   input:UpdateActionMapping(a,{MainKey=key(name),SecondaryKey=key('None')},0)
-   local after=input:GetActionConfigKeys(a,0)
-   local row={action=action,key=name,before={before.MainKey.KeyName:ToString(),before.SecondaryKey.KeyName:ToString()},after={after.MainKey.KeyName:ToString(),after.SecondaryKey.KeyName:ToString()}}
-   assert(row.after[1]==name and row.after[2]=='None','Native remap did not settle '..action)
-   self.rows[#self.rows+1]=row
   end
 
   local settings=StaticFindObject('/Script/Engine.Default__InputSettings');assert(ctx.valid(settings))
@@ -35,6 +26,18 @@ return function(ctx)
   end end)
   for _,m in ipairs(remove)do settings:RemoveActionMapping(m,false);ctx.log('MC68_RAW_BINDING_REMOVED action='..m.ActionName:ToString()..' key='..m.Key.KeyName:ToString())end
   if #remove>0 then settings:ForceRebuildKeymaps();ctx.log('MC55_BACKSPACE_NATIVE_CANCEL_REMOVED count='..#remove..' saved=false')end
+
+  self.rows={}
+  for action,name in pairs(remaps)do
+   local a=ctx.UE.FindOrAddFName(action);local before=input:GetActionConfigKeys(a,0)
+   input:UpdateActionMapping(a,{MainKey=key(name),SecondaryKey=key('None')},0)
+   local after=input:GetActionConfigKeys(a,0)
+   local row={action=action,key=name,before={before.MainKey.KeyName:ToString(),before.SecondaryKey.KeyName:ToString()},after={after.MainKey.KeyName:ToString(),after.SecondaryKey.KeyName:ToString()}}
+   assert(row.after[1]==name and row.after[2]=='None','Native remap did not settle '..action)
+   self.rows[#self.rows+1]=row
+  end
+
+  ctx.log('MC28_COMMAND_REMAP key=H after_rebuild=true live_confirmation_required=true')
   self.controller=env.controller:GetAddress();self.input=input:GetAddress()
   self.wheelKey=key('MouseWheelAxis')
   self.numberKeys={};self.numberDown={};for i,name in ipairs({'One','Two','Three','Four','Five','Six','Seven','Eight','Nine'})do self.numberKeys[i]=key(name)end
@@ -44,10 +47,21 @@ return function(ctx)
     return false
    end,'hotbar-input')
   end
+
+  if not self.frameSampler69 and LoopInGameThreadAfterFrames then
+   self.frameSampler69=true
+   LoopInGameThreadAfterFrames(1,function()
+    if self.frameSamplerFailed69 then return true end
+    local ok,err=pcall(function()if ctx.ready()then self:poll(ctx.environment())end end)
+    if not ok then self.frameSamplerFailed69=true;ctx.log('MC69_FRAME_SAMPLER_DISABLED '..tostring(err):sub(1,160));return true end
+    return false
+   end)
+   ctx.log('MC69_FRAME_SAMPLER_READY per_frame=true')
+  end
   ctx.log('MC44_INPUT_READY hotbar=1-9 wheel=9_priority_sampler party=arrows+R reload=Y sphere_cycle=U commands=H interaction4=J persistent_settings=false')
  end
  function I:poll(env)
-  if not env or env.status~='alive'or env.controller:GetAddress()~=self.controller or ctx.items.open or ctx.phaseD.open or env.controller.bShowMouseCursor then return end
+  if not env or env.status~='alive'or env.controller:GetAddress()~=self.controller or ctx.items.open or ctx.phaseD.open or ctx.UE.nativeMap23 or env.controller.bShowMouseCursor then return end
 
   local frame=ctx.UE.GetKismetSystemLibrary():GetFrameCount();if frame==self.wheelFrame then return end;self.wheelFrame=frame
   local riding=env.controller:IsRiding()

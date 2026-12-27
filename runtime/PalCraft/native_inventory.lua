@@ -73,11 +73,14 @@ return function(ctx)
         assert(self:count(env,id)==before-num,'Native disposal did not settle; stop crafting')
         if self.changed then self.changed()end
     end
-    function N:add(env,id,num)
+    function N:add(env,id,num,receipt)
         local before=self:count(env,id)
+        if receipt then receipt.before=before end
         if id=='MC_Saddle'and before>0 then log('MCA_SADDLE_ALREADY_OWNED');return end
         local result=self:inventory(env):AddItem_ServerInternal(UE.FindOrAddFName(id),num,false,0,true)
-        assert(self:count(env,id)==before+num,'Native grant did not settle '..id..' result='..tostring(result))
+        local after=self:count(env,id)
+        if receipt then receipt.after=after end
+        assert(after==before+num,'Native grant did not settle '..id..' result='..tostring(result))
         log('MC_NATIVE_ADD '..id..' count='..num)
         if self.changed then self.changed()end
     end
@@ -90,12 +93,12 @@ return function(ctx)
         if self.changed then self.changed()end
     end
     function N:drop(env,slot,num)
-        local id=assert(self:id(slot));local before=self:count(env,id)
-        if id:sub(1,3)=='MC_'and ctx.UE.drops66 then log('MC66_Q_DIRECT id='..id..' before='..before..' after='..before..' retained=true');return true end
+        local id=assert(self:id(slot));local before=slot:GetStackCount()
+        assert(num>0 and num<=before,'Invalid native drop count')
         local p=env.player:K2_GetActorLocation();local f=env.player:GetActorForwardVector()
         self:network(env):RequestDrop_ToServer({{SlotId=self:slotId(slot),Num=num}},
             {X=p.X+f.X*150,Y=p.Y+f.Y*150,Z=p.Z},false)
-        local after=self:count(env,id)
+        local after=self:id(slot)==id and slot:GetStackCount()or 0
         log('MC_NATIVE_DROP id='..id..' requested='..num..' delta='..(before-after))
         if self.changed then self.changed()end
         return before-after==num

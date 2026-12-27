@@ -15,12 +15,24 @@ function R.pals(rows,state)
   if (R.contains(r.name,q)or R.contains(r.id,q)or R.contains(r.number,q))and(not state.type or r.types[state.type])and(not state.passive or r.passives[state.passive])and(not state.work or(r.works[state.work]or 0)>0)and(not state.favourites or r.favourite)then out[#out+1]=r end
  end
  local key=state.sort or'Manual'
+ if key=='Manual'then
+  local ordered=true
+  for i=2,#out do if out[i].index<out[i-1].index then ordered=false;break end end
+  if ordered then return out end
+ end
  table.sort(out,function(a,b)
   if key=='Level'and a.level~=b.level then return a.level>b.level end
   if key=='Name'and a.name~=b.name then return a.name<b.name end
   if key=='Favourite'and a.favourite~=b.favourite then return a.favourite end
   return a.index<b.index
  end);return out
+end
+function R.visibleTechOW(rows,page,id)
+ local first=page*20+1
+ if id then
+  for i=first,math.min(#rows,first+19)do if rows[i].id==id then return rows[i] end end
+ end
+ return rows[first]
 end
 function R.technology(rows,state)
  local out={};for _,r in ipairs(rows)do

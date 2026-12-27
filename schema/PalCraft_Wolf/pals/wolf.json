@@ -2,8 +2,8 @@
   "MC_Wolf": {
     "OverrideNameTextID": "None",
     "NamePrefixID": "None",
-    "OverridePartnerSkillNameTextID": "PARTNERSKILL_Garm",
-    "OverridePartnerSkillDescTextID": "PAL_FIRST_SPAWN_DESC_Garm",
+    "OverridePartnerSkillNameTextID": "PARTNERSKILL_MC_Wolf",
+    "OverridePartnerSkillDescTextID": "PAL_FIRST_SPAWN_DESC_MC_Wolf",
     "IsPal": true,
     "Tribe": "EPalTribeID::MC_Wolf",
     "BPClass": "MC_Wolf",
@@ -17,10 +17,10 @@
     "Organization": "None",
     "Weapon": "None",
     "WeaponEquip": false,
-    "Hp": 80,
-    "MeleeAttack": 110,
-    "ShotAttack": 90,
-    "Defense": 75,
+    "Hp": 90,
+    "MeleeAttack": 125,
+    "ShotAttack": 110,
+    "Defense": 85,
     "Support": 100,
     "CraftSpeed": 100,
     "Friendship_HP": 5.0,
@@ -95,12 +95,12 @@
     "PassiveSkill4": "None",
     "FirstDefeatRewardItemID": "None",
     "IsUncapturable": false,
-    "BlueprintAssetPath": "/Game/MinecraftHosts99/BP_MC_Hidden_Garm.BP_MC_Hidden_Garm_C",
+    "BlueprintAssetPath": "/Game/Fleet291/BP_Wolf.BP_Wolf_C",
     "IconAssetPath": "/Game/MinecraftCreatures105/T_MC_WolfIcon.T_MC_WolfIcon",
     "AbilitiesByLevel": [
       {
-        "WazaID": "EPalWazaID::Unique_Garm_Bite",
-        "Level": 1
+        "Level": 1,
+        "WazaID": "EPalWazaID::Unique_MC_Wolf_Bite"
       }
     ],
     "Loot": []

@@ -13717,6 +13717,1586 @@
           }
         }
       ]
+    },
+    {
+      "entries": [
+        {
+          "path": "Pal/Content/MinecraftBossC/S_mob_warden_ambient_1.uasset",
+          "offset": 0,
+          "dataOffset": 53,
+          "size": 1782,
+          "headerHashOffset": 28,
+          "indexHashOffset": 234681,
+          "sha256": "fc05e36b535ea244126172fea7bc49b3f94411724b448add2d8b41bef89d0c63"
+        },
+        {
+          "path": "Pal/Content/MinecraftBossC/S_mob_warden_ambient_1.uexp",
+          "offset": 1835,
+          "dataOffset": 1888,
+          "size": 3747,
+          "headerHashOffset": 1863,
+          "indexHashOffset": 234793,
+          "sha256": "fba5856a2ff7cc31674e85148a9ebfa68d378ee11b44773a01457e2ffdd8a208"
+        },
+        {
+          "path": "Pal/Content/MinecraftBossC/S_mob_warden_ambient_10.uasset",
+          "offset": 5635,
+          "dataOffset": 5688,
+          "size": 1784,
+          "headerHashOffset": 5663,
+          "indexHashOffset": 234908,
+          "sha256": "715c54fc4a0c18a5e2a883601c0af65388a65f81189e698fce4e8f613bcd98ee"
+        },
+        {
+          "path": "Pal/Content/MinecraftBossC/S_mob_warden_ambient_10.uexp",
+          "offset": 7472,
+          "dataOffset": 7525,
+          "size": 3747,
+          "headerHashOffset": 7500,
+          "indexHashOffset": 235021,
+          "sha256": "5d0bec5a6bb863cf03ca6fad5c6a7bbad255c56783f99333cb6694ba4234b4a7"
+        },
+        {
+          "path": "Pal/Content/MinecraftBossC/S_mob_warden_ambient_11.uasset",
+          "offset": 11272,
+          "dataOffset": 11325,
+          "size": 1784,
+          "headerHashOffset": 11300,
+          "indexHashOffset": 235136,
+          "sha256": "50446947580bd85dd7eaa5b827fa6636c1639f10b36aba06f65035fd065b0708"
+        },
+        {
+          "path": "Pal/Content/MinecraftBossC/S_mob_warden_ambient_11.uexp",
+          "offset": 13109,
+          "dataOffset": 13162,
+          "size": 3747,
+          "headerHashOffset": 13137,
+          "indexHashOffset": 235249,
+          "sha256": "5d0bec5a6bb863cf03ca6fad5c6a7bbad255c56783f99333cb6694ba4234b4a7"
+        },
+        {
+          "path": "Pal/Content/MinecraftBossC/S_mob_warden_ambient_12.uasset",
+          "offset": 16909,
+          "dataOffset": 16962,
+          "size": 1784,
+          "headerHashOffset": 16937,
+          "indexHashOffset": 235364,
+          "sha256": "70e528dee34992f457862f5ec9b9ee5463700750ead666b397edb9988e590df9"
+        },
+        {
+          "path": "Pal/Content/MinecraftBossC/S_mob_warden_ambient_12.uexp",
+          "offset": 18746,
+          "dataOffset": 18799,
+          "size": 3747,
+          "headerHashOffset": 18774,
+          "indexHashOffset": 235477,
+          "sha256": "5d0bec5a6bb863cf03ca6fad5c6a7bbad255c56783f99333cb6694ba4234b4a7"
+        },
+        {
+          "path": "Pal/Content/MinecraftBossC/S_mob_warden_ambient_2.uasset",
+          "offset": 22546,
+          "dataOffset": 22599,
+          "size": 1782,
+          "headerHashOffset": 22574,
+          "indexHashOffset": 235591,
+          "sha256": "61a9d3407b547e86d6de6963e3fb6f176a5b3686177bdbaec4577b0d7c6c938d"
+        },
+        {
+          "path": "Pal/Content/MinecraftBossC/S_mob_warden_ambient_2.uexp",
+          "offset": 24381,
+          "dataOffset": 24434,
+          "size": 3747,
+          "headerHashOffset": 24409,
+          "indexHashOffset": 235703,
+          "sha256": "fba5856a2ff7cc31674e85148a9ebfa68d378ee11b44773a01457e2ffdd8a208"
+        },
+        {
+          "path": "Pal/Content/MinecraftBossC/S_mob_warden_ambient_3.uasset",
+          "offset": 28181,
+          "dataOffset": 28234,
+          "size": 1782,
+          "headerHashOffset": 28209,
+          "indexHashOffset": 235817,
+          "sha256": "c28bb785128cf5bac5ff3004b27984253386da7cc59cc9997a9dd90de9370f52"
+        },
+        {
+          "path": "Pal/Content/MinecraftBossC/S_mob_warden_ambient_3.uexp",
+          "offset": 30016,
+          "dataOffset": 30069,
+          "size": 3747,
+          "headerHashOffset": 30044,
+          "indexHashOffset": 235929,
+          "sha256": "fba5856a2ff7cc31674e85148a9ebfa68d378ee11b44773a01457e2ffdd8a208"
+        },
+        {
+          "path": "Pal/Content/MinecraftBossC/S_mob_warden_ambient_4.uasset",
+          "offset": 33816,
+          "dataOffset": 33869,
+          "size": 1782,
+          "headerHashOffset": 33844,
+          "indexHashOffset": 236043,
+          "sha256": "22947f4c17e45ef87dd8f1264da0e7db6c0e5c852bec2b7f6cf2743273928b71"
+        },
+        {
+          "path": "Pal/Content/MinecraftBossC/S_mob_warden_ambient_4.uexp",
+          "offset": 35651,
+          "dataOffset": 35704,
+          "size": 3747,
+          "headerHashOffset": 35679,
+          "indexHashOffset": 236155,
+          "sha256": "fba5856a2ff7cc31674e85148a9ebfa68d378ee11b44773a01457e2ffdd8a208"
+        },
+        {
+          "path": "Pal/Content/MinecraftBossC/S_mob_warden_ambient_5.uasset",
+          "offset": 39451,
+          "dataOffset": 39504,
+          "size": 1782,
+          "headerHashOffset": 39479,
+          "indexHashOffset": 236269,
+          "sha256": "dc58e72a9498bfbb102c732c47025b7796fe9caef831736507bc96bdea60783c"
+        },
+        {
+          "path": "Pal/Content/MinecraftBossC/S_mob_warden_ambient_5.uexp",
+          "offset": 41286,
+          "dataOffset": 41339,
+          "size": 3747,
+          "headerHashOffset": 41314,
+          "indexHashOffset": 236381,
+          "sha256": "fba5856a2ff7cc31674e85148a9ebfa68d378ee11b44773a01457e2ffdd8a208"
+        },
+        {
+          "path": "Pal/Content/MinecraftBossC/S_mob_warden_ambient_6.uasset",
+          "offset": 45086,
+          "dataOffset": 45139,
+          "size": 1782,
+          "headerHashOffset": 45114,
+          "indexHashOffset": 236495,
+          "sha256": "fedf4e998f5ff5f6255b1402afb28c68bd956328b709998dfe8e786c5e1f1db1"
+        },
+        {
+          "path": "Pal/Content/MinecraftBossC/S_mob_warden_ambient_6.uexp",
+          "offset": 46921,
+          "dataOffset": 46974,
+          "size": 3747,
+          "headerHashOffset": 46949,
+          "indexHashOffset": 236607,
+          "sha256": "fba5856a2ff7cc31674e85148a9ebfa68d378ee11b44773a01457e2ffdd8a208"
+        },
+        {
+          "path": "Pal/Content/MinecraftBossC/S_mob_warden_ambient_7.uasset",
+          "offset": 50721,
+          "dataOffset": 50774,
+          "size": 1782,
+          "headerHashOffset": 50749,
+          "indexHashOffset": 236721,
+          "sha256": "390ea7efb7a3b3d303bca91132d4949c0e6ad0b27b207fae5aba18a009da22a3"
+        },
+        {
+          "path": "Pal/Content/MinecraftBossC/S_mob_warden_ambient_7.uexp",
+          "offset": 52556,
+          "dataOffset": 52609,
+          "size": 3747,
+          "headerHashOffset": 52584,
+          "indexHashOffset": 236833,
+          "sha256": "fba5856a2ff7cc31674e85148a9ebfa68d378ee11b44773a01457e2ffdd8a208"
+        },
+        {
+          "path": "Pal/Content/MinecraftBossC/S_mob_warden_ambient_8.uasset",
+          "offset": 56356,
+          "dataOffset": 56409,
+          "size": 1782,
+          "headerHashOffset": 56384,
+          "indexHashOffset": 236947,
+          "sha256": "59841ef258afb2087ff027f800507c37f5a10c0889386ef230e231d5dd4a4b5a"
+        },
+        {
+          "path": "Pal/Content/MinecraftBossC/S_mob_warden_ambient_8.uexp",
+          "offset": 58191,
+          "dataOffset": 58244,
+          "size": 3747,
+          "headerHashOffset": 58219,
+          "indexHashOffset": 237059,
+          "sha256": "fba5856a2ff7cc31674e85148a9ebfa68d378ee11b44773a01457e2ffdd8a208"
+        },
+        {
+          "path": "Pal/Content/MinecraftBossC/S_mob_warden_ambient_9.uasset",
+          "offset": 61991,
+          "dataOffset": 62044,
+          "size": 1782,
+          "headerHashOffset": 62019,
+          "indexHashOffset": 237173,
+          "sha256": "9e1b9170b7e1208cf23dca752075d3c924f1be87271808f1d5adf2547213e137"
+        },
+        {
+          "path": "Pal/Content/MinecraftBossC/S_mob_warden_ambient_9.uexp",
+          "offset": 63826,
+          "dataOffset": 63879,
+          "size": 3747,
+          "headerHashOffset": 63854,
+          "indexHashOffset": 237285,
+          "sha256": "fba5856a2ff7cc31674e85148a9ebfa68d378ee11b44773a01457e2ffdd8a208"
+        },
+        {
+          "path": "Pal/Content/MinecraftBossC/S_mob_warden_attack_impact_1.uasset",
+          "offset": 67626,
+          "dataOffset": 67679,
+          "size": 1794,
+          "headerHashOffset": 67654,
+          "indexHashOffset": 237405,
+          "sha256": "5ef3d2057adfb86e955117ee9f53f45a939dd0d812412c21c25a8bfe495dc583"
+        },
+        {
+          "path": "Pal/Content/MinecraftBossC/S_mob_warden_attack_impact_1.uexp",
+          "offset": 69473,
+          "dataOffset": 69526,
+          "size": 3747,
+          "headerHashOffset": 69501,
+          "indexHashOffset": 237523,
+          "sha256": "e475f7e784b0e8aceb5a0f197725c7c6a2929bb9ff044381eb6ef6eddd4dc1c8"
+        },
+        {
+          "path": "Pal/Content/MinecraftBossC/S_mob_warden_attack_impact_2.uasset",
+          "offset": 73273,
+          "dataOffset": 73326,
+          "size": 1794,
+          "headerHashOffset": 73301,
+          "indexHashOffset": 237643,
+          "sha256": "eac44b6d269b0891229be38c310ca9b5b8b92c599c148a675b36a7f654bf52d0"
+        },
+        {
+          "path": "Pal/Content/MinecraftBossC/S_mob_warden_attack_impact_2.uexp",
+          "offset": 75120,
+          "dataOffset": 75173,
+          "size": 3747,
+          "headerHashOffset": 75148,
+          "indexHashOffset": 237761,
+          "sha256": "e475f7e784b0e8aceb5a0f197725c7c6a2929bb9ff044381eb6ef6eddd4dc1c8"
+        },
+        {
+          "path": "Pal/Content/MinecraftBossC/S_mob_warden_death_1.uasset",
+          "offset": 78920,
+          "dataOffset": 78973,
+          "size": 1778,
+          "headerHashOffset": 78948,
+          "indexHashOffset": 237873,
+          "sha256": "f8f11595eb574e8514cbf42c5c6c330f8ae81bb27259d01358436c3f874585a5"
+        },
+        {
+          "path": "Pal/Content/MinecraftBossC/S_mob_warden_death_1.uexp",
+          "offset": 80751,
+          "dataOffset": 80804,
+          "size": 3747,
+          "headerHashOffset": 80779,
+          "indexHashOffset": 237983,
+          "sha256": "241e08b64d41bfa1a9245bd67df196ac38d0e9c6e83f2a098c37553873d35821"
+        },
+        {
+          "path": "Pal/Content/MinecraftBossC/S_mob_warden_death_2.uasset",
+          "offset": 84551,
+          "dataOffset": 84604,
+          "size": 1778,
+          "headerHashOffset": 84579,
+          "indexHashOffset": 238095,
+          "sha256": "fe6ef5f258a2c297511e369540c85fa6b3f57fa7710e15bc20dcc485911c5583"
+        },
+        {
+          "path": "Pal/Content/MinecraftBossC/S_mob_warden_death_2.uexp",
+          "offset": 86382,
+          "dataOffset": 86435,
+          "size": 3747,
+          "headerHashOffset": 86410,
+          "indexHashOffset": 238205,
+          "sha256": "241e08b64d41bfa1a9245bd67df196ac38d0e9c6e83f2a098c37553873d35821"
+        },
+        {
+          "path": "Pal/Content/MinecraftBossC/S_mob_warden_heartbeat_1.uasset",
+          "offset": 90182,
+          "dataOffset": 90235,
+          "size": 1786,
+          "headerHashOffset": 90210,
+          "indexHashOffset": 238321,
+          "sha256": "29d01865282f0fb1f093d6d9ffe84ef81d0ec9ea04b249ff949eaf2c984948fb"
+        },
+        {
+          "path": "Pal/Content/MinecraftBossC/S_mob_warden_heartbeat_1.uexp",
+          "offset": 92021,
+          "dataOffset": 92074,
+          "size": 3747,
+          "headerHashOffset": 92049,
+          "indexHashOffset": 238435,
+          "sha256": "0f0f60c276d938420a2f4947e0f5732cca6eb82a641d8e6f8d7f221cc2984fa7"
+        },
+        {
+          "path": "Pal/Content/MinecraftBossC/S_mob_warden_heartbeat_2.uasset",
+          "offset": 95821,
+          "dataOffset": 95874,
+          "size": 1786,
+          "headerHashOffset": 95849,
+          "indexHashOffset": 238551,
+          "sha256": "a2bb02dc957be214c7935f063b56e19473a23953dd8033cfd16961e3ba74bc2f"
+        },
+        {
+          "path": "Pal/Content/MinecraftBossC/S_mob_warden_heartbeat_2.uexp",
+          "offset": 97660,
+          "dataOffset": 97713,
+          "size": 3747,
+          "headerHashOffset": 97688,
+          "indexHashOffset": 238665,
+          "sha256": "0f0f60c276d938420a2f4947e0f5732cca6eb82a641d8e6f8d7f221cc2984fa7"
+        },
+        {
+          "path": "Pal/Content/MinecraftBossC/S_mob_warden_heartbeat_3.uasset",
+          "offset": 101460,
+          "dataOffset": 101513,
+          "size": 1786,
+          "headerHashOffset": 101488,
+          "indexHashOffset": 238781,
+          "sha256": "707ba0f0bc0695950709a9c710ddf543335a032deb22ec48fbb646ab9f48464c"
+        },
+        {
+          "path": "Pal/Content/MinecraftBossC/S_mob_warden_heartbeat_3.uexp",
+          "offset": 103299,
+          "dataOffset": 103352,
+          "size": 3747,
+          "headerHashOffset": 103327,
+          "indexHashOffset": 238895,
+          "sha256": "0f0f60c276d938420a2f4947e0f5732cca6eb82a641d8e6f8d7f221cc2984fa7"
+        },
+        {
+          "path": "Pal/Content/MinecraftBossC/S_mob_warden_heartbeat_4.uasset",
+          "offset": 107099,
+          "dataOffset": 107152,
+          "size": 1786,
+          "headerHashOffset": 107127,
+          "indexHashOffset": 239011,
+          "sha256": "d11e4c077b564b4515f4319d5ef116199caaddfa25eba2054cb697ce60de1ab6"
+        },
+        {
+          "path": "Pal/Content/MinecraftBossC/S_mob_warden_heartbeat_4.uexp",
+          "offset": 108938,
+          "dataOffset": 108991,
+          "size": 3747,
+          "headerHashOffset": 108966,
+          "indexHashOffset": 239125,
+          "sha256": "0f0f60c276d938420a2f4947e0f5732cca6eb82a641d8e6f8d7f221cc2984fa7"
+        },
+        {
+          "path": "Pal/Content/MinecraftBossC/S_mob_warden_hurt_1.uasset",
+          "offset": 112738,
+          "dataOffset": 112791,
+          "size": 1776,
+          "headerHashOffset": 112766,
+          "indexHashOffset": 239236,
+          "sha256": "2002dc462ac09e9ef99b94402b35bc6555b4dccd922cde05a5912922b2db7475"
+        },
+        {
+          "path": "Pal/Content/MinecraftBossC/S_mob_warden_hurt_1.uexp",
+          "offset": 114567,
+          "dataOffset": 114620,
+          "size": 3747,
+          "headerHashOffset": 114595,
+          "indexHashOffset": 239345,
+          "sha256": "4bf4fef6be033251f761f94ae0cfa26745d87839a3e3b5799fa0a636e8625fad"
+        },
+        {
+          "path": "Pal/Content/MinecraftBossC/S_mob_warden_hurt_2.uasset",
+          "offset": 118367,
+          "dataOffset": 118420,
+          "size": 1776,
+          "headerHashOffset": 118395,
+          "indexHashOffset": 239456,
+          "sha256": "959a67966fc1f594b6f705e46b2bde9fa70dc158a84ef26f09cda649b1d8addd"
+        },
+        {
+          "path": "Pal/Content/MinecraftBossC/S_mob_warden_hurt_2.uexp",
+          "offset": 120196,
+          "dataOffset": 120249,
+          "size": 3747,
+          "headerHashOffset": 120224,
+          "indexHashOffset": 239565,
+          "sha256": "4bf4fef6be033251f761f94ae0cfa26745d87839a3e3b5799fa0a636e8625fad"
+        },
+        {
+          "path": "Pal/Content/MinecraftBossC/S_mob_warden_hurt_3.uasset",
+          "offset": 123996,
+          "dataOffset": 124049,
+          "size": 1776,
+          "headerHashOffset": 124024,
+          "indexHashOffset": 239676,
+          "sha256": "8fc2bf5a7673739bef1c96dbcc96b4393a055bda8784639e89922d9a6cdce2d5"
+        },
+        {
+          "path": "Pal/Content/MinecraftBossC/S_mob_warden_hurt_3.uexp",
+          "offset": 125825,
+          "dataOffset": 125878,
+          "size": 3747,
+          "headerHashOffset": 125853,
+          "indexHashOffset": 239785,
+          "sha256": "4bf4fef6be033251f761f94ae0cfa26745d87839a3e3b5799fa0a636e8625fad"
+        },
+        {
+          "path": "Pal/Content/MinecraftBossC/S_mob_warden_hurt_4.uasset",
+          "offset": 129625,
+          "dataOffset": 129678,
+          "size": 1776,
+          "headerHashOffset": 129653,
+          "indexHashOffset": 239896,
+          "sha256": "687094daf59eb16e750fd4a15c7e913229ec7699d0a8aa6d359b82d48920a08f"
+        },
+        {
+          "path": "Pal/Content/MinecraftBossC/S_mob_warden_hurt_4.uexp",
+          "offset": 131454,
+          "dataOffset": 131507,
+          "size": 3747,
+          "headerHashOffset": 131482,
+          "indexHashOffset": 240005,
+          "sha256": "4bf4fef6be033251f761f94ae0cfa26745d87839a3e3b5799fa0a636e8625fad"
+        },
+        {
+          "path": "Pal/Content/MinecraftBossC/S_mob_warden_roar_1.uasset",
+          "offset": 135254,
+          "dataOffset": 135307,
+          "size": 1776,
+          "headerHashOffset": 135282,
+          "indexHashOffset": 240116,
+          "sha256": "1dbe720cce7297e09fb9b74eb5c44fbb26bc0311e8a52a03834f36df7bba5ddc"
+        },
+        {
+          "path": "Pal/Content/MinecraftBossC/S_mob_warden_roar_1.uexp",
+          "offset": 137083,
+          "dataOffset": 137136,
+          "size": 3747,
+          "headerHashOffset": 137111,
+          "indexHashOffset": 240225,
+          "sha256": "4bf4fef6be033251f761f94ae0cfa26745d87839a3e3b5799fa0a636e8625fad"
+        },
+        {
+          "path": "Pal/Content/MinecraftBossC/S_mob_warden_roar_2.uasset",
+          "offset": 140883,
+          "dataOffset": 140936,
+          "size": 1776,
+          "headerHashOffset": 140911,
+          "indexHashOffset": 240336,
+          "sha256": "2a130dec9971b085d770564b6e377ff258cdb751a9646593a78d34bf1a5792f0"
+        },
+        {
+          "path": "Pal/Content/MinecraftBossC/S_mob_warden_roar_2.uexp",
+          "offset": 142712,
+          "dataOffset": 142765,
+          "size": 3747,
+          "headerHashOffset": 142740,
+          "indexHashOffset": 240445,
+          "sha256": "4bf4fef6be033251f761f94ae0cfa26745d87839a3e3b5799fa0a636e8625fad"
+        },
+        {
+          "path": "Pal/Content/MinecraftBossC/S_mob_warden_roar_3.uasset",
+          "offset": 146512,
+          "dataOffset": 146565,
+          "size": 1776,
+          "headerHashOffset": 146540,
+          "indexHashOffset": 240556,
+          "sha256": "16c09ed6c469e827495eb211fa46a5b56fbd463fc16eaa0fd06993efe58b9224"
+        },
+        {
+          "path": "Pal/Content/MinecraftBossC/S_mob_warden_roar_3.uexp",
+          "offset": 148341,
+          "dataOffset": 148394,
+          "size": 3747,
+          "headerHashOffset": 148369,
+          "indexHashOffset": 240665,
+          "sha256": "4bf4fef6be033251f761f94ae0cfa26745d87839a3e3b5799fa0a636e8625fad"
+        },
+        {
+          "path": "Pal/Content/MinecraftBossC/S_mob_warden_roar_4.uasset",
+          "offset": 152141,
+          "dataOffset": 152194,
+          "size": 1776,
+          "headerHashOffset": 152169,
+          "indexHashOffset": 240776,
+          "sha256": "c33eaacc65c9aeaba2893932259c988b86ea773cf1f4d7cde3ee51d2a4428b05"
+        },
+        {
+          "path": "Pal/Content/MinecraftBossC/S_mob_warden_roar_4.uexp",
+          "offset": 153970,
+          "dataOffset": 154023,
+          "size": 3747,
+          "headerHashOffset": 153998,
+          "indexHashOffset": 240885,
+          "sha256": "4bf4fef6be033251f761f94ae0cfa26745d87839a3e3b5799fa0a636e8625fad"
+        },
+        {
+          "path": "Pal/Content/MinecraftBossC/S_mob_warden_roar_5.uasset",
+          "offset": 157770,
+          "dataOffset": 157823,
+          "size": 1776,
+          "headerHashOffset": 157798,
+          "indexHashOffset": 240996,
+          "sha256": "d7cbd6d9f0542daf4b45af7129e0d5954da9c58601bd3e50c74261b10db6db87"
+        },
+        {
+          "path": "Pal/Content/MinecraftBossC/S_mob_warden_roar_5.uexp",
+          "offset": 159599,
+          "dataOffset": 159652,
+          "size": 3747,
+          "headerHashOffset": 159627,
+          "indexHashOffset": 241105,
+          "sha256": "4bf4fef6be033251f761f94ae0cfa26745d87839a3e3b5799fa0a636e8625fad"
+        },
+        {
+          "path": "Pal/Content/MinecraftBossC/S_mob_warden_sonic_boom1.uasset",
+          "offset": 163399,
+          "dataOffset": 163452,
+          "size": 1786,
+          "headerHashOffset": 163427,
+          "indexHashOffset": 241221,
+          "sha256": "910f1b10601a176a16da894e0c85ad1fdec0cd0350a55cbea445eabb7f89417d"
+        },
+        {
+          "path": "Pal/Content/MinecraftBossC/S_mob_warden_sonic_boom1.uexp",
+          "offset": 165238,
+          "dataOffset": 165291,
+          "size": 3747,
+          "headerHashOffset": 165266,
+          "indexHashOffset": 241335,
+          "sha256": "0f0f60c276d938420a2f4947e0f5732cca6eb82a641d8e6f8d7f221cc2984fa7"
+        },
+        {
+          "path": "Pal/Content/MinecraftBossC/S_mob_warden_sonic_boom2.uasset",
+          "offset": 169038,
+          "dataOffset": 169091,
+          "size": 1786,
+          "headerHashOffset": 169066,
+          "indexHashOffset": 241451,
+          "sha256": "9ac91d639dbd05bcf8827384903a9bc9e61c5635173e45df0b9440050ea9a797"
+        },
+        {
+          "path": "Pal/Content/MinecraftBossC/S_mob_warden_sonic_boom2.uexp",
+          "offset": 170877,
+          "dataOffset": 170930,
+          "size": 3747,
+          "headerHashOffset": 170905,
+          "indexHashOffset": 241565,
+          "sha256": "0f0f60c276d938420a2f4947e0f5732cca6eb82a641d8e6f8d7f221cc2984fa7"
+        },
+        {
+          "path": "Pal/Content/MinecraftBossC/S_mob_warden_sonic_boom3.uasset",
+          "offset": 174677,
+          "dataOffset": 174730,
+          "size": 1786,
+          "headerHashOffset": 174705,
+          "indexHashOffset": 241681,
+          "sha256": "d9c57d5238bc658a141263b2823dbf201cf552bb9239e4a239bf0b555ce2b1f0"
+        },
+        {
+          "path": "Pal/Content/MinecraftBossC/S_mob_warden_sonic_boom3.uexp",
+          "offset": 176516,
+          "dataOffset": 176569,
+          "size": 3747,
+          "headerHashOffset": 176544,
+          "indexHashOffset": 241795,
+          "sha256": "0f0f60c276d938420a2f4947e0f5732cca6eb82a641d8e6f8d7f221cc2984fa7"
+        },
+        {
+          "path": "Pal/Content/MinecraftBossC/S_mob_warden_sonic_boom4.uasset",
+          "offset": 180316,
+          "dataOffset": 180369,
+          "size": 1786,
+          "headerHashOffset": 180344,
+          "indexHashOffset": 241911,
+          "sha256": "4d8dd096d0ae77bbe6d642337b295b1259f8bed97a17ab9b0e9a3f29b4a4143e"
+        },
+        {
+          "path": "Pal/Content/MinecraftBossC/S_mob_warden_sonic_boom4.uexp",
+          "offset": 182155,
+          "dataOffset": 182208,
+          "size": 3747,
+          "headerHashOffset": 182183,
+          "indexHashOffset": 242025,
+          "sha256": "0f0f60c276d938420a2f4947e0f5732cca6eb82a641d8e6f8d7f221cc2984fa7"
+        },
+        {
+          "path": "Pal/Content/MinecraftBossC/S_mob_warden_sonic_charge1.uasset",
+          "offset": 185955,
+          "dataOffset": 186008,
+          "size": 1790,
+          "headerHashOffset": 185983,
+          "indexHashOffset": 242143,
+          "sha256": "bd1ea868de1b70c7cc3435ca0f4c863416d6fec5bce2b37ba91755d001b18d80"
+        },
+        {
+          "path": "Pal/Content/MinecraftBossC/S_mob_warden_sonic_charge1.uexp",
+          "offset": 187798,
+          "dataOffset": 187851,
+          "size": 3747,
+          "headerHashOffset": 187826,
+          "indexHashOffset": 242259,
+          "sha256": "b9080d16acbed2add0ce060559a001a0f3fab0ca5002d046a6906c370683b48a"
+        },
+        {
+          "path": "Pal/Content/MinecraftBossC/S_mob_warden_sonic_charge2.uasset",
+          "offset": 191598,
+          "dataOffset": 191651,
+          "size": 1790,
+          "headerHashOffset": 191626,
+          "indexHashOffset": 242377,
+          "sha256": "8068c9c831e55f8ef9a63abe90f7aa43c60f717f1eae557b04088ceb5ef65f34"
+        },
+        {
+          "path": "Pal/Content/MinecraftBossC/S_mob_warden_sonic_charge2.uexp",
+          "offset": 193441,
+          "dataOffset": 193494,
+          "size": 3747,
+          "headerHashOffset": 193469,
+          "indexHashOffset": 242493,
+          "sha256": "b9080d16acbed2add0ce060559a001a0f3fab0ca5002d046a6906c370683b48a"
+        },
+        {
+          "path": "Pal/Content/MinecraftBossC/S_mob_warden_sonic_charge3.uasset",
+          "offset": 197241,
+          "dataOffset": 197294,
+          "size": 1790,
+          "headerHashOffset": 197269,
+          "indexHashOffset": 242611,
+          "sha256": "56d0db198c4e2cb93ffdeb3c374386fe4cd4b581514eb1dd2dc2a2ab2b60e45e"
+        },
+        {
+          "path": "Pal/Content/MinecraftBossC/S_mob_warden_sonic_charge3.uexp",
+          "offset": 199084,
+          "dataOffset": 199137,
+          "size": 3747,
+          "headerHashOffset": 199112,
+          "indexHashOffset": 242727,
+          "sha256": "b9080d16acbed2add0ce060559a001a0f3fab0ca5002d046a6906c370683b48a"
+        },
+        {
+          "path": "Pal/Content/MinecraftBossC/S_mob_warden_sonic_charge4.uasset",
+          "offset": 202884,
+          "dataOffset": 202937,
+          "size": 1790,
+          "headerHashOffset": 202912,
+          "indexHashOffset": 242845,
+          "sha256": "830360cc1cb2e7a14d197de063d43949ae707fc3b580dccec3b3756ee2316c7e"
+        },
+        {
+          "path": "Pal/Content/MinecraftBossC/S_mob_warden_sonic_charge4.uexp",
+          "offset": 204727,
+          "dataOffset": 204780,
+          "size": 3747,
+          "headerHashOffset": 204755,
+          "indexHashOffset": 242961,
+          "sha256": "b9080d16acbed2add0ce060559a001a0f3fab0ca5002d046a6906c370683b48a"
+        },
+        {
+          "path": "Pal/Content/PC256/camel/Walk.uasset",
+          "offset": 208527,
+          "dataOffset": 208580,
+          "size": 1474,
+          "headerHashOffset": 208555,
+          "indexHashOffset": 243054,
+          "sha256": "27ef6049dc1d0a0fda721db8f1ef8a8a64734a077c69ff8bbb6a0dde6af7a818"
+        },
+        {
+          "path": "Pal/Content/PC256/camel/Walk.uexp",
+          "offset": 210054,
+          "dataOffset": 210107,
+          "size": 2907,
+          "headerHashOffset": 210082,
+          "indexHashOffset": 243145,
+          "sha256": "cd0831cc7cbae8228b5aa45677e5c25cb3decc13e6ebaf2837b661397fa999a8"
+        },
+        {
+          "path": "Pal/Content/PC256/cat/Walk.uasset",
+          "offset": 213014,
+          "dataOffset": 213067,
+          "size": 1468,
+          "headerHashOffset": 213042,
+          "indexHashOffset": 243236,
+          "sha256": "af4fb3cb02a2dc78dbd47caaaa39cffb3cb417b7fe0b4ec8f94e0cc2ab2afbed"
+        },
+        {
+          "path": "Pal/Content/PC256/cat/Walk.uexp",
+          "offset": 214535,
+          "dataOffset": 214588,
+          "size": 1179,
+          "headerHashOffset": 214563,
+          "indexHashOffset": 243325,
+          "sha256": "c3c53dd42634ab1c06c59d81b0d3bb618097810f1caf6fc09a42572a534b445c"
+        },
+        {
+          "path": "Pal/Content/PC256/chicken/Walk.uasset",
+          "offset": 215767,
+          "dataOffset": 215820,
+          "size": 1480,
+          "headerHashOffset": 215795,
+          "indexHashOffset": 243420,
+          "sha256": "ec49e498db110a93a9798765de442cf4774edb6e35c1b04be10752f46b52a7a9"
+        },
+        {
+          "path": "Pal/Content/PC256/chicken/Walk.uexp",
+          "offset": 217300,
+          "dataOffset": 217353,
+          "size": 919,
+          "headerHashOffset": 217328,
+          "indexHashOffset": 243513,
+          "sha256": "db34050aa8cdd12060350b9dd7f22277adae92143b221728730868e8d34ea1f1"
+        },
+        {
+          "path": "Pal/Content/PC256/irongolem/Walk.uasset",
+          "offset": 218272,
+          "dataOffset": 218325,
+          "size": 1486,
+          "headerHashOffset": 218300,
+          "indexHashOffset": 243610,
+          "sha256": "d8dabbfcf8e12f2bb019f370c34dc5dde5758f6dd1827a0f8aaf9ff08ef56c4d"
+        },
+        {
+          "path": "Pal/Content/PC256/irongolem/Walk.uexp",
+          "offset": 219811,
+          "dataOffset": 219864,
+          "size": 871,
+          "headerHashOffset": 219839,
+          "indexHashOffset": 243705,
+          "sha256": "62c379c26492a17fa20d9f6162e72de89b2c66208bee3879da331d45ee290eec"
+        },
+        {
+          "path": "Pal/Content/PC256/ocelot/Walk.uasset",
+          "offset": 220735,
+          "dataOffset": 220788,
+          "size": 1477,
+          "headerHashOffset": 220763,
+          "indexHashOffset": 243799,
+          "sha256": "f3c8b94df24a776de7498f7d416d0baa07ca69f96e7abf6116672642c81bbafe"
+        },
+        {
+          "path": "Pal/Content/PC256/ocelot/Walk.uexp",
+          "offset": 222265,
+          "dataOffset": 222318,
+          "size": 1031,
+          "headerHashOffset": 222293,
+          "indexHashOffset": 243891,
+          "sha256": "90640d50d6c66a9dd809e52b0a3c5f1f2ee7d53614b3662f0325887cca8130d1"
+        },
+        {
+          "path": "Pal/Content/PC256/rabbit/Walk.uasset",
+          "offset": 223349,
+          "dataOffset": 223402,
+          "size": 1477,
+          "headerHashOffset": 223377,
+          "indexHashOffset": 243985,
+          "sha256": "7bff0d8ffd647844c3512c553ccb07fabadc219ca86188a0893d7b374ad24309"
+        },
+        {
+          "path": "Pal/Content/PC256/rabbit/Walk.uexp",
+          "offset": 224879,
+          "dataOffset": 224932,
+          "size": 1543,
+          "headerHashOffset": 224907,
+          "indexHashOffset": 244077,
+          "sha256": "1ce74cc98b439406ca06127538559757a5469543629c133c49a194bb841bda9d"
+        },
+        {
+          "path": "Pal/Content/PC256/slime/Walk.uasset",
+          "offset": 226475,
+          "dataOffset": 226528,
+          "size": 1474,
+          "headerHashOffset": 226503,
+          "indexHashOffset": 244170,
+          "sha256": "ab4d2d40c77db91eaf7642eef5c8054730dcdc6bc9e61f605cd3b9237e6a366c"
+        },
+        {
+          "path": "Pal/Content/PC256/slime/Walk.uexp",
+          "offset": 228002,
+          "dataOffset": 228055,
+          "size": 883,
+          "headerHashOffset": 228030,
+          "indexHashOffset": 244261,
+          "sha256": "ef60c165ed6c5efbb9fefcf4414c8e5d52a982380e74dc90f099394b8c810c94"
+        },
+        {
+          "path": "Pal/Content/PC256/warden/Walk.uasset",
+          "offset": 228938,
+          "dataOffset": 228991,
+          "size": 1477,
+          "headerHashOffset": 228966,
+          "indexHashOffset": 244355,
+          "sha256": "96ba4355249d630347886c224e12081e225030fc325bd46142f0ecc2814bbec8"
+        },
+        {
+          "path": "Pal/Content/PC256/warden/Walk.uexp",
+          "offset": 230468,
+          "dataOffset": 230521,
+          "size": 1391,
+          "headerHashOffset": 230496,
+          "indexHashOffset": 244447,
+          "sha256": "e87068622a99970cca2e0a0c2bc81d112f1df04218a3a849c908c8c70c8c4350"
+        },
+        {
+          "path": "Pal/Content/PC256/wither/Walk.uasset",
+          "offset": 231912,
+          "dataOffset": 231965,
+          "size": 1477,
+          "headerHashOffset": 231940,
+          "indexHashOffset": 244541,
+          "sha256": "265af33bd249170638cfce5363cf2146e9f08e2d9b8a83244148c9e1169d034d"
+        },
+        {
+          "path": "Pal/Content/PC256/wither/Walk.uexp",
+          "offset": 233442,
+          "dataOffset": 233495,
+          "size": 1079,
+          "headerHashOffset": 233470,
+          "indexHashOffset": 244633,
+          "sha256": "1bf791830b1224a13ea2ac098ebfc732117c93f930f97b1e1357e394a201622b"
+        }
+      ],
+      "indexOffset": 234574,
+      "indexSize": 10084,
+      "indexHashOffset": 244682,
+      "sha256": "18b3eb63eb0033fa9568c2c6eb1b16ec72607903a7f1b76ec367b3ad90ebb644",
+      "name": "pakchunk30040-palcraft-motion258_P.pak",
+      "pack": "islands_animals",
+      "sounds": [
+        {
+          "package": "/Game/MinecraftBossC/S_mob_warden_ambient_1",
+          "file": "Pal/Content/MinecraftBossC/S_mob_warden_ambient_1",
+          "source": "sounds/mob/warden/ambient_1.ogg",
+          "sourceSha1": "ed3f57eae7abddc41f115384387ff6c24ded1996",
+          "layout": {
+            "payloadOffset": 246,
+            "payloadSize": 3481,
+            "bulkHeaderOffset": 226,
+            "exportSizeOffset": 1039,
+            "exportOffsetOffset": 1047,
+            "bulkStartOffset": 245,
+            "properties": {
+              "NumChannels": 107,
+              "SampleRate": 136,
+              "Duration": 165,
+              "TotalSamples": 194
+            }
+          }
+        },
+        {
+          "package": "/Game/MinecraftBossC/S_mob_warden_ambient_10",
+          "file": "Pal/Content/MinecraftBossC/S_mob_warden_ambient_10",
+          "source": "sounds/mob/warden/ambient_10.ogg",
+          "sourceSha1": "5e10a7d73e89ddee95ca195b3642ac225ecc8340",
+          "layout": {
+            "payloadOffset": 246,
+            "payloadSize": 3481,
+            "bulkHeaderOffset": 226,
+            "exportSizeOffset": 1039,
+            "exportOffsetOffset": 1047,
+            "bulkStartOffset": 245,
+            "properties": {
+              "NumChannels": 107,
+              "SampleRate": 136,
+              "Duration": 165,
+              "TotalSamples": 194
+            }
+          }
+        },
+        {
+          "package": "/Game/MinecraftBossC/S_mob_warden_ambient_11",
+          "file": "Pal/Content/MinecraftBossC/S_mob_warden_ambient_11",
+          "source": "sounds/mob/warden/ambient_11.ogg",
+          "sourceSha1": "7dd001cb691c087eb1d1771bfca14d100b8f0d76",
+          "layout": {
+            "payloadOffset": 246,
+            "payloadSize": 3481,
+            "bulkHeaderOffset": 226,
+            "exportSizeOffset": 1039,
+            "exportOffsetOffset": 1047,
+            "bulkStartOffset": 245,
+            "properties": {
+              "NumChannels": 107,
+              "SampleRate": 136,
+              "Duration": 165,
+              "TotalSamples": 194
+            }
+          }
+        },
+        {
+          "package": "/Game/MinecraftBossC/S_mob_warden_ambient_12",
+          "file": "Pal/Content/MinecraftBossC/S_mob_warden_ambient_12",
+          "source": "sounds/mob/warden/ambient_12.ogg",
+          "sourceSha1": "26be2bf85193d707c93ea3440775a061e002df8b",
+          "layout": {
+            "payloadOffset": 246,
+            "payloadSize": 3481,
+            "bulkHeaderOffset": 226,
+            "exportSizeOffset": 1039,
+            "exportOffsetOffset": 1047,
+            "bulkStartOffset": 245,
+            "properties": {
+              "NumChannels": 107,
+              "SampleRate": 136,
+              "Duration": 165,
+              "TotalSamples": 194
+            }
+          }
+        },
+        {
+          "package": "/Game/MinecraftBossC/S_mob_warden_ambient_2",
+          "file": "Pal/Content/MinecraftBossC/S_mob_warden_ambient_2",
+          "source": "sounds/mob/warden/ambient_2.ogg",
+          "sourceSha1": "1ae2ea9397f8ed322f169d020e629fb2ed77b8ba",
+          "layout": {
+            "payloadOffset": 246,
+            "payloadSize": 3481,
+            "bulkHeaderOffset": 226,
+            "exportSizeOffset": 1039,
+            "exportOffsetOffset": 1047,
+            "bulkStartOffset": 245,
+            "properties": {
+              "NumChannels": 107,
+              "SampleRate": 136,
+              "Duration": 165,
+              "TotalSamples": 194
+            }
+          }
+        },
+        {
+          "package": "/Game/MinecraftBossC/S_mob_warden_ambient_3",
+          "file": "Pal/Content/MinecraftBossC/S_mob_warden_ambient_3",
+          "source": "sounds/mob/warden/ambient_3.ogg",
+          "sourceSha1": "3eaad2c803380279f22157159b710e59c658bf46",
+          "layout": {
+            "payloadOffset": 246,
+            "payloadSize": 3481,
+            "bulkHeaderOffset": 226,
+            "exportSizeOffset": 1039,
+            "exportOffsetOffset": 1047,
+            "bulkStartOffset": 245,
+            "properties": {
+              "NumChannels": 107,
+              "SampleRate": 136,
+              "Duration": 165,
+              "TotalSamples": 194
+            }
+          }
+        },
+        {
+          "package": "/Game/MinecraftBossC/S_mob_warden_ambient_4",
+          "file": "Pal/Content/MinecraftBossC/S_mob_warden_ambient_4",
+          "source": "sounds/mob/warden/ambient_4.ogg",
+          "sourceSha1": "715e5a4bf5be5c8c4a7287f9add531b0672989cc",
+          "layout": {
+            "payloadOffset": 246,
+            "payloadSize": 3481,
+            "bulkHeaderOffset": 226,
+            "exportSizeOffset": 1039,
+            "exportOffsetOffset": 1047,
+            "bulkStartOffset": 245,
+            "properties": {
+              "NumChannels": 107,
+              "SampleRate": 136,
+              "Duration": 165,
+              "TotalSamples": 194
+            }
+          }
+        },
+        {
+          "package": "/Game/MinecraftBossC/S_mob_warden_ambient_5",
+          "file": "Pal/Content/MinecraftBossC/S_mob_warden_ambient_5",
+          "source": "sounds/mob/warden/ambient_5.ogg",
+          "sourceSha1": "fcc0ef464d25f5a9ab5e0c8bfb28742cb4af4c66",
+          "layout": {
+            "payloadOffset": 246,
+            "payloadSize": 3481,
+            "bulkHeaderOffset": 226,
+            "exportSizeOffset": 1039,
+            "exportOffsetOffset": 1047,
+            "bulkStartOffset": 245,
+            "properties": {
+              "NumChannels": 107,
+              "SampleRate": 136,
+              "Duration": 165,
+              "TotalSamples": 194
+            }
+          }
+        },
+        {
+          "package": "/Game/MinecraftBossC/S_mob_warden_ambient_6",
+          "file": "Pal/Content/MinecraftBossC/S_mob_warden_ambient_6",
+          "source": "sounds/mob/warden/ambient_6.ogg",
+          "sourceSha1": "30f01019a58d311e86c90b50fd4797a1224dc856",
+          "layout": {
+            "payloadOffset": 246,
+            "payloadSize": 3481,
+            "bulkHeaderOffset": 226,
+            "exportSizeOffset": 1039,
+            "exportOffsetOffset": 1047,
+            "bulkStartOffset": 245,
+            "properties": {
+              "NumChannels": 107,
+              "SampleRate": 136,
+              "Duration": 165,
+              "TotalSamples": 194
+            }
+          }
+        },
+        {
+          "package": "/Game/MinecraftBossC/S_mob_warden_ambient_7",
+          "file": "Pal/Content/MinecraftBossC/S_mob_warden_ambient_7",
+          "source": "sounds/mob/warden/ambient_7.ogg",
+          "sourceSha1": "03d52bb8840398d21e8ecdb4e61c7acef69fef0a",
+          "layout": {
+            "payloadOffset": 246,
+            "payloadSize": 3481,
+            "bulkHeaderOffset": 226,
+            "exportSizeOffset": 1039,
+            "exportOffsetOffset": 1047,
+            "bulkStartOffset": 245,
+            "properties": {
+              "NumChannels": 107,
+              "SampleRate": 136,
+              "Duration": 165,
+              "TotalSamples": 194
+            }
+          }
+        },
+        {
+          "package": "/Game/MinecraftBossC/S_mob_warden_ambient_8",
+          "file": "Pal/Content/MinecraftBossC/S_mob_warden_ambient_8",
+          "source": "sounds/mob/warden/ambient_8.ogg",
+          "sourceSha1": "b1208f6c3156a9f65c1063759392b181cb83d2e5",
+          "layout": {
+            "payloadOffset": 246,
+            "payloadSize": 3481,
+            "bulkHeaderOffset": 226,
+            "exportSizeOffset": 1039,
+            "exportOffsetOffset": 1047,
+            "bulkStartOffset": 245,
+            "properties": {
+              "NumChannels": 107,
+              "SampleRate": 136,
+              "Duration": 165,
+              "TotalSamples": 194
+            }
+          }
+        },
+        {
+          "package": "/Game/MinecraftBossC/S_mob_warden_ambient_9",
+          "file": "Pal/Content/MinecraftBossC/S_mob_warden_ambient_9",
+          "source": "sounds/mob/warden/ambient_9.ogg",
+          "sourceSha1": "ec1c5a40c16616e5c140034055954bf7cdd0bf47",
+          "layout": {
+            "payloadOffset": 246,
+            "payloadSize": 3481,
+            "bulkHeaderOffset": 226,
+            "exportSizeOffset": 1039,
+            "exportOffsetOffset": 1047,
+            "bulkStartOffset": 245,
+            "properties": {
+              "NumChannels": 107,
+              "SampleRate": 136,
+              "Duration": 165,
+              "TotalSamples": 194
+            }
+          }
+        },
+        {
+          "package": "/Game/MinecraftBossC/S_mob_warden_attack_impact_1",
+          "file": "Pal/Content/MinecraftBossC/S_mob_warden_attack_impact_1",
+          "source": "sounds/mob/warden/attack_impact_1.ogg",
+          "sourceSha1": "93d5a2d83f36efd582d31630801cd96c70c60715",
+          "layout": {
+            "payloadOffset": 246,
+            "payloadSize": 3481,
+            "bulkHeaderOffset": 226,
+            "exportSizeOffset": 1039,
+            "exportOffsetOffset": 1047,
+            "bulkStartOffset": 245,
+            "properties": {
+              "NumChannels": 107,
+              "SampleRate": 136,
+              "Duration": 165,
+              "TotalSamples": 194
+            }
+          }
+        },
+        {
+          "package": "/Game/MinecraftBossC/S_mob_warden_attack_impact_2",
+          "file": "Pal/Content/MinecraftBossC/S_mob_warden_attack_impact_2",
+          "source": "sounds/mob/warden/attack_impact_2.ogg",
+          "sourceSha1": "ce9a43bef1d1e9e42b60aa4323d32e31add4b1c0",
+          "layout": {
+            "payloadOffset": 246,
+            "payloadSize": 3481,
+            "bulkHeaderOffset": 226,
+            "exportSizeOffset": 1039,
+            "exportOffsetOffset": 1047,
+            "bulkStartOffset": 245,
+            "properties": {
+              "NumChannels": 107,
+              "SampleRate": 136,
+              "Duration": 165,
+              "TotalSamples": 194
+            }
+          }
+        },
+        {
+          "package": "/Game/MinecraftBossC/S_mob_warden_death_1",
+          "file": "Pal/Content/MinecraftBossC/S_mob_warden_death_1",
+          "source": "sounds/mob/warden/death_1.ogg",
+          "sourceSha1": "d32360539026017d28d644430b246c0db61145f5",
+          "layout": {
+            "payloadOffset": 246,
+            "payloadSize": 3481,
+            "bulkHeaderOffset": 226,
+            "exportSizeOffset": 1039,
+            "exportOffsetOffset": 1047,
+            "bulkStartOffset": 245,
+            "properties": {
+              "NumChannels": 107,
+              "SampleRate": 136,
+              "Duration": 165,
+              "TotalSamples": 194
+            }
+          }
+        },
+        {
+          "package": "/Game/MinecraftBossC/S_mob_warden_death_2",
+          "file": "Pal/Content/MinecraftBossC/S_mob_warden_death_2",
+          "source": "sounds/mob/warden/death_2.ogg",
+          "sourceSha1": "23f49bc78c831d49b59470801e8edada3c366dc6",
+          "layout": {
+            "payloadOffset": 246,
+            "payloadSize": 3481,
+            "bulkHeaderOffset": 226,
+            "exportSizeOffset": 1039,
+            "exportOffsetOffset": 1047,
+            "bulkStartOffset": 245,
+            "properties": {
+              "NumChannels": 107,
+              "SampleRate": 136,
+              "Duration": 165,
+              "TotalSamples": 194
+            }
+          }
+        },
+        {
+          "package": "/Game/MinecraftBossC/S_mob_warden_heartbeat_1",
+          "file": "Pal/Content/MinecraftBossC/S_mob_warden_heartbeat_1",
+          "source": "sounds/mob/warden/heartbeat_1.ogg",
+          "sourceSha1": "f730e1ccb1f3d425232bd0e78697e69fd44b0ce5",
+          "layout": {
+            "payloadOffset": 246,
+            "payloadSize": 3481,
+            "bulkHeaderOffset": 226,
+            "exportSizeOffset": 1039,
+            "exportOffsetOffset": 1047,
+            "bulkStartOffset": 245,
+            "properties": {
+              "NumChannels": 107,
+              "SampleRate": 136,
+              "Duration": 165,
+              "TotalSamples": 194
+            }
+          }
+        },
+        {
+          "package": "/Game/MinecraftBossC/S_mob_warden_heartbeat_2",
+          "file": "Pal/Content/MinecraftBossC/S_mob_warden_heartbeat_2",
+          "source": "sounds/mob/warden/heartbeat_2.ogg",
+          "sourceSha1": "fd92259b2665792127b52ba95e69dc8e017868ec",
+          "layout": {
+            "payloadOffset": 246,
+            "payloadSize": 3481,
+            "bulkHeaderOffset": 226,
+            "exportSizeOffset": 1039,
+            "exportOffsetOffset": 1047,
+            "bulkStartOffset": 245,
+            "properties": {
+              "NumChannels": 107,
+              "SampleRate": 136,
+              "Duration": 165,
+              "TotalSamples": 194
+            }
+          }
+        },
+        {
+          "package": "/Game/MinecraftBossC/S_mob_warden_heartbeat_3",
+          "file": "Pal/Content/MinecraftBossC/S_mob_warden_heartbeat_3",
+          "source": "sounds/mob/warden/heartbeat_3.ogg",
+          "sourceSha1": "3f716fe047e7ed8d751d01f7f57f65238a55c992",
+          "layout": {
+            "payloadOffset": 246,
+            "payloadSize": 3481,
+            "bulkHeaderOffset": 226,
+            "exportSizeOffset": 1039,
+            "exportOffsetOffset": 1047,
+            "bulkStartOffset": 245,
+            "properties": {
+              "NumChannels": 107,
+              "SampleRate": 136,
+              "Duration": 165,
+              "TotalSamples": 194
+            }
+          }
+        },
+        {
+          "package": "/Game/MinecraftBossC/S_mob_warden_heartbeat_4",
+          "file": "Pal/Content/MinecraftBossC/S_mob_warden_heartbeat_4",
+          "source": "sounds/mob/warden/heartbeat_4.ogg",
+          "sourceSha1": "03ef08c7b003a62766495030acc60ac475327582",
+          "layout": {
+            "payloadOffset": 246,
+            "payloadSize": 3481,
+            "bulkHeaderOffset": 226,
+            "exportSizeOffset": 1039,
+            "exportOffsetOffset": 1047,
+            "bulkStartOffset": 245,
+            "properties": {
+              "NumChannels": 107,
+              "SampleRate": 136,
+              "Duration": 165,
+              "TotalSamples": 194
+            }
+          }
+        },
+        {
+          "package": "/Game/MinecraftBossC/S_mob_warden_hurt_1",
+          "file": "Pal/Content/MinecraftBossC/S_mob_warden_hurt_1",
+          "source": "sounds/mob/warden/hurt_1.ogg",
+          "sourceSha1": "48d5f752564c3f6b9f04157f1faf134a831ee1c9",
+          "layout": {
+            "payloadOffset": 246,
+            "payloadSize": 3481,
+            "bulkHeaderOffset": 226,
+            "exportSizeOffset": 1039,
+            "exportOffsetOffset": 1047,
+            "bulkStartOffset": 245,
+            "properties": {
+              "NumChannels": 107,
+              "SampleRate": 136,
+              "Duration": 165,
+              "TotalSamples": 194
+            }
+          }
+        },
+        {
+          "package": "/Game/MinecraftBossC/S_mob_warden_hurt_2",
+          "file": "Pal/Content/MinecraftBossC/S_mob_warden_hurt_2",
+          "source": "sounds/mob/warden/hurt_2.ogg",
+          "sourceSha1": "0897e691085bce82bdbcbcc49ec79753f7273cf5",
+          "layout": {
+            "payloadOffset": 246,
+            "payloadSize": 3481,
+            "bulkHeaderOffset": 226,
+            "exportSizeOffset": 1039,
+            "exportOffsetOffset": 1047,
+            "bulkStartOffset": 245,
+            "properties": {
+              "NumChannels": 107,
+              "SampleRate": 136,
+              "Duration": 165,
+              "TotalSamples": 194
+            }
+          }
+        },
+        {
+          "package": "/Game/MinecraftBossC/S_mob_warden_hurt_3",
+          "file": "Pal/Content/MinecraftBossC/S_mob_warden_hurt_3",
+          "source": "sounds/mob/warden/hurt_3.ogg",
+          "sourceSha1": "31c63f04424414dae60aea291ca7d5b977001abb",
+          "layout": {
+            "payloadOffset": 246,
+            "payloadSize": 3481,
+            "bulkHeaderOffset": 226,
+            "exportSizeOffset": 1039,
+            "exportOffsetOffset": 1047,
+            "bulkStartOffset": 245,
+            "properties": {
+              "NumChannels": 107,
+              "SampleRate": 136,
+              "Duration": 165,
+              "TotalSamples": 194
+            }
+          }
+        },
+        {
+          "package": "/Game/MinecraftBossC/S_mob_warden_hurt_4",
+          "file": "Pal/Content/MinecraftBossC/S_mob_warden_hurt_4",
+          "source": "sounds/mob/warden/hurt_4.ogg",
+          "sourceSha1": "42c028822ba7e843f53c53762f6586e654594d57",
+          "layout": {
+            "payloadOffset": 246,
+            "payloadSize": 3481,
+            "bulkHeaderOffset": 226,
+            "exportSizeOffset": 1039,
+            "exportOffsetOffset": 1047,
+            "bulkStartOffset": 245,
+            "properties": {
+              "NumChannels": 107,
+              "SampleRate": 136,
+              "Duration": 165,
+              "TotalSamples": 194
+            }
+          }
+        },
+        {
+          "package": "/Game/MinecraftBossC/S_mob_warden_roar_1",
+          "file": "Pal/Content/MinecraftBossC/S_mob_warden_roar_1",
+          "source": "sounds/mob/warden/roar_1.ogg",
+          "sourceSha1": "6a1ae356c74c9fb89af87a9ac6d313ff4363fb2a",
+          "layout": {
+            "payloadOffset": 246,
+            "payloadSize": 3481,
+            "bulkHeaderOffset": 226,
+            "exportSizeOffset": 1039,
+            "exportOffsetOffset": 1047,
+            "bulkStartOffset": 245,
+            "properties": {
+              "NumChannels": 107,
+              "SampleRate": 136,
+              "Duration": 165,
+              "TotalSamples": 194
+            }
+          }
+        },
+        {
+          "package": "/Game/MinecraftBossC/S_mob_warden_roar_2",
+          "file": "Pal/Content/MinecraftBossC/S_mob_warden_roar_2",
+          "source": "sounds/mob/warden/roar_2.ogg",
+          "sourceSha1": "9ee7ddc0aa7a89321fe1f9c7a7eb3a4c9c11c8c9",
+          "layout": {
+            "payloadOffset": 246,
+            "payloadSize": 3481,
+            "bulkHeaderOffset": 226,
+            "exportSizeOffset": 1039,
+            "exportOffsetOffset": 1047,
+            "bulkStartOffset": 245,
+            "properties": {
+              "NumChannels": 107,
+              "SampleRate": 136,
+              "Duration": 165,
+              "TotalSamples": 194
+            }
+          }
+        },
+        {
+          "package": "/Game/MinecraftBossC/S_mob_warden_roar_3",
+          "file": "Pal/Content/MinecraftBossC/S_mob_warden_roar_3",
+          "source": "sounds/mob/warden/roar_3.ogg",
+          "sourceSha1": "54c95e9185616c2db606e8af71949fa56d6c6a9a",
+          "layout": {
+            "payloadOffset": 246,
+            "payloadSize": 3481,
+            "bulkHeaderOffset": 226,
+            "exportSizeOffset": 1039,
+            "exportOffsetOffset": 1047,
+            "bulkStartOffset": 245,
+            "properties": {
+              "NumChannels": 107,
+              "SampleRate": 136,
+              "Duration": 165,
+              "TotalSamples": 194
+            }
+          }
+        },
+        {
+          "package": "/Game/MinecraftBossC/S_mob_warden_roar_4",
+          "file": "Pal/Content/MinecraftBossC/S_mob_warden_roar_4",
+          "source": "sounds/mob/warden/roar_4.ogg",
+          "sourceSha1": "58766a0b926a32c728533ca4ba0d44c3a6221f4d",
+          "layout": {
+            "payloadOffset": 246,
+            "payloadSize": 3481,
+            "bulkHeaderOffset": 226,
+            "exportSizeOffset": 1039,
+            "exportOffsetOffset": 1047,
+            "bulkStartOffset": 245,
+            "properties": {
+              "NumChannels": 107,
+              "SampleRate": 136,
+              "Duration": 165,
+              "TotalSamples": 194
+            }
+          }
+        },
+        {
+          "package": "/Game/MinecraftBossC/S_mob_warden_roar_5",
+          "file": "Pal/Content/MinecraftBossC/S_mob_warden_roar_5",
+          "source": "sounds/mob/warden/roar_5.ogg",
+          "sourceSha1": "2d454a4d3cb18e736aecaa4c00298085ded913e3",
+          "layout": {
+            "payloadOffset": 246,
+            "payloadSize": 3481,
+            "bulkHeaderOffset": 226,
+            "exportSizeOffset": 1039,
+            "exportOffsetOffset": 1047,
+            "bulkStartOffset": 245,
+            "properties": {
+              "NumChannels": 107,
+              "SampleRate": 136,
+              "Duration": 165,
+              "TotalSamples": 194
+            }
+          }
+        },
+        {
+          "package": "/Game/MinecraftBossC/S_mob_warden_sonic_boom1",
+          "file": "Pal/Content/MinecraftBossC/S_mob_warden_sonic_boom1",
+          "source": "sounds/mob/warden/sonic_boom1.ogg",
+          "sourceSha1": "2f812473b307c7586e3760ed8c4b800b8802e2c7",
+          "layout": {
+            "payloadOffset": 246,
+            "payloadSize": 3481,
+            "bulkHeaderOffset": 226,
+            "exportSizeOffset": 1039,
+            "exportOffsetOffset": 1047,
+            "bulkStartOffset": 245,
+            "properties": {
+              "NumChannels": 107,
+              "SampleRate": 136,
+              "Duration": 165,
+              "TotalSamples": 194
+            }
+          }
+        },
+        {
+          "package": "/Game/MinecraftBossC/S_mob_warden_sonic_boom2",
+          "file": "Pal/Content/MinecraftBossC/S_mob_warden_sonic_boom2",
+          "source": "sounds/mob/warden/sonic_boom2.ogg",
+          "sourceSha1": "de72462d4723182ceed3fdc86b87b2aab912b812",
+          "layout": {
+            "payloadOffset": 246,
+            "payloadSize": 3481,
+            "bulkHeaderOffset": 226,
+            "exportSizeOffset": 1039,
+            "exportOffsetOffset": 1047,
+            "bulkStartOffset": 245,
+            "properties": {
+              "NumChannels": 107,
+              "SampleRate": 136,
+              "Duration": 165,
+              "TotalSamples": 194
+            }
+          }
+        },
+        {
+          "package": "/Game/MinecraftBossC/S_mob_warden_sonic_boom3",
+          "file": "Pal/Content/MinecraftBossC/S_mob_warden_sonic_boom3",
+          "source": "sounds/mob/warden/sonic_boom3.ogg",
+          "sourceSha1": "6ed9e10ed18f497d4b1c5e8f26af748bcb46b9fe",
+          "layout": {
+            "payloadOffset": 246,
+            "payloadSize": 3481,
+            "bulkHeaderOffset": 226,
+            "exportSizeOffset": 1039,
+            "exportOffsetOffset": 1047,
+            "bulkStartOffset": 245,
+            "properties": {
+              "NumChannels": 107,
+              "SampleRate": 136,
+              "Duration": 165,
+              "TotalSamples": 194
+            }
+          }
+        },
+        {
+          "package": "/Game/MinecraftBossC/S_mob_warden_sonic_boom4",
+          "file": "Pal/Content/MinecraftBossC/S_mob_warden_sonic_boom4",
+          "source": "sounds/mob/warden/sonic_boom4.ogg",
+          "sourceSha1": "2a1f98cfe05895f6ea959e00df12247bbe5dce6a",
+          "layout": {
+            "payloadOffset": 246,
+            "payloadSize": 3481,
+            "bulkHeaderOffset": 226,
+            "exportSizeOffset": 1039,
+            "exportOffsetOffset": 1047,
+            "bulkStartOffset": 245,
+            "properties": {
+              "NumChannels": 107,
+              "SampleRate": 136,
+              "Duration": 165,
+              "TotalSamples": 194
+            }
+          }
+        },
+        {
+          "package": "/Game/MinecraftBossC/S_mob_warden_sonic_charge1",
+          "file": "Pal/Content/MinecraftBossC/S_mob_warden_sonic_charge1",
+          "source": "sounds/mob/warden/sonic_charge1.ogg",
+          "sourceSha1": "5bf38da0a281f7f9f0db9109f2155e4484abe404",
+          "layout": {
+            "payloadOffset": 246,
+            "payloadSize": 3481,
+            "bulkHeaderOffset": 226,
+            "exportSizeOffset": 1039,
+            "exportOffsetOffset": 1047,
+            "bulkStartOffset": 245,
+            "properties": {
+              "NumChannels": 107,
+              "SampleRate": 136,
+              "Duration": 165,
+              "TotalSamples": 194
+            }
+          }
+        },
+        {
+          "package": "/Game/MinecraftBossC/S_mob_warden_sonic_charge2",
+          "file": "Pal/Content/MinecraftBossC/S_mob_warden_sonic_charge2",
+          "source": "sounds/mob/warden/sonic_charge2.ogg",
+          "sourceSha1": "1f6882f0cafa10e5839b202503d5db141c835766",
+          "layout": {
+            "payloadOffset": 246,
+            "payloadSize": 3481,
+            "bulkHeaderOffset": 226,
+            "exportSizeOffset": 1039,
+            "exportOffsetOffset": 1047,
+            "bulkStartOffset": 245,
+            "properties": {
+              "NumChannels": 107,
+              "SampleRate": 136,
+              "Duration": 165,
+              "TotalSamples": 194
+            }
+          }
+        },
+        {
+          "package": "/Game/MinecraftBossC/S_mob_warden_sonic_charge3",
+          "file": "Pal/Content/MinecraftBossC/S_mob_warden_sonic_charge3",
+          "source": "sounds/mob/warden/sonic_charge3.ogg",
+          "sourceSha1": "7ce06a52ad2c364f73b37b367e7392acc8454192",
+          "layout": {
+            "payloadOffset": 246,
+            "payloadSize": 3481,
+            "bulkHeaderOffset": 226,
+            "exportSizeOffset": 1039,
+            "exportOffsetOffset": 1047,
+            "bulkStartOffset": 245,
+            "properties": {
+              "NumChannels": 107,
+              "SampleRate": 136,
+              "Duration": 165,
+              "TotalSamples": 194
+            }
+          }
+        },
+        {
+          "package": "/Game/MinecraftBossC/S_mob_warden_sonic_charge4",
+          "file": "Pal/Content/MinecraftBossC/S_mob_warden_sonic_charge4",
+          "source": "sounds/mob/warden/sonic_charge4.ogg",
+          "sourceSha1": "648c1d7f3790bdb5c95252149f0405896b9e3144",
+          "layout": {
+            "payloadOffset": 246,
+            "payloadSize": 3481,
+            "bulkHeaderOffset": 226,
+            "exportSizeOffset": 1039,
+            "exportOffsetOffset": 1047,
+            "bulkStartOffset": 245,
+            "properties": {
+              "NumChannels": 107,
+              "SampleRate": 136,
+              "Duration": 165,
+              "TotalSamples": 194
+            }
+          }
+        }
+      ]
     }
   ]
 }

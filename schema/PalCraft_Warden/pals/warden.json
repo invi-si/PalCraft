@@ -47,7 +47,7 @@
     "IsBoss": true,
     "IsTowerBoss": false,
     "IsRaidBoss": false,
-    "UseBossHPGauge": true,
+    "UseBossHPGauge": false,
     "BattleBGM": "Cool",
     "IgnoreLeanBack": true,
     "IgnoreBlowAway": false,
@@ -95,12 +95,12 @@
     "PassiveSkill4": "None",
     "FirstDefeatRewardItemID": "None",
     "IsUncapturable": false,
-    "BlueprintAssetPath": "/Game/MinecraftHosts99/BP_MC_Hidden_Garm.BP_MC_Hidden_Garm_C",
+    "BlueprintAssetPath": "/Game/PC_Warden290/BP_PC_Warden290.BP_PC_Warden290_C",
     "IconAssetPath": "/Game/MinecraftBossC/T_MC_WardenIcon.T_MC_WardenIcon",
     "AbilitiesByLevel": [
       {
-        "WazaID": "EPalWazaID::Unique_Gorilla_GroundPunch",
-        "Level": 1
+        "Level": 1,
+        "WazaID": "EPalWazaID::Unique_MC_Warden_GroundSlam"
       }
     ],
     "Loot": [

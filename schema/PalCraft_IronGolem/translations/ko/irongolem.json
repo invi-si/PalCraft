@@ -7,5 +7,11 @@
   },
   "DT_PalLongDescriptionText": {
     "PAL_LONG_DESC_MC_IronGolem": "평원 마을을 지키는 철 골렘. 긴 팔로 강력한 근접 공격을 펼칩니다."
+  },
+  "DT_SkillNameText": {
+    "PARTNERSKILL_MC_IronGolem": "철벽 요새"
+  },
+  "DT_PalFirstActivatedInfoText": {
+    "PAL_FIRST_SPAWN_DESC_MC_IronGolem": "방어 +15%  근접 +8%"
   }
 }

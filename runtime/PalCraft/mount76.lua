@@ -15,7 +15,51 @@ return function(ctx)
  function V:observe(riding)
   if self.observed~=riding then self.observed=riding;self.dirty=true end
  end
+
+local function restore297(self)
+ local list=self.hidden297
+ self.hidden297=nil;self.addr297=nil;self.scan297=nil
+ if not list then return end
+ for addr,r in pairs(list)do
+  local w=r.w
+  if valid(w)and w:GetAddress()==addr and w:GetFullName()==r.name and w:GetRenderOpacity()==0 then
+   w:SetRenderOpacity(r.alpha)
+  end
+ end
+end
+local function prompts297(self,e,replace)
+ if not replace then if self.hidden297 then restore297(self)end;return end
+ local now=os.clock()
+ if self.addr297~=self.mountAddress then
+  restore297(self);self.addr297=self.mountAddress;self.hidden297={};self.scan297=now;self.passes297=0
+ end
+ local list=self.hidden297
+ if now>=self.scan297 then
+  self.passes297=self.passes297+1
+  self.scan297=self.passes297<3 and now+.45 or math.huge
+  for _,class in ipairs({'WBP_Ingame_PalSkillGauge_C','WBP_Ingame_PalSkill_Flight_C','WBP_PalSkill_KeyGuide_C','WBP_PalSkillEntry_C'})do
+   for _,w in ipairs(FindAllOf(class)or{})do
+    if valid(w)and not w:GetFullName():find('Default__',1,true)then
+     local pc=w:GetOwningPlayer()
+     if valid(pc)and pc:GetAddress()==e.controller:GetAddress()then
+      local addr=w:GetAddress()
+      if not list[addr]then list[addr]={w=w,name=w:GetFullName(),alpha=w:GetRenderOpacity()}end
+     end
+    end
+   end
+  end
+ end
+ for addr,r in pairs(list)do
+  local w=r.w
+  if not valid(w)or w:GetAddress()~=addr then list[addr]=nil
+  elseif w:GetRenderOpacity()~=0 then
+   if w:GetFullName()==r.name then r.alpha=w:GetRenderOpacity();w:SetRenderOpacity(0)else list[addr]=nil end
+  end
+ end
+end
+
  function V:invalidate()
+  if self.hidden297 then pcall(restore297,self)end
 
   ride106:clear(false)
   self.rider=nil;self.mount=nil;self.parameter=nil;self.partner=nil;self.movement=nil
@@ -95,13 +139,14 @@ return function(ctx)
    end
     node('staminaBG','Image',-124,44,81,4):SetColorAndOpacity({R=.03,G=.03,B=.03,A=1})
     node('stamina','Image',-123,45,79,2):SetColorAndOpacity({R=.85,G=.65,B=.2,A=1})
-    node('air','TextBlock',-124,52,110,10)
+
     node('jumpBG','Image',-214,65,182,5):SetColorAndOpacity({R=.03,G=.03,B=.03,A=1})
     node('jump','Image',-213,66,180,3):SetColorAndOpacity({R=.25,G=.55,B=1,A=1})
     node('frame','Image',-153,19,22,22);kit:brush(h.nodes.frame,'T_MC_UI_slot',{1/18,1/18})
     node('icon','Image',-151,21,18,18,41)
     node('sweep','Image',-151,21,18,18,42):SetColorAndOpacity({R=0,G=0,B=0,A=.65})
     node('key','TextBlock',-124,18,12,10,43);kit:putText(h.nodes.key,'F')
+    for i=1,3 do node('move186'..i,'TextBlock',-124,53+(i-1)*14,122,13,43)end
     node('state','TextBlock',-108,18,85,10,43)
   end
   local h=self.hud
@@ -109,17 +154,45 @@ return function(ctx)
    h.active=active;h.values={};h.hp=nil;h.sp=nil
    for _,n in pairs(h.nodes)do n:SetRenderOpacity(active and 1 or 0)end
   end
-  if not s then return end
+  if not s then if self.hidden297 then pcall(restore297,self)end;return end
+  local z=UE.zombie77
+  local host=z and z.hosts and z.hosts[self.mountAddress]
+  local ride=host and host.rideFA
+  local replaced297=false
+  local lang=UE.language57 and UE.language57.lang=='ko'and 2 or 1
+  for i=1,3 do
+   local k='move186'..i;local value=''
+   if ride and ride.moves and ride.moves[i]and ride.keys[i]then
+    replaced297=true
+    local left=math.ceil((ride.next[i]or 0)-os.clock())
+    local key=ride.keys[i].KeyName:ToString()
+    value='['..(key=='LeftMouseButton'and'LMB'or key)..']  '..ride.moves[i][lang]..(left>0 and '  '..left..'s'or'')
+   end
+   if h.values[k]~=value then
+    h.values[k]=value;h.nodes[k]:SetRenderOpacity(value==''and 0 or 1)
+    if value~=''then kit:putText(h.nodes[k],value)end
+   end
+  end
+  if not self.skip297 and (replaced297 or self.hidden297)then
+   local ok,reason=pcall(prompts297,self,e,replaced297 and not(UE.raid31 and UE.raid31.active))
+   if not ok then self.skip297=true;pcall(restore297,self);ctx.log('MC297 prompts '..tostring(reason))end
+  end
   h.hp=h.hp and h.hp+(s.hp-h.hp)*.75 or s.hp;h.sp=h.sp and h.sp+((s.stamina or 0)-h.sp)*.75 or(s.stamina or 0)
   for i=1,10 do local count=math.max(0,math.min(2,math.ceil(h.hp*20-.001)-(i-1)*2));if h.values[i]~=count then h.values[i]=count;local n=h.nodes['heart'..i];n:SetRenderOpacity(count>0 and 1 or 0);if count>0 then n:SetBrushFromTexture(h.textures[count==2 and'full'or'half'],false)end end end
   local bucket=math.floor(h.sp*79+.5)
   if h.values.sp~=bucket then h.values.sp=bucket;h.nodes.stamina.Slot:SetSize({X=math.max(.01,bucket*u),Y=2*u})end
+  if h.movesShown297~=replaced297 then
+   h.movesShown297=replaced297
+   local y=replaced297 and 98 or 65
+   h.nodes.jumpBG.Slot:SetPosition({X=-214*u,Y=y*u})
+   h.nodes.jump.Slot:SetPosition({X=-213*u,Y=(y+1)*u})
+  end
   local jump=s.jumpCharge;local jumpShow=jump~=nil and 1 or 0
   h.nodes.jumpBG:SetRenderOpacity(jumpShow);h.nodes.jump:SetRenderOpacity(jumpShow)
   local charge=jump and math.floor(jump*180+.5)or 0
   if h.values.jump~=charge then h.values.jump=charge;h.nodes.jump.Slot:SetSize({X=math.max(.01,charge*u),Y=3*u})end
   local show=s.maxsp>0 and 1 or 0;h.nodes.staminaBG:SetRenderOpacity(show);h.nodes.stamina:SetRenderOpacity(show)
-  kit:putText(h.nodes.air,s.airborne and'Airborne'or'')
+
   local key='T_'..s.id..'_icon_normal';local path=icons[key]
   if h.values.icon~=s.id and path then h.values.icon=s.id;local texture=asset(path);if valid(texture)then kit:icon(h.nodes.icon,texture,20,0)end end
 

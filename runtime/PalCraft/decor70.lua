@@ -103,7 +103,7 @@ return function(ctx,M)
    end;return true
   elseif id=='MC_SweetBerries'and c and(name(c)=='dirt'or name(c)=='grass_block')and not above(c)then
    local q={x=c.x,y=c.y,z=c.z+1,type=ctx.types.sweet_berry_bush,variant=0,state={age=0}}
-   if self:canPlace(q)then N:dispose(e,entry.slot,1);self:put(q,e);dirty()end;return true
+   if self:canPlace(q)and self:space165(1)then N:dispose(e,entry.slot,1);self:put(q,e);dirty()end;return true
   end
   return baseInteract(self,e,entry,hit)
  end
@@ -118,9 +118,36 @@ return function(ctx,M)
   else return baseRandom(self,c,e)end
  end
  local baseStep=M.step
+ 
+ local function warmth(e)
+  if D.noHeat or not ctx.UE or not ctx.valid or not e or not e.player then return end
+  if not next(D.fires)and not D.heated then return end
+  local p=e.player:K2_GetActorLocation()
+  local near=false
+  for _,c in pairs(D.fires)do
+   if c.state and c.state.lit and (c.x*100+50-p.X)^2+(c.y*100+50-p.Y)^2+(c.z*100+50-p.Z)^2<300^2 then near=true;break end
+  end
+  local address=e.player:GetAddress()
+  if D.heated and (not near or address~=D.heated)then
+   if ctx.valid(D.temp)then D.temp:RemoveHeatSource(D.heatId)end
+   D.heated=nil;D.temp=nil
+  end
+  if not near or D.heated then return end
+  local path='/Script/Pal.PalBodyTemperatureComponent'
+  local cls=ctx.UE.Object(path)
+  if not ctx.valid(cls)or not ctx.valid(ctx.UE.Object(path..':AddHeatSource'))or not ctx.valid(ctx.UE.Object(path..':RemoveHeatSource'))then
+   D.noHeat=true;ctx.log('ISLAND_HEAT unsupported component');return
+  end
+  local temp=e.player:GetComponentByClass(cls)
+  if not ctx.valid(temp)then return end
+  D.heatId=ctx.UE.FindOrAddFName('PalCraft_CampfireWarmth')
+  temp:AddHeatSource(D.heatId,1);D.temp=temp;D.heated=address
+ end
  function M:step(e)
   local now=os.clock()
   if now>=D.fireAt then
+   local ok,err=pcall(warmth,e)
+   if not ok and not D.noHeat then D.noHeat=true;ctx.log('ISLAND_HEAT unavailable '..tostring(err))end
    local elapsed=D.fireAt==0 and 0 or math.min(2,math.max(0,math.floor(now-D.fireAt+1)));D.fireAt=now+1
    for k,c in pairs(D.fires)do local cell=c;self:enqueue(function(current)
     if cells()[k]~=cell then return end;local s=st(cell)
@@ -130,7 +157,7 @@ return function(ctx,M)
   return baseStep(self,e)
  end
  local baseStart=M.start
- function M:start(e)D.fires={};D.fireAt=0;return baseStart(self,e)end
+ function M:start(e)D.fires={};D.fireAt=0;D.temp=nil;D.heated=nil;D.noHeat=nil;return baseStart(self,e)end
  local baseGrow=M.grow
  function M:grow(c,e)
   local d=def(c);if not d.wood then return baseGrow(self,c,e)end
@@ -149,7 +176,7 @@ return function(ctx,M)
   self.growing[root]=true;local blocked=false
   for i=1,h do local q=plan[i];self:enqueue(function(current)if not ctx.emptyNative(q,current)then blocked=true end end)end
   self:enqueue(function(current)
-   if blocked or cells()[root]~=c then self.growing[root]=nil;return end
+   if blocked or cells()[root]~=c or not self:space165(#plan-1)then self.growing[root]=nil;return end
    ctx.mutate(root,nil,current)
    for _,q in ipairs(plan)do local cell=q;self:enqueue(function(env)if not cells()[key(cell)]and(trunk[key(cell)]or ctx.emptyNative(cell,env))then self:put(cell,env)end end)end
    self:enqueue(function()self.growing[root]=nil;dirty();ctx.log('MC70_TREE_GROWN wood='..wood..' height='..h)end)

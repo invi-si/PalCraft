@@ -7,6 +7,22 @@ local function ignoredHitJ()
  return ignoredHitBufferJ
 end
 
+local function turn229(state,goal,now,limit)
+ local last=state.at229
+ local dt=last and now-last or 0
+ state.at229=now
+ if not last or dt<0 or dt>.6 then state.yaw229=goal;state.speed229=0;return goal end
+ dt=math.min(dt,.08)
+ local err=(goal-state.yaw229+180)%360-180
+ local speed=state.speed229
+ if math.abs(err)>165 and speed*err<0 and math.abs(speed)>15 then err=err+(speed>0 and 360 or -360)end
+ local desired=math.max(-limit,math.min(limit,err*6))
+ speed=speed+(desired-speed)*(1-math.exp(-14*dt))
+ local step=speed*dt
+ if step*err>=0 and math.abs(step)>=math.abs(err)then step=err;speed=0 end
+ state.speed229=speed;state.yaw229=state.yaw229+step
+ return state.yaw229
+end
 return function(ctx)
  local V={};local UE,valid=ctx.UE,ctx.valid
  local lag=dofile(ctx.base..'/camera_lagT.lua')
@@ -48,6 +64,9 @@ return function(ctx)
   local target=e.controller.Pawn
   local species=s and s.species
   if riding and not species and valid(target)then species=target:GetCharacterParameterComponent():GetIndividualParameter():GetCharacterID():ToString()end
+  local flight295=(species=='MC_EnderDragon'or species=='MC_Wither')and not(UE.raid31 and UE.raid31.active)
+  
+  if riding and flight295 and not enabled then self:release('F5-third-person',true);return end
   local customGround=species=='MC_Horse'or species=='MC_Camel'or bossById[species]~=nil
   if not riding or(not enabled and not customGround)then self:release(not riding and'dismount'or'F5-third-person',riding);return end
   if not s then
@@ -81,7 +100,15 @@ return function(ctx)
 
    local now=os.clock();local dt=now-(s.lagAtT or now);s.lagAtT=now;s.lagT=s.lagT or{}
    local p=s.nativeTarget:K2_GetActorLocation();local half=s.nativeTarget.CapsuleComponent:GetScaledCapsuleHalfHeight()
-   local heading=s.nativeTarget:K2_GetActorRotation().Yaw;local yaw=math.rad(heading);local seat=s.boss.seat
+   local heading=s.nativeTarget:K2_GetActorRotation().Yaw
+   if flight295 then
+    local dragon=s.species=='MC_EnderDragon'
+    local pivot={X=p.X+math.cos(math.rad(heading))*(dragon and 130 or 0),Y=p.Y+math.sin(math.rad(heading))*(dragon and 130 or 0),Z=p.Z-half+(dragon and 485 or 288)+e.player.BaseEyeHeight+18}
+    _G.MC_OUT_K('K2_SetWorldLocation',s.camera,pivot,false,ignoredHitJ(),true)
+    _G.MC_OUT_K('K2_SetWorldRotation',s.camera,r,false,ignoredHitJ(),true)
+    return
+   end
+   local yaw=math.rad(heading);local seat=s.boss.seat
    s.orbitZ1=s.orbitZ1 or{}
    r=orbit.step(s.orbitZ1,r,heading,now,dt,enabled,s.orbitModeZ1~=mode)
    s.orbitModeZ1=mode
@@ -98,7 +125,7 @@ return function(ctx)
    local modeChanged=s.lagModeT~=mode;s.lagModeT=mode
    local smooth,rotation=lag.step(s.lagT,pivot,r,dt,modeChanged)
 
-   if enabled and s.species=='MC_EnderDragon'then smooth=pivot end
+   if enabled and s.species=='MC_EnderDragon'then smooth.Z=math.min(smooth.Z,pivot.Z) end
    local distance=enabled and 0 or s.boss.distance
    local cy,cp=math.rad(rotation.Yaw),math.rad(rotation.Pitch)
    if distance>0 then

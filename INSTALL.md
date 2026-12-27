@@ -1,26 +1,27 @@
-# Install PalCraft
+# 설치와 제거 · v1.2.0-beta.2
 
-**PalCraft v1.1 audio candidate.** See SA_NOTES.md for measured results and the remaining audio acceptance limitations.
+## 먼저 확인하세요
 
-Use a release whose manifest status is `READY`. Close Palworld before changing installed mod files. Install the compatible [UE4SS Palworld build](https://github.com/Okaetsu/RE-UE4SS/releases/tag/experimental-palworld) and [PalSchema](https://github.com/Okaetsu/PalSchema/releases) first; these dependencies are not included.
+- Windows 싱글 플레이용입니다. Xbox 및 Game Pass 설치 경로와 멀티플레이는 지원 대상으로 안내하지 않습니다.
+- 게임을 종료하고 세이브, 모드 설정, 개인 스킨을 백업합니다. 기존 버전에서 수동 설치로 넘어간다면 기존 제거기를 먼저 실행하세요.
+- [Palworld용 UE4SS](https://github.com/Okaetsu/RE-UE4SS/releases/tag/experimental-palworld), [PalSchema](https://github.com/Okaetsu/PalSchema/releases) 0.6.71 이상을 준비합니다. Workshop 4.0 사용 시 0.6.72 이상이 필요합니다.
+- 본인이 보유한 Minecraft Java 1.21.11 바닐라를 한 번 실행하세요. 리소스 폴더는 보통 `%APPDATA%\.minecraft`입니다. 다른 버전의 jar나 리소스 팩만으로 대체할 수 없습니다.
 
-1. Own and launch Minecraft Java Edition 1.21.11 at least once so the jar and required asset objects are present locally.
-2. Extract the PalCraft release. Run `installer/Install-PalCraft.bat` and select the game folder, Minecraft install and pack choice. The official launcher and CurseForge install locations are searched automatically; a browse fallback is available.
-3. Choose All, HUD & Skins only, or Islands & Animals only. Core is always installed. Optional mounted pak/schema choices are applied by the installer; restart after changing them. The modified Palworld map artwork is excluded from the distributable payload.
-4. The installer extracts your assets, reconstructs texture pixels, font faces and sound payloads, patches the blank cooked paks, verifies template hashes, recomputes pak entry/index hashes, and prepares the local JSON index before enabling the mod. No internet access, Unreal installation, or external packer is needed for this step. Patched paks contain your local Minecraft assets and must not be redistributed.
-5. It copies MinecraftBlocks sidecars into the PalCraft mod root, preserving originals and recovery files. A different populated destination stops cutover. After a successful copy it moves listed legacy loose paks, Minecraft/CustomPalsA1 schema folders and the old enabled marker into `PalCraft-legacy-backup/<timestamp>/`, with a hash manifest and `Restore-Legacy.ps1`. No legacy content is deleted.
-6. Start the game normally. User skins belong in `PalCraft/skins/`. Alex's NPC skin comes from your own jar; Bram and Rina use the included original skins.
+## 설치
 
-The default installed paths are `Mods/NativeMods/UE4SS/Mods/PalCraft/`, `Mods/NativeMods/UE4SS/Mods/PalSchema/mods/PalCraft_*/`, and `Pal/Content/Paks/~mods/PalCraft/`. Lua sidecars stay directly in the PalCraft mod folder. Keep PalSchema installed for worlds that use its registered content.
+[Releases](https://github.com/invi-si/PalCraft/releases/tag/v1.2.0-beta.2) → Assets에서 Installer-and-Overlay.zip을 받으세요. 선택 사항으로 PowerShell의 `Get-FileHash 파일명.zip` 결과를 같은 릴리스의 SHA256SUMS.txt와 비교할 수 있습니다. 둘이 다르면 실행하지 마세요. ZIP 전체를 짧은 경로에 풀고 아래 중 하나만 선택하세요.
 
-If generated data is missing, rerun the installer for the same local Minecraft install. Do not obtain extracted Minecraft/Palworld assets from another person's release archive. A review candidate deliberately refuses installation while data generation or clean paks are incomplete.
+| 원하는 방식 | 실행 파일 | 절차 |
+|---|---|---|
+| 설치기 | Install-PalCraft.bat | Palworld.exe가 있는 폴더와 마인크래프트 폴더를 확인하고 All을 선택합니다. |
+| 직접 덮어쓰기 | Make-Overlay.bat | 대상 게임 폴더를 지정합니다. 생성이 끝나면 표시된 PalCraft-Local-날짜.zip의 **내용물**을 Palworld.exe가 있는 폴더에 합칩니다. |
 
-The cooked patch receipt is `PalCraft/assets/minecraft/_palcraft/cooked-patch-receipt.json`. `complete: false` means some assets remain blank; it does not enable the previous runtime binding path. The command-line `-SkipCookedPatch` option is for diagnosing the blank-assets fallback. Normal installation patches automatically. The diagnostic blank fallback can load, but blank font faces also make menu text unreadable; rerun normal patching before playing. Reinstall from the original release templates when changing Minecraft inputs; the patcher refuses to treat modified paks as pristine templates.
+폴더 전체를 교체하면 다른 모드가 사라질 수 있습니다. 안쪽 파일을 합치고, mods.txt를 직접 관리한다면 PalCraft를 활성화하세요. 개인용 ZIP은 사용 중인 UE4SS 경로 기준으로 생성되며 다른 사람에게 공유할 수 없습니다. 설치·생성 중에는 게임이나 다른 설치기를 동시에 실행하지 마세요.
 
-The first launch after install does a one-time setup (several minutes); later loads take approximately 15-16 seconds on the acceptance machine. Also allow several minutes for initial local texture/font reconstruction during installation. The installer requires a supported local Minecraft install and refuses normal installation without it. Original silhouette icons are included and need no Minecraft pixels. In Islands & Animals only, Alex is near the Plains arrival area.
+## 확인과 제거
 
-The first mod startup converts your local JSON into a versioned table cache under `PalCraft/cache/`; later startups read that cache. Changing the jar or converter invalidates it automatically. The v1.1 installer embeds supported user-owned Ogg streams into360 authored silent SoundWaves. Missing or invalid streams remain silent; see the local cooked-sound-receipt.json. Existing player walking/bow audio routing is unchanged.
+새 월드에 들어가 Tab을 열고 제작법과 아이템 목록을 확인하세요. Esc로 닫은 후 이동이 되는지도 확인하세요. 문제가 생기면 게임을 종료한 뒤 설치 로그의 첫 오류를 확인합니다. 설치 기록을 지우거나 설치 도중 생긴 미완성 폴더를 직접 덮어쓰지 마세요.
 
-To reverse legacy cutover, close the game, disable/uninstall PalCraft's new payload, then run the backup's `Restore-Legacy.ps1 -WhatIf` to review it and run it again without `-WhatIf` to restore. It verifies backup hashes and refuses to overwrite existing legacy destinations. It restores the prior legacy Lua enablement while preserving unrelated mod registrations; copied PalCraft save sidecars remain available.
+게임을 닫고 Uninstall-PalCraft.bat를 실행합니다. 해당 게임 폴더를 확인한 뒤 YES를 입력하세요. 설치된 모드 파일은 게임 폴더의 PalCraft-uninstall-backup으로 이동하며 세이브와 개인 스킨은 유지됩니다. 월드에서 모드 콘텐츠까지 원상복구되는 것은 아니므로 설치 전 백업을 보관하세요. 설치 기록이 없는 경우에는 제거기가 중단됩니다.
 
-Seven large atlas instances retain deterministic BC3; small textures use BGRA8. See RELEASE_v1.1.md for current validation and limits.
+[알려진 제한](RELEASE_NOTES.md) · [오류 제보](https://github.com/invi-si/PalCraft/issues/new?template=bug.yml)

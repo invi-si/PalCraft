@@ -67,13 +67,42 @@ return function(ctx)
   S.boom61=UE.Object(env.player:GetFullName():match('^%S+ (.+)$')..'.CameraBoom');S.boomPlayer61=env.player:GetAddress();return S.boom61
  end
  local offsetNames={'WalkCameraOffset','HipShootCameraOffset','AimCameraOffset','AirCameraOffset','AirHipShootCameraOffset','AirAimCameraOffset','CrouchCameraOffset','CrouchHipShootCameraOffset','CrouchAimCameraOffset','WaterCameraOffset','WaterHipShootCameraOffset','WaterAimCameraOffset','FlyCameraOffset','FlyHipShootCameraOffset','FlyAimCameraOffset'}
+
+ local function anchor228(S,env,fp)
+  local mesh=S.mesh
+  local none=UE.FindOrAddFName('None')
+  if S.absolute228 then mesh:SetAbsolute(false,false,false);S.absolute228=nil end
+  S.camera228=nil
+  if not fp then
+   local parent=mesh:GetAttachParent()
+   if not valid(parent)or parent:GetAddress()~=env.player.Mesh:GetAddress()then
+    if not mesh:K2_AttachToComponent(env.player.Mesh,none,2,2,2,false)then
+     log('MC228_BODY_RESTORE_FAILED')
+     return false
+    end
+   end
+   return true
+  end
+  local camera=env.player.FollowCamera
+  if valid(camera)and mesh:K2_AttachToComponent(camera,none,2,2,2,false)then
+   S.camera228=camera
+   log('MC228_VIEW parent=FollowCamera')
+  else
+
+   mesh:SetAbsolute(true,true,true);S.absolute228=true
+   log('MC228_VIEW parent=absolute')
+  end
+  return true
+ end
+
  function S:firstPersonCamera(env,enable)
   local riding=env.controller:IsRiding()
   if self.mountCamera102.lease and(not riding or(not enable and not self.mountCamera102.lease.customGround))then self.mountCamera102:release(not riding and'dismount'or'F5-third-person',riding)end
   if riding then enable=false end
   local b=boom(env);if not valid(b)then return end
   if enable and not self.fpCamera then
-   self:camera(env,false);local saved={offsets={},target=vec(b.TargetOffset),socket=vec(b.SocketOffset),arm=b.TargetArmLength}
+   self:camera(env,false);local cm=env.controller.PlayerCameraManager
+   local saved={offsets={},target=vec(b.TargetOffset),socket=vec(b.SocketOffset),arm=b.TargetArmLength,pitchMin=cm.ViewPitchMin,pitchMax=cm.ViewPitchMax}
    for _,name in ipairs(offsetNames)do saved.offsets[name]=vec(b:GetPropertyValue(name))end
    local head=env.player.Mesh:GetSocketLocation(UE.FindOrAddFName('Head'));local origin=b:K2_GetComponentLocation()
    for _,name in ipairs(offsetNames)do local v=b:GetPropertyValue(name);v.X=8;v.Y=0;v.Z=head.Z-origin.Z+10;b:SetPropertyValue(name,v)end
@@ -83,8 +112,13 @@ return function(ctx)
    for name,v in pairs(self.fpCamera.offsets)do b:SetPropertyValue(name,v)end
    b.TargetOffset=self.fpCamera.target;b.SocketOffset=self.fpCamera.socket;b:SetCameraLengthScale(UE.FindOrAddFName('MC27FirstPerson'),1)
 
-   b.TargetArmLength=self.fpCamera.arm;b:ResetCameraInterp();self.fpCamera=nil
+   b.TargetArmLength=self.fpCamera.arm;b:ResetCameraInterp()
+   local cm=env.controller.PlayerCameraManager
+   cm.ViewPitchMin=self.fpCamera.pitchMin;cm.ViewPitchMax=self.fpCamera.pitchMax;self.fpCamera=nil
    log('MC27_FIRST_PERSON_CAMERA active=false')
+  end
+  if enable and self.fpCamera then
+   local cm=env.controller.PlayerCameraManager;cm.ViewPitchMin=-89.5;cm.ViewPitchMax=89.5
   end
 
   if enable and self.fpCamera and self.mountCamera102.footRecalibrate and os.clock()>=self.mountCamera102.footRecalibrate then
@@ -95,7 +129,8 @@ return function(ctx)
   end
  end
  function S:perspective(env,enabled)
-   self.requestedFirstPerson=enabled;if self.state then self:maskNative(env);self:firstPersonCamera(env,enabled);self:tick(env)end
+   
+   self.requestedFirstPerson=enabled
  end
  function S:setSkin(env,format,file)
   
@@ -128,9 +163,82 @@ return function(ctx)
   local format=self.choice and self.choice.format or 'wide';local name='SK_MC27'..(format=='slim'and'Slim'or'Wide')..(arms and'Arms'or'Body')
   return '/Game/MinecraftSteve/Task27/'..name..'.'..name
  end
+
+ local function attached226(c,player,weapon)
+  local p=c:GetAttachParent()
+  for _=1,16 do
+   if not valid(p)then return false end
+   local host=p:GetOwner()
+   if valid(host)and (host:GetAddress()==player:GetAddress()or host:GetAddress()==weapon:GetAddress())then return true end
+   p=p:GetAttachParent()
+  end
+  return false
+ end
+ local function missile226(name)
+  local n=name:lower()
+  return n:find('missile',1,true)or n:find('warhead',1,true)or n:find('bullet',1,true)
+   or n:find('ammo',1,true)or n:find('projectile',1,true)or n:find('rocket',1,true)and not n:find('launcher',1,true)
+ end
+ local function scanAmmo226(S,env,weapon,now)
+  local player=env.player
+  local rows=S.viewWeapons
+  for j=#rows,1,-1 do
+   local a=rows[j]
+   if a.ammo226 then
+    local c=attachments108c:source(a)
+    if not c or not valid(a.component)or not attached226(c,player,weapon)then
+     if c then c:SetOwnerNoSee(a.ownerNoSee)end
+     if valid(a.component)then a.component:K2_DestroyComponent(player)end
+     table.remove(rows,j)
+    end
+   end
+  end
+  local reload=player.ShooterComponent:IsReloading()
+  if S.ammoNext226 and S.ammoReload226==reload and now<S.ammoNext226 then return end
+  S.ammoNext226=now+(reload and .10 or .30);S.ammoReload226=reload
+  local children,known={},{}
+  for _,a in ipairs(rows)do
+   if valid(a.source)then known[a.source:GetAddress()]=true end
+   if valid(a.component)then known[a.component:GetAddress()]=true end
+  end
+  player.RootComponent:GetChildrenComponents(true,children)
+  for _,raw in ipairs(children)do
+   local ok,c=pcall(function()return raw:get()end);if not ok then c=raw end
+   if valid(c)and not known[c:GetAddress()]and c:IsA(UE.Object('/Script/Engine.MeshComponent'))then
+    local actor=c:GetOwner()
+    if valid(actor)and actor:GetAddress()~=player:GetAddress()and not actor.bHidden and c:IsVisible()then
+     local static=c:IsA(UE.Object('/Script/Engine.StaticMeshComponent'))
+     local asset226
+     if static then asset226=c.StaticMesh
+     elseif c:IsA(UE.Object('/Script/Engine.SkeletalMeshComponent'))then asset226=c:GetSkeletalMeshAsset()end
+     if valid(asset226)and (missile226(asset226:GetFullName())or missile226(actor:GetClass():GetFName():ToString())or missile226(c:GetFName():ToString()))
+       and attached226(c,player,weapon)then
+      local src,name=attachments108c:resolve(c,nil,false)
+      if src then
+       local identity={Rotation={X=0,Y=0,Z=0,W=1},Translation={X=0,Y=0,Z=0},Scale3D={X=1,Y=1,Z=1}}
+       local copy=player:AddComponentByClass(UE.Object(static and '/Script/Engine.StaticMeshComponent'or '/Script/Engine.SkeletalMeshComponent'),true,identity,false)
+       if valid(copy)then
+        copy:SetCollisionEnabled(0);copy:SetCastShadow(false)
+        if static then copy:SetStaticMesh(asset226)else copy:SetSkeletalMeshAsset(asset226);copy:SetLeaderPoseComponent(src,true,false)end
+        for n=0,src:GetNumMaterials()-1 do copy:SetMaterial(n,src:GetMaterial(n))end
+        if copy:K2_AttachToComponent(S.mesh,UE.FindOrAddFName('None'),2,2,2,false)then
+         rows[#rows+1]={ammo226=true,checked223=true,relative224=true,source=src,sourceName=name,
+          sourceAddress109=src:GetAddress(),concrete109=true,component=copy,ownerNoSee=src.bOwnerNoSee,visible=true}
+         src:SetOwnerNoSee(true)
+         log('MC226_ATTACHED_AMMO '..name:sub(1,170))
+        else copy:K2_DestroyComponent(player)end
+       end
+      end
+     end
+    end
+   end
+  end
+ end
+
  function S:clearViewWeapons(env,touch)
+  self.ammoNext226=nil
   if touch then for _,v in ipairs(self.viewWeapons or{})do
-   local source=attachments108c:source(v);if source then source:SetOwnerNoSee(v.ownerNoSee);source:SetVisibility(v.visible,false);if v.tick~=nil then source.VisibilityBasedAnimTickOption=v.tick end end
+   local source=attachments108c:source(v);if source then source:SetOwnerNoSee(v.ownerNoSee);if not v.ammo226 then source:SetVisibility(v.visible,false)end;if v.tick~=nil then source.VisibilityBasedAnimTickOption=v.tick end end
    if valid(v.component)then if v.component==self.mcViewStatic then v.component:SetVisibility(false,false)else v.component:K2_DestroyComponent(env.player)end end
   end end;self.viewWeapons=nil;self.viewWeaponToken=nil
  end
@@ -143,8 +251,8 @@ return function(ctx)
   local mcHeld=selectedItem:sub(1,3)=='MC_'
   local address=valid(weapon)and weapon:GetAddress()or 0;local riding=env.controller:IsRiding()
   local key=self.attachmentKeyZ3
-  if not key or key.address~=address or key.item~=selectedItem or key.slot~=ctx.phaseA.selected or key.riding~=riding then
-   key={address=address,item=selectedItem,slot=ctx.phaseA.selected,riding=riding,token=tostring(address)..':'..selectedItem..':'..tostring(ctx.phaseA.selected)..':'..tostring(riding)};self.attachmentKeyZ3=key
+  if not key or key.address~=address or key.item~=selectedItem or key.slot~=ctx.phaseA.selected or key.riding~=riding or key.work34~=self.buildWork34 then
+   key={address=address,item=selectedItem,slot=ctx.phaseA.selected,riding=riding,work34=self.buildWork34,token=tostring(address)..':'..selectedItem..':'..tostring(ctx.phaseA.selected)..':'..tostring(riding)..':'..tostring(self.buildWork34)};self.attachmentKeyZ3=key
   end
   local token=key.token;local now=os.clock()
 
@@ -171,7 +279,8 @@ return function(ctx)
      local name=owner:GetClass():GetFName():ToString()
      local socket=c:GetAttachSocketName():ToString():lower()
      local holstered=name:find('BackWeapon',1,true)~=nil or socket:find('back',1,true)~=nil and name:find('Weapon',1,true)~=nil
-     selected=self.firstPerson and(owner:GetAddress()==env.player:GetAddress()or(valid(weapon)and owner:GetAddress()==weapon:GetAddress())or holstered or name:match('^BP_Glider_')~=nil or(valid(held)and c:GetAddress()==held:GetAddress()))or holstered or(mcHeld and valid(weapon)and owner:GetAddress()==weapon:GetAddress())
+     local constructionTool=name=='BP_Prop_Architecture_Hammer_C'or name=='BP_ArchitectureHammer_C'
+     selected=constructionTool or self.firstPerson and(owner:GetAddress()==env.player:GetAddress()or(valid(weapon)and owner:GetAddress()==weapon:GetAddress())or holstered or name:match('^BP_Glider_')~=nil or(valid(held)and c:GetAddress()==held:GetAddress()))or holstered or(mcHeld and valid(weapon)and owner:GetAddress()==weapon:GetAddress())
     end
     if selected and not clone and not known[c:GetAddress()]then
      local source,name,deferred=attachments108c:resolve(c,nil,true)
@@ -182,6 +291,191 @@ return function(ctx)
   end
   local signature=tostring(self.firstPerson)..':'..#self.attachmentMasks;if self.maskSignature63~=signature then self.maskSignature63=signature;log('MC63_NATIVE_ATTACHMENTS_MASKED first_person='..tostring(self.firstPerson)..' count='..#self.attachmentMasks)end
  end
+
+ local function profile225(id,shooter)
+  local n=id:lower()
+  local function has(s)return n:find(s,1,true)~=nil end
+  if has('bowgun')or has('crossbow')then return 'crossbow' end
+  if has('bow')then return 'bow' end
+  if has('launcher')or has('gatling')or has('minigun')or has('flamethrower')then return 'heavy' end
+  if has('handgun')or has('pistol')or has('revolver')or has('grappling')or has('decalgun')or has('yakushimagun')then return 'pistol' end
+  if has('grenade')or has('capturerope')or has('paldoping')then return 'throw' end
+  if has('spear')or has('lance')or has('fishingrod')then return 'pole' end
+  if has('sword')or has('katana')or has('blade')or has('axe')or has('bat')or has('knife')or has('torch')then return 'melee' end
+  if has('shotgun')or has('musket')then return 'long' end
+  if has('rifle')or has('submachine')or has('lasermining')then return 'rifle' end
+  return shooter:IsCurrentWeaponMelee()and 'melee'or 'rifle'
+ end
+ local function rifleCandidate223(S,env,weapon,id)
+  if not S.firstPerson or S.buildWork34 or type(id)~='string'or id==''or id=='None'
+   or id:sub(1,3)=='MC_'or not valid(weapon)or env.controller:IsRiding()
+   or (S.weaponClassZ3 or ''):find('ThrowWeapon_Dummy',1,true)
+   or weapon:GetItemId().StaticId:ToString()~=id then return false end
+  local address=weapon:GetAddress()
+  if S.profileAddress225~=address or S.profileId225~=id then
+   S.profile225=profile225(id,env.player.ShooterComponent)
+   S.profileId225=id;S.profileAddress225=address
+  end
+  return true
+ end
+
+ local function resetRifle223(S)
+  if S.rifleState223 then
+   for _,side in ipairs({'r','l'})do
+    for _,bone in ipairs({'upperarm_','lowerarm_','hand_'})do rigid.previous[bone..side]=nil end
+   end
+   rigid.lastRootYaw=nil
+   S.rifleState223=nil
+  end
+ end
+ local function rifleView223(S,env,eye,rotation,camera,now)
+  local M=motion
+  local function v(x,y,z)return {X=x,Y=y,Z=z}end
+  local function xyz(p)return v(p.X,p.Y,p.Z)end
+  local function quat(q)return {X=q.X,Y=q.Y,Z=q.Z,W=q.W}end
+  local function scaled(p,k)return v(p.X*k,p.Y*k,p.Z*k)end
+  local function dot(a,b)return a.X*b.X+a.Y*b.Y+a.Z*b.Z end
+  local function clamp(x,b)return math.max(-b,math.min(b,x))end
+  local function basis(yaw,pitch)
+   return M.mul(M.axis(0,0,1,yaw),M.axis(0,1,0,-pitch))
+  end
+  local native=env.player.Mesh
+  local function socket(n)return xyz(native:GetSocketLocation(rigid.fnames[n]))end
+  local rh,lh=socket('hand_r'),socket('hand_l')
+  local profile=S.profile225
+  local free=profile=='melee'or profile=='pole'or profile=='throw'
+  local bow225=profile=='bow'
+  local pivot=bow225 and lh or rh
+  local src
+  for _,a in ipairs(S.viewWeapons)do
+   if valid(a.source)and valid(a.component)then
+    src=src or a.source
+    if not a.checked223 then
+     local name=UE.FindOrAddFName('Muzzle')
+     if a.source:DoesSocketExist(name)then a.muzzle223=name end
+     a.checked223=true
+    end
+    if a.muzzle223 then src=a.source;break end
+   end
+  end
+  if not src then return false end
+  local state=S.rifleState223
+  if not state or state.token~=S.viewWeaponToken then
+   state={token=S.viewWeaponToken,at=now,aim=0}
+   S.rifleState223=state
+   log('MC225_NATIVE_VIEW profile='..profile..' item='..S.profileId225..' parts='..#S.viewWeapons)
+  end
+  local dt=math.min(.1,math.max(0,now-state.at));state.at=now
+  local reload=not free and env.player.ShooterComponent:IsReloading()
+  local aim=not reload and rigid.snapshot and rigid.snapshot.keys.use
+  state.aim=state.aim+((aim and 1 or 0)-state.aim)*(1-math.exp(-16*dt))
+  local ads=state.aim
+  local cam=basis(math.rad(rotation.Yaw),math.rad(rotation.Pitch))
+  local body=basis(math.rad(env.player:K2_GetActorRotation().Yaw),0)
+  local invBody=M.inv(body)
+  local localHand=M.rotate(invBody,M.sub(pivot,xyz(env.player:K2_GetActorLocation())))
+  local dir=M.sub(lh,rh)
+  if profile=='pistol'or free then dir=M.rotate(body,v(1,0,0))end
+  for _,a in ipairs(S.viewWeapons)do
+   if a.muzzle223 and valid(a.source)then
+    local muzzle=a.source:GetSocketTransform(a.muzzle223,0)
+    local axis=M.rotate(quat(muzzle.Rotation),v(1,0,0))
+    local ray=M.sub(xyz(muzzle.Translation),pivot)
+    if dot(ray,ray)>100 then
+     dir=dot(axis,ray)>.91*math.sqrt(dot(ray,ray))and axis or ray
+    end
+    break
+   end
+  end
+  dir=M.rotate(invBody,dir)
+  local baseline=basis(math.atan(dir.Y,dir.X),math.atan(dir.Z,math.sqrt(dir.X^2+dir.Y^2)))
+
+  local moving=rigid.snapshot and (rigid.snapshot.speed or 0)>10
+  local follow=1-math.exp(-(moving and 28 or 12)*dt)
+
+  if free or bow225 then baseline=basis(0,0)end
+  if not state.base then state.base=baseline;state.hand=localHand
+  elseif not reload then
+   state.base=M.blend(state.base,baseline,follow)
+   local handFollow=free and (1-math.exp(-3*dt))or follow
+   state.hand=M.add(state.hand,scaled(M.sub(localHand,state.hand),handFollow))
+  end
+  local delta=M.rotate(M.inv(state.base),M.sub(localHand,state.hand))
+  local relative=M.mul(basis(-.15+.085*ads,.08-.055*ads),M.mul(M.inv(state.base),invBody))
+  local f=math.tan(math.rad(math.max(55,math.min(115,camera:GetFOVAngle())))*.5)
+  
+  local sway=not reload and moving and .20 or .66
+  local limit=not reload and moving and 1.4 or 9
+  local anchor=v(math.max(36,math.min(54,44/f))+clamp(delta.X*.66,7),
+   17-8*ads+clamp(delta.Y*sway,limit),-14+1.5*ads+clamp(delta.Z*sway,limit))
+  local scale=.76
+  if profile=='heavy'then
+   scale=.62;anchor.X=anchor.X+6;anchor.Y=anchor.Y+4;anchor.Z=anchor.Z-3
+  elseif profile=='pistol'then
+   scale=.88;anchor.X=anchor.X-3;anchor.Y=anchor.Y-1;anchor.Z=anchor.Z+1
+  elseif profile=='long'then
+   scale=.71;anchor.X=anchor.X+2
+  elseif profile=='crossbow'then
+   scale=.70;anchor.Z=anchor.Z-2
+  elseif bow225 then
+   scale=.66;anchor.X=anchor.X+10;anchor.Y=-15+6*ads+clamp(delta.Y*sway,limit)
+   relative=M.mul(basis(.08*(1-ads),0),invBody)
+  elseif free then
+   scale=profile=='pole'and .58 or .70
+   relative=invBody
+   anchor=v(40+clamp(delta.X*.68,14),19+clamp(delta.Y*.68,31),-14+clamp(delta.Z*.68,26))
+  end
+  local function project(p)return M.add(anchor,scaled(M.rotate(relative,M.sub(p,pivot)),scale))end
+  local function world(p)return M.add(eye,M.rotate(cam,p))end
+  local unit=v(1,1,1)
+  if S.camera228 then
+   _G.MC_OUT_K('K2_SetRelativeTransform',S.mesh,{Rotation={X=0,Y=0,Z=0,W=1},Translation=v(0,0,0),Scale3D=unit},false,ignoredHitJ(),true)
+  else
+   _G.MC_OUT_K('K2_SetWorldTransform',S.mesh,{Rotation=cam,Translation=xyz(eye),Scale3D=unit},false,ignoredHitJ(),true)
+  end
+  local function arm(side,target,near)
+   local wrist='hand_'..side
+   local direction=M.sub(target,near)
+   local q=M.mul(M.inv(M.down(direction)),rigid.armDown[side])
+   for _,name in ipairs({'upperarm_'..side,'lowerarm_'..side,wrist})do
+    local rest=rigid.rest[name]
+    local offset=M.rotate(q,M.sub(rest.Translation,rigid.rest[wrist].Translation))
+    S.mesh:SetBoneTransformByName(rigid.fnames[name],{
+     Rotation=M.mul(q,rest.Rotation),Translation=M.add(target,scaled(offset,.65)),Scale3D=v(.65,.65,.65)},1)
+   end
+  end
+  arm('r',project(rh),v(3,33,-33))
+  arm('l',project(lh),v(20,-29,-61))
+  S.viewGrip=world(project(rh))
+  for _,a in ipairs(S.viewWeapons)do
+   if valid(a.source)and valid(a.component)then
+    local t=a.source:K2_GetComponentToWorld()
+    local frame={Rotation=M.mul(relative,quat(t.Rotation)),Translation=project(xyz(t.Translation)),Scale3D=scaled(t.Scale3D,scale)}
+    if a.relative224==nil then
+     local parent=a.component:GetAttachParent()
+     a.relative224=valid(parent)and parent:GetAddress()==S.mesh:GetAddress()
+    end
+    if a.relative224 then
+     _G.MC_OUT_K('K2_SetRelativeTransform',a.component,frame,false,ignoredHitJ(),true)
+    else
+     frame.Translation=world(frame.Translation);frame.Rotation=M.mul(cam,frame.Rotation)
+     _G.MC_OUT_K('K2_SetWorldTransform',a.component,frame,false,ignoredHitJ(),true)
+    end
+    local show=true
+    if a.ammo226 then
+     local host=a.source:GetOwner()
+     show=valid(host)and not host.bHidden and a.source:IsVisible()
+    end
+    if a.component:IsVisible()~=show then a.component:SetVisibility(show,false)end
+   end
+  end
+  if reload~=state.reload then
+   state.reload=reload
+   log('MC223_RIFLE reload='..tostring(reload)..' muzzle='..tostring(S.viewWeapons[1].muzzle223~=nil))
+  end
+  return true
+ end
+
  function S:updateViewWeapons(env,weapon)
   local selected=ctx.items:hotbar(env,ctx.phaseA.selected);local def=foodItems[selected.id];local food=def and def.category=='consumable'and def.hunger and selected.count>0
   local bow=valid(weapon)and weapon:GetClass():GetFName():ToString():lower():find('bow',1,true)~=nil
@@ -193,10 +487,10 @@ return function(ctx)
   local up={X=-math.cos(yaw)*math.sin(pitch),Y=-math.sin(yaw)*math.sin(pitch),Z=math.cos(pitch)}
   local handStatus=ctx.phaseC:handStatus()
   local hand66=ctx.phaseC:handVisual()
-  self.itemOnly66=false
+  self.itemOnly66=false;self.handDraw226=false
   if food and valid(self.foodCard)then hand66=self.foodCard;handStatus={id=selected.id,category='food'}end
   local empty66=not valid(hand66)and not food and(not selected.id or selected.id==''or not valid(weapon))
-  if(valid(hand66)or(self.firstPerson and empty66))and held66:update(self,env,hand66,handStatus,rigid,rotation,eye)then return end
+  if not self.rifle223 and (valid(hand66)or(self.firstPerson and empty66))and held66:update(self,env,hand66,handStatus,rigid,rotation,eye)then return end
   local held=ctx.phaseC:handVisual();local melee=not food and handStatus.category and handStatus.category~='bow'
   local empty=not food and not valid(held)and not valid(weapon)
   local now=os.clock();local pressed=melee and env.controller:IsInputKeyDown({KeyName=UE.FindOrAddFName('LeftMouseButton')})
@@ -204,7 +498,7 @@ return function(ctx)
   local swing=self.swingAt and math.max(0,math.min(1,(now-self.swingAt)/.45))or 1
   local wave=swing<1 and math.sin(swing*math.pi)or 0
   self.viewSwing=wave
-  if self.firstPerson then
+  if self.firstPerson and not self.rifle223 then
    local size=empty and .4 or .3
    self.mesh:SetWorldScale3D({X=size,Y=size,Z=size});_G.MC_OUT_K('K2_SetWorldLocation',self.mesh,origin,false,ignoredHitJ(),true)
    local hand=self.mesh:GetSocketLocation(UE.FindOrAddFName('hand_r'))
@@ -214,12 +508,17 @@ return function(ctx)
    _G.MC_OUT_K('K2_SetWorldLocation',self.mesh,{X=origin.X+grip.X-hand.X,Y=origin.Y+grip.Y-hand.Y,Z=origin.Z+grip.Z-hand.Z},false,ignoredHitJ(),true)
   end
   local held=ctx.phaseC:handVisual();local token=valid(held)and(tostring(held:GetAddress())..':'..tostring(handStatus.id))or(valid(weapon)and weapon:GetAddress()or 0)
+  if self.rifle223 then
+   held=nil;held66.token=nil
+   token='rifle223:'..self.profileId225..':'..tostring(weapon:GetAddress())
+   if self.retry223 and now>=self.retry223 then self.viewWeaponToken=nil;self.retry223=nil end
+  else self.retry223=nil end
   if token~=self.viewWeaponToken then
    self:clearViewWeapons(env,true);self.viewWeaponToken=token;self.viewWeapons={};local sources={}
    if valid(held)then sources={held}
    elseif valid(weapon)and weapon:GetItemId().StaticId:ToString()==selected.id then for _,v in ipairs(weapon:K2_GetComponentsByClass(UE.Object('/Script/Engine.MeshComponent')))do local ok,c=pcall(function()return v:get()end);c=ok and c or v;if valid(c)then
     local visible=c:IsVisible();for _,mask in ipairs(self.attachmentMasks or{})do if valid(mask.source)and mask.source:GetAddress()==c:GetAddress()then visible=mask.visible;break end end
-    if visible then sources[#sources+1]=c end
+    if visible or self.rifle223 and c:IsA(UE.Object('/Script/Engine.SkeletalMeshComponent'))and c:DoesSocketExist(UE.FindOrAddFName('Muzzle'))then sources[#sources+1]=c end
    end end end
    local identity={Rotation={X=0,Y=0,Z=0,W=1},Translation={X=0,Y=0,Z=0},Scale3D={X=1,Y=1,Z=1}}
    for _,src in ipairs(sources)do local component
@@ -232,7 +531,15 @@ return function(ctx)
     end
     if valid(component)then
      for i=0,src:GetNumMaterials()-1 do component:SetMaterial(i,src:GetMaterial(i))end
-     component:SetCollisionEnabled(0);component:SetOnlyOwnerSee(self.firstPerson);component:SetCastShadow(false)
+     component:SetCollisionEnabled(0);component:SetOnlyOwnerSee(self.firstPerson and not self.rifle223);component:SetCastShadow(false)
+     if self.firstPerson and src~=held then
+
+      component.bUseAttachParentBound=false
+      component:SetBoundsScale(3);component:SetCullDistance(0)
+      local attached=component:K2_AttachToComponent(self.mesh,UE.FindOrAddFName('None'),1,1,1,false)
+      if not attached then log('MC224_VIEW attachment unavailable; world fallback')end
+      if self.rifle223 then component:SetOwnerNoSee(false);component:SetHiddenInGame(false,false)end
+     end
      local tick;if src:IsA(UE.Object('/Script/Engine.SkeletalMeshComponent'))then tick=src.VisibilityBasedAnimTickOption;src.VisibilityBasedAnimTickOption=0 end
      local socket='weapon_r';local parent=src
      for _=1,8 do
@@ -247,10 +554,20 @@ return function(ctx)
    end
    log('MC27_VIEW_WEAPON_READY count='..#self.viewWeapons..' native_gameplay_unchanged=true')
   end
+  if self.rifle223 then
+   if self.profile225=='heavy'and self.profileId225:lower():find('launcher',1,true)and #self.viewWeapons>0 then
+    local pass,err=pcall(scanAmmo226,self,env,weapon,now)
+    if not pass and not self.ammoError226 then self.ammoError226=true;log('MC226_AMMO_ERROR '..tostring(err):sub(1,160))end
+   end
+   local ok,shown=pcall(rifleView223,self,env,eye,rotation,camera,now)
+   if ok and shown then self.rifleDraw223=true;self.retry223=nil;return end
+   if not ok and not self.warn223 then self.warn223=true;log('MC223_RIFLE_ERROR '..tostring(shown):sub(1,190))end
+   if ok and not self.retry223 then self.retry223=now+.25 end
+  end
   for _,v in ipairs(self.viewWeapons or{})do if valid(v.source)and valid(v.component)then
-   v.source:SetVisibility(false,false)
-   v.component:SetVisibility(not food,false)
-   local target=self.mesh:GetSocketLocation(UE.FindOrAddFName(v.handBone));local source=env.player.Mesh:GetSocketLocation(UE.FindOrAddFName(v.gripSocket))
+   if not v.ammo226 then v.source:SetVisibility(false,false)end
+   v.component:SetVisibility(not food and not v.ammo226,false)
+   local target=self.mesh:GetSocketLocation(UE.FindOrAddFName(v.handBone or 'hand_r'));local source=env.player.Mesh:GetSocketLocation(UE.FindOrAddFName(v.gripSocket or 'weapon_r'))
    local p=v.source:K2_GetComponentLocation();local location={X=p.X+target.X-source.X,Y=p.Y+target.Y-source.Y,Z=p.Z+target.Z-source.Z}
    local r=v.source:K2_GetComponentRotation();local size=.75
    if self.firstPerson and melee then
@@ -302,7 +619,9 @@ return function(ctx)
    if self.state.pauseAnims~=nil then env.player.Mesh.bPauseAnims=self.state.pauseAnims end
    for _,p in ipairs(parts(env))do if valid(p)then local name=p:GetFullName();local v=self.state.visibility[name];if v~=nil then p:SetVisibility(v,false)end;local own=self.state.ownerNoSee65c and self.state.ownerNoSee65c[name];if own~=nil then p:SetOwnerNoSee(own)end end end
   end
-  held66.token=nil;held66.view=nil;held66.at=nil
+  self.camera228=nil;self.absolute228=nil
+  self.rifleState223=nil;self.retry223=nil;self.rifle223=nil;self.rifleDraw223=nil
+  held66:clearShield(touch);held66.token=nil;held66.view=nil;held66.at=nil
   self:attachmentVisibility(nil,false);self:clearViewWeapons(nil,false);self.mcViewStatic=nil;self.foodCard=nil;self.foodId=nil;self.mesh=nil;self.state=nil;self.cameraSaved=nil;self.fpCamera=nil;self.pose=nil;self.texture=nil;self.firstPerson=false;self.pendingTexture=nil;self.swingAt=nil;self.viewSwing=nil;self.viewGrip=nil;self.hideLeft=nil
  end
  function S:updateFood(env)
@@ -371,6 +690,18 @@ return function(ctx)
     if p:IsVisible()then p:SetVisibility(false,false)end
    end end
   end
+ function S:construction34(env)
+  if self.build34Failed or os.clock()<(self.build34At or 0)then return end
+  self.build34At=os.clock()+.1
+  local ok,working=pcall(function()
+   local ac=env.player:GetActionComponent();local action=valid(ac)and ac:GetCurrentAction()
+   return valid(action)and action:GetClass():GetFName():ToString()=='BP_ActionArchitecture_Player_C'
+  end)
+  if not ok then self.build34Failed=true;log('MC34_BUILD_VISUAL unavailable='..tostring(working));return end
+  if self.buildWork34~=working then
+   self.buildWork34=working;log('MC34_BUILD_VISUAL cosmetic_only=true active='..tostring(working))
+  end
+ end
   function S:tick(env)
   if T.test54 and T.test54.steveservice==false then return end
   if not self.enabled then if self.state then self:clear(env,true)end;return end
@@ -393,7 +724,7 @@ return function(ctx)
    self.talkDrawsR=nil;self.talkHiddenR=nil;log('MCR_DIALOGUE_STEVE hidden=false restored=true')
   end
 
-   self:maskNative(env)
+   self:maskNative(env);self:construction34(env)
   local shooter=env.player.ShooterComponent;local weapon=shooter:GetHasWeapon()
   local weaponAddress=valid(weapon)and weapon:GetAddress()or 0;local nowZ3=os.clock()
   if self.weaponAddressZ3~=weaponAddress or nowZ3>=(self.weaponCheckZ3 or 0)then
@@ -407,17 +738,48 @@ return function(ctx)
   local camera=env.controller.PlayerCameraManager:GetCameraLocation();local head=env.player.Mesh:GetSocketLocation(UE.FindOrAddFName('Head'))
   local close=(camera.X-head.X)^2+(camera.Y-head.Y)^2<55^2 and math.abs(camera.Z-head.Z)<70
   local fp=self.requestedFirstPerson or close
+  
+  if fp then self.lastClose222=nowZ3
+  elseif self.firstPerson and self.lastClose222 and nowZ3-self.lastClose222<.10 then fp=true end
   if self.firstPerson~=fp then
+   log('MC222_SWAP begin fp='..tostring(fp))
+   local nextMesh222=asset(self:meshPath(fp))
    self:clearViewWeapons(env,true)
+   log('MC222_SWAP attachments cleared')
+   if not anchor228(self,env,fp)then return end
      _G.MC_OUT_K('K2_SetRelativeTransform',self.mesh,{Rotation={X=0,Y=0,Z=0,W=1},Translation={X=0,Y=0,Z=0},Scale3D={X=1,Y=1,Z=1}},false,ignoredHitJ(),true)
-   self.mesh:SetSkinnedAssetAndUpdate(asset(self:meshPath(fp)),true);if self.texture then skin.apply(self.mesh,self.texture,asset,self.titleMask71)end
+   self.mesh:SetSkinnedAssetAndUpdate(nextMesh222,true)
+   
+   if fp then
+    self.armFlags226={owner=self.mesh.bOwnerNoSee,only=self.mesh.bOnlyOwnerSee,parent=self.mesh.bUseAttachParentBound}
+    self.mesh.bUseAttachParentBound=false
+    self.mesh:SetBoundsScale(5)
+    self.mesh:SetOwnerNoSee(false);self.mesh:SetOnlyOwnerSee(false);self.mesh:SetHiddenInGame(false,false)
+    self.mesh:UnHideBoneByName(UE.FindOrAddFName('upperarm_r'))
+   elseif self.armFlags226 then
+    self.mesh:SetBoundsScale(1);self.mesh.bUseAttachParentBound=self.armFlags226.parent
+    self.mesh:SetOwnerNoSee(self.armFlags226.owner);self.mesh:SetOnlyOwnerSee(self.armFlags226.only)
+    self.armFlags226=nil
+   end
+   log('MC222_SWAP mesh ready')
+   self.hideLeft=nil
+   if self.texture then skin.apply(self.mesh,self.texture,asset,self.titleMask71)end
    self.firstPerson=fp;self.swingAt=nil;log('MC27_STEVE_VIEW first_person='..tostring(fp)..' arms_only='..tostring(fp))
   end
+  if fp and self.camera228 and (not valid(self.camera228)or not valid(env.player.FollowCamera)or
+    self.camera228:GetAddress()~=env.player.FollowCamera:GetAddress())then anchor228(self,env,true)end
+  local rifleId223=self.firstPerson and ctx.items:hotbar(env,ctx.phaseA.selected).id
+  self.rifle223=rifleCandidate223(self,env,weapon,rifleId223)
+  if not self.rifle223 then resetRifle223(self)end
+  self.rifleDraw223=false
   rigid:tick(env,self,weapon)
   self.elytra104:tick(env,self)
   local bow=self.weaponClassZ3:lower():find('bow',1,true)~=nil
   local selected=ctx.items:hotbar(env,ctx.phaseA.selected);local selectedDef=foodItems[selected.id];local food=selectedDef and selectedDef.category=='consumable'and selectedDef.hunger
-  local hideLeft=self.firstPerson and(food or not bow or held66:supports(selected.id))
+  local hideLeft=self.firstPerson and not self.rifle223 and not(UE.shield31 and UE.shield31.uid)and(food or not bow or held66:supports(selected.id))
+  if self.rifle223 then
+   hideLeft=self.profile225=='melee'or self.profile225=='throw'
+  end
   if hideLeft~=self.hideLeft then
    if hideLeft then self.mesh:HideBoneByName(UE.FindOrAddFName('upperarm_l'),0)else self.mesh:UnHideBoneByName(UE.FindOrAddFName('upperarm_l'))end
    self.hideLeft=hideLeft
@@ -425,11 +787,16 @@ return function(ctx)
   self:updateFood(env)
   self:updateViewWeapons(env,weapon)
 
-  self.itemOnly66=self.firstPerson and selected.id~=nil and selected.id~=''and(selected.count or 0)>0
+  self.itemOnly66=self.firstPerson and not self.rifleDraw223 and not self.handDraw226 and selected.id~=nil and selected.id~=''and(selected.count or 0)>0
   self:hideFirstPersonAttachments(env,weapon,selected)
   ctx.phaseC:hideUnusedHand()
   self.itemFrame=T.frameCounter;self.itemId=selected.id
+  if self.firstPerson and (self.rifleDraw223 or self.handDraw226)then
+   if self.mesh.bOwnerNoSee then self.mesh:SetOwnerNoSee(false)end
+   if self.mesh.bHiddenInGame then self.mesh:SetHiddenInGame(false,false)end
+  end
   local draw=not self.itemOnly66;if self.mesh:IsVisible()~=draw then self.mesh:SetVisibility(draw,false)end
+  held66:shield(self,env,rigid)
  end
  function S:start(env)
   if self.handle then T.cancel(self.handle)end
@@ -442,6 +809,7 @@ return function(ctx)
  T.onEpoch('steve',function(value,reason)
   S.assetCacheZ3=nil;S.attachmentKeyZ3=nil;S.weaponAddressZ3=nil;S.weaponCheckZ3=nil;S.weaponClassZ3=nil
   S.nativeTalkR=nil;S.talkDrawsR=nil;S.talkHiddenR=nil
+  S.buildWork34=nil;S.build34At=nil;S.build34Failed=nil
   S.boom61=nil;S.boomPlayer61=nil
   if reason=='world-entry'and S.earlyState and S.state then S.state.epoch=value;S.earlyState=nil
   else S:clear(nil,false)end;S.handle=nil

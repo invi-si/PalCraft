@@ -9,10 +9,6 @@ function H:call(kind,detail,fn,...)
 end
 function H:install(UE,T)
  self.timers=T
- for _,name in ipairs({'LoadAsset','StaticLoadObject','StaticFindObject','FindObject','FindFirstOf','FindAllOf'})do
-  local fn=_G[name]
-  if type(fn)=='function'then _G[name]=function(...)local detail=self.active and tostring(select(1,...))or'';return self:call(name,detail,fn,...)end end
- end
  function UE.Native109(object,method,...)
   if not H.active then return object[method](object,...)end
   return H:call(method,method,object[method],object,...)
@@ -23,9 +19,27 @@ function H:install(UE,T)
   return H:call('GetAsset',detail,object.GetAsset,object,data)
  end
 end
+local function detach(h)
+ for name,entry in pairs(h.wrapped187 or {})do
+  if _G[name]==entry.wrapper then _G[name]=entry.original end
+ end
+ h.wrapped187=nil
+ if h.budget187 and h.timers.budgetProfile==h.budget187 then h.saved187=h.timers.endBudgetProfile()end
+ h.budget187=nil;h.active=false;h.current=nil;h.sample=nil
+end
 function H:start(sample)
- assert(not self.active);self.rows={};self.events={};self.sample=sample;self.startAt=os.clock();self.active=true
+ assert(not self.active and not self.timers.budgetProfile);self.rows={};self.events={};self.sample=sample;self.startAt=os.clock();self.active=true
  self.timers.beginBudgetProfile()
+ self.saved187=nil;self.budget187=self.timers.budgetProfile;self.wrapped187={}
+ for _,name in ipairs({'LoadAsset','StaticLoadObject','StaticFindObject','FindObject','FindFirstOf','FindAllOf'})do
+  local fn=_G[name]
+  if type(fn)=='function'then
+   local function wrapper(...)
+    return self:call(name,tostring((...)),fn,...)
+   end
+   self.wrapped187[name]={wrapper=wrapper,original=fn};_G[name]=wrapper
+  end
+ end
  self.timers.budgetProfile.onRecord=function(owner,ms,frame)
   local row=self.current;if row then row.owners[#row.owners+1]={owner,ms}end
  end
@@ -41,10 +55,10 @@ function H:endFrame()
  row.luaMs=(os.clock()-row.at)*1000;row.heapEndKB=collectgarbage('count');row.lastEvent=#self.events
  local gc=self.timers.gcBudget;row.gcMs=gc and gc.lastMs or 0;row.gcCycles=gc and gc.cycles or 0
  self.rows[#self.rows+1]=row;self.current=nil;self.owner='outside-master'
- if #self.rows>=3600 then self.active=false end
+ if #self.rows>=3600 then detach(self)end
 end
 function H:finish()
- self.active=false;self.current=nil
- return{rows=self.rows,events=self.events,seconds=os.clock()-self.startAt,budget=self.timers.endBudgetProfile(),gc=self.timers.gcBudget:status(),alignment='calibrate reflected world delta pipeline delay against master start intervals; native CPU/GPU/streaming not individually timed'}
+ if self.active then detach(self)end
+ return{rows=self.rows,events=self.events,seconds=os.clock()-self.startAt,budget=self.saved187 or{},gc=self.timers.gcBudget:status(),alignment='calibrate reflected world delta pipeline delay against master start intervals; native CPU/GPU/streaming not individually timed'}
 end
 return H

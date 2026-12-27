@@ -17,10 +17,10 @@
     "Organization": "None",
     "Weapon": "None",
     "WeaponEquip": false,
-    "Hp": 75,
-    "MeleeAttack": 95,
-    "ShotAttack": 75,
-    "Defense": 85,
+    "Hp": 80,
+    "MeleeAttack": 110,
+    "ShotAttack": 125,
+    "Defense": 80,
     "Support": 100,
     "CraftSpeed": 100,
     "Friendship_HP": 5.5,
@@ -95,11 +95,11 @@
     "PassiveSkill4": "None",
     "FirstDefeatRewardItemID": "None",
     "IsUncapturable": false,
-    "BlueprintAssetPath": "/Game/CustomPalsA1/BP_IvoryRattle.BP_IvoryRattle_C",
+    "BlueprintAssetPath": "/Game/Fleet292/BP_IvoryRattle.BP_IvoryRattle_C",
     "IconAssetPath": "/Game/CustomPalsA1/T_IvoryRattleIcon.T_IvoryRattleIcon",
     "AbilitiesByLevel": [
       {
-        "WazaID": "EPalWazaID::Unique_PinkCat_CatPunch",
+        "WazaID": "EPalWazaID::Unique_CP_IvoryRattle_Pounce",
         "Level": 1
       }
     ],

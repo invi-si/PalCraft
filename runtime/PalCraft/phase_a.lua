@@ -6,6 +6,7 @@ return function(ctx)
     local registry=ctx.registry
     local gearBalance=dofile(ctx.base..'/gear_balance.lua')
     local nativeIcons=dofile(ctx.base..'/native_icons.lua')
+    local nativeG=dofile(ctx.base..'/native_widgetG.lua')(UE,valid)
     local lowerIcons={};for name,path in pairs(nativeIcons)do lowerIcons[name:lower()]=path end
     setmetatable(nativeIcons,{__index=function(_,name)return lowerIcons[name:lower()]end})
     local P={selected=5,blocks={1,2,3,4,5},visible=true,hooks={}}
@@ -17,7 +18,7 @@ return function(ctx)
         return entry and widget(node)and node:GetClass():GetAddress()==entry.class and node:GetFName():ToString()==entry.name
     end
     function P:hideNativeNode(node)
-        if not widget(node)then return end;local entry=hidden[node:GetAddress()]
+        if not widget(node)or nativeG:preserveUI(node)then return end;local entry=hidden[node:GetAddress()]
         if currentHidden(entry,node)then if node:GetRenderOpacity()~=0 then node:SetRenderOpacity(0)end
         elseif selfHide then selfHide(node)end
     end
@@ -90,7 +91,7 @@ return function(ctx)
         end
         P.nativeDiscovered=true
         local function collapse(node)
-            if not widget(node) then return end
+            if not widget(node)or nativeG:preserveUI(node)then return end
             local class=node:GetClass():GetFullName():lower()
             if class:find('inputlistener',1,true)or class:find('menuesc',1,true)then return end
             local id=node:GetAddress()
@@ -102,13 +103,13 @@ return function(ctx)
             local name=w:GetClass():GetFullName()
             local className=name:lower()
             if className:find('weight',1,true)or(className:find('ingame',1,true)and(className:find('badstatus',1,true)or className:find('debuff',1,true)or className:find('abnormal',1,true)))then collapse(w);log('MC22_NATIVE_HUD_HIDE '..name)end
-            if name:find('WBP_Ingame_Compass_C',1,true) or name:find('WBP_Ingame_PlayerStamina_Circle_C',1,true)
+            if name:find('WBP_Ingame_PlayerStamina_Circle_C',1,true)
                 or name:find('WBP_PLLvExp_C',1,true) or name:find('WBP_Ingame_WeaponChange_C',1,true)
                 or name:find('WBP_Ingame_PalHPGauge_C',1,true)
                 or name:find('WBP_Ingame_Thermometer_C',1,true)or name:find('WBP_Ingame_TimeZone_C',1,true)
                 or name:find('WBP_Ingame_WeaponChangeList_C',1,true)or name:find('WBP_IngameStatusPoint_C',1,true)then collapse(w);log('MC22_NATIVE_HUD_HIDE '..name)end
-            if ctx.config.task20_ui and(name:find('WBP_PalLogWidget_C',1,true)or name:find('WBP_NoticeLog_C',1,true)or name:find('WBP_QuestAndBaseCampInfoCanvas_C',1,true)or name:find('WBP_Ingame_QuestBoard_C',1,true))then collapse(w)end
-            if name:find('WBP_PlayerUI_C',1,true)then collapse(ctx.uiWidgets(w).CanvasPanelConstructionMenu)end
+            if ctx.config.task20_ui and(name:find('WBP_PalLogWidget_C',1,true)or name:find('WBP_NoticeLog_C',1,true))then collapse(w)end
+
             if name:find('WBP_Ingame_PlayerGauge_Separated_C',1,true) then
                 local children=ctx.uiWidgets(w)
                 for _,n in ipairs({'Canvas_HP','Canvas_Shield','Canvas_WeaponInfo','Canvas_Weapon_Disabled','WBP_IngameHungerGauge'}) do collapse(children[n]) end
@@ -163,7 +164,8 @@ return function(ctx)
         local counts={}
         for i=onlySlotVF or 1,onlySlotVF or 9 do
             if self.items then
-                local entry=self.items:hotbar(env,i);local present=entry.id and entry.count>0;local data=present and self.items:data(entry.id);local stack=present and entry.count>1 and not(valid(data)and data.TypeA==1);text(nodes['Count'..i],stack and entry.count or '');counts[#counts+1]=tostring(entry.count)
+                local visualSlot=self.raid72Permutation and self.raid72Permutation[i] or i
+                local entry=self.items:hotbar(env,visualSlot);local present=entry.id and entry.count>0;local data=present and self.items:data(entry.id);local stack=present and entry.count>1 and not(valid(data)and data.TypeA==1);text(nodes['Count'..i],stack and entry.count or '');counts[#counts+1]=tostring(entry.count)
                 local token=present and entry.id or false;self.hotbarVisual=self.hotbarVisual or{}
                 if self.hotbarVisual[i]~=token then
                     local texture=present and self.items:icon(entry.id);nodes['Icon'..i]:SetVisibility(valid(texture)and 3 or 1)
@@ -191,7 +193,7 @@ return function(ctx)
         if self.items and not self.profileBaseline then
 
             local w=env.player.ShooterComponent:GetHasWeapon();local e=self.items:hotbar(env,self.selected)
-            if valid(w)and e.id==w:GetItemId().StaticId:ToString()and w:GetMagazineSize()>0 then text(nodes['Count'..self.selected],w:GetRemainBulletCount())end
+            if not self.raid72Permutation and valid(w)and e.id==w:GetItemId().StaticId:ToString()and w:GetMagazineSize()>0 then text(nodes['Count'..self.selected],w:GetRemainBulletCount())end
             return
         end
         local weapons={}
@@ -229,7 +231,14 @@ return function(ctx)
         local env=ctx.active();if not ctx.gameplayInput(env)then return end;self:cancelMining('slot-change',true)
         changing=true
         if self.items then
-            local mode,block=self.items:select(env,i);ctx.setBlockMode(mode);if block then ctx.setType(block)end
+            local ok,mode,block,accepted=pcall(self.items.select,self.items,env,i)
+            if not ok or accepted==false then
+                changing=false
+                self.items.dirty=true;self.items.view=nil
+                if not ok then log('PC140_SELECT_ABORT '..tostring(mode):sub(1,150))end
+                return false
+            end
+            ctx.setBlockMode(mode);if block then ctx.setType(block)end
         elseif i<=4 then
             env.player.LoadoutSelectorComponent:SetWeaponLoadoutIndex(i-1)
             env.player.LoadoutSelectorComponent:TryEquipNowSelectedWeapon()
@@ -284,6 +293,90 @@ return function(ctx)
         for _,n in ipairs(self.cooldownNodes66)do n:SetRenderOpacity(bucket>=0 and 1 or 0)end
         if bucket>=0 then self.cooldownNodes66[2].Slot:SetSize({X=math.max(1,bucket)*(self.uiUnit or 3),Y=4*(self.uiUnit or 3)})end
     end
+
+do
+ local U=ctx.uiKit
+ local anchor={Minimum={X=1,Y=1},Maximum={X=1,Y=1}}
+ local function display(h,on)
+  if h.on==on then return end
+  for _,n in ipairs(h.parts)do if valid(n)then n:SetVisibility(on and 3 or 1)end end
+  h.on=on
+ end
+ local function layout(h,e,u)
+  local root=nodes.Crosshair:GetParent()
+  local _,_,dpi,size=U:metrics(e)
+  local lift=size.X/dpi/u<365 and 42 or 0
+  local i=0
+  local function node(kind,x,y,w,height)
+   i=i+1
+   local n=h.parts[i]
+   if not valid(n)then
+    n=UE.Object('/Script/Engine.Default__GameplayStatics'):SpawnObject(UE.Object('/Script/UMG.'..kind),root:GetOuter())
+    root:AddChildToCanvas(n);h.parts[i]=n;n:SetVisibility(1)
+    n.Slot:SetZOrder(kind=='Image'and 35 or 36)
+   end
+   U:position(n,x,y-lift,w,height,u);n.Slot:SetAnchors(anchor)
+   return n
+  end
+  local function rect(x,y,w,height,color,alpha)
+   U:fill(node('Image',x,y,w,height),color,alpha)
+  end
+  local function cap(x,label)
+   rect(x,-17,11,11,'121214',.86)
+   rect(x+1,-16,9,9,'424246',.88)
+   local n=node('TextBlock',x,-16.5,11,11)
+   U:textStyle(n,u*.88,false);U:putText(n,label);n:SetJustification(1)
+  end
+  cap(-78,'Q')
+  h.icon=node('Image',-64,-20,17,17)
+  h.number=node('TextBlock',-46,-18,24,14)
+  cap(-21,'U')
+  
+  for _,r in ipairs({{1,0,4,1},{0,1,1,3},{4,1,2,1},{3,2,3,1},{5,3,1,3},{1,6,4,1},{0,5,2,1},{0,4,3,1}})do
+   rect(-9+r[1],-15+r[2],r[3],r[4],'FFFFFF',.95)
+  end
+  h.unit=u;h.last=nil;h.on=nil
+ end
+ function P:sphere235(e,u,show)
+  local h=self.ball235
+  if not show then if h then display(h,false)end;return end
+  if not h then h={parts={}};self.ball235=h end
+  if os.clock()<(h.next or 0)and h.on and h.unit==u then return end
+  h.next=os.clock()+.16
+  if h.unit~=u then layout(h,e,u)end
+  local selector=e.player.LoadoutSelectorComponent
+  if not valid(selector)then display(h,false);return end
+  local name=selector.NowEquipBallItemID
+  local id=name and name:ToString()
+  local empty=id=='None'or id==''
+  local inv=e.controller:GetPalPlayerState():GetInventoryData()
+  if not valid(inv)then display(h,false);return end
+  local qty=empty and 0 or(id and inv:CountItemNum(name))
+  local code=tostring(id)..':'..tostring(qty)
+  if code~=h.last then
+   local iconId=not empty and id or 'PalSphere'
+   local path=nativeIcons['T_itemicon_'..iconId]
+   local tex=path and asset(path)or self.items:icon(iconId)
+   if valid(tex)then U:icon(h.icon,tex,16,0,1.2)end
+   h.icon:SetRenderOpacity(valid(tex)and(qty and qty>0 and 1 or .45)or 0)
+   U:textStyle(h.number,u*((qty or 0)>999 and .88 or 1.09),false,qty==0 and {R=1,G=.33,B=.33,A=1}or nil)
+   U:putText(h.number,qty and (qty>9999 and '9999+'or tostring(qty))or '?')
+   log('MC235_SPHERE selected='..tostring(id)..' count='..tostring(qty))
+   h.last=code
+  end
+  display(h,true)
+ end
+ function P:updateSphere235(e,u)
+  if not U or self.off235 then return end
+  local ok,why=pcall(self.sphere235,self,e,u,self.visible and ctx.gameplayInput(e))
+  if not ok then
+   self.off235=true
+   if self.ball235 then pcall(display,self.ball235,false)end
+   log('MC235_HUD '..tostring(why))
+  end
+ end
+end
+
     function P:updateStats(env)
         self:cooldown66()
         local stage=os.clock();self:keepNativeHidden();self:profileStep('native_hide',stage);stage=os.clock()
@@ -322,9 +415,14 @@ return function(ctx)
         if self.displayedXP~=xp or self.displayedLevel~=lv then log('MC22_XP_DISPLAY previous='..tostring(self.displayedXP)..' exp='..xp..' level='..lv..' ratio='..ratio);self.displayedXP=xp;self.displayedLevel=lv end
         if self.shownXPRatio~=ratio or self.shownXPUnit~=u then self.shownXPRatio=ratio;self.shownXPUnit=u;local clip=nodes.XPClip63;if valid(clip)then clip.Slot:SetSize({X=math.floor(182*ratio)*u,Y=5*u});nodes.XPProgress.Slot:SetSize({X=182*u,Y=5*u})else nodes.XPProgress.Slot:SetSize({X=182*u*ratio,Y=5*u})end end
         text(nodes.Level,lv);self:profileStep('stats_xp',measured)
+        self:updateSphere235(env,u)
         if UE.mount76 then UE.mount76:ui(env,nodes,u,ctx.uiKit)end
         if UE.zombie77 and UE.zombie77.bossD then Timers.measure('boss:bar',UE.zombie77.bossD.ui,UE.zombie77.bossD,env,nodes,ctx.uiKit,u,self.visible and ctx.gameplayInput(env))end
         if UE.zombie77 and UE.zombie77.wardenC then UE.zombie77.wardenC:ui(env,nodes,ctx.uiKit,u,self.visible and ctx.gameplayInput(env))end
+        if UE.raid31 and UE.raid31.ui and ctx.uiKit then
+            local ok,why=pcall(UE.raid31.ui,UE.raid31,env,nodes,ctx.uiKit,u,self.visible and ctx.gameplayInput(env))
+            if not ok and not self.raidUIError38 then self.raidUIError38=true;log('MC38_OPTIONAL_RAID_UI_ERROR '..tostring(why))end
+        end
         if not self.statLogged then
             log('MC_STATS hp='..parameter:GetHP().Value..'/'..parameter:GetMaxHP().Value..' hunger='..parameter:GetFullStomach()..' stamina='..parameter:GetSP().Value..' defense='..parameter:GetDefense()..' level='..lv..' exp='..xp..' range='..low..'..'..high);self.statLogged=true
         end
@@ -360,12 +458,26 @@ return function(ctx)
         if slots then for _,slot in ipairs(slots)do if not valid(unwrap(slot))then slots=nil;break end end end
         if not slots then slots={};_G.MC_OUT_K('GetSlots',holder,slots);self.partySlotsL=slots;self.partyHolderL=holder:GetAddress()end
         local selected=holder:GetSelectedOtomoID();local active=holder.ActivatedOtomoSlotID
+        local paint202=self.partyPaint202
+        if not paint202 or paint202.nodes~=nodes then paint202={nodes=nodes};self.partyPaint202=paint202 end
         local partyReady=self.partySeen73~=nil;self.partySeen73=self.partySeen73 or{}
         for i=1,5 do
             local slot=slots[i] and unwrap(slots[i]) or nil
             local data=valid(slot) and slot.ReplicateIndividualParameter or nil
             local present=valid(data)
-            for _,prefix in ipairs({'Party','PalName','PalLevel','PalHP'}) do nodes[prefix..i]:SetVisibility(present and 3 or 1) end
+
+            local row=paint202[i]
+            local plate,name,level,hp=nodes['Party'..i],nodes['PalName'..i],nodes['PalLevel'..i],nodes['PalHP'..i]
+            if not row or row.plate~=plate or row.name~=name or row.level~=level or row.hp~=hp then
+                row={plate=plate,name=name,level=level,hp=hp};paint202[i]=row
+            end
+            local visible=present and 3 or 1
+            local labelVisible=present and (not ctx.config.task20_ui or i-1==selected) and 3 or 1
+            if row.visible~=visible then
+                plate:SetVisibility(visible);level:SetVisibility(visible);hp:SetVisibility(visible)
+                row.visible=visible
+            end
+            if row.labelVisible~=labelVisible then name:SetVisibility(labelVisible);row.labelVisible=labelVisible end
             if present then
                 local id=data:GetCharacterID():ToString();local nickname=data.SaveParameter.NickName
 
@@ -386,14 +498,18 @@ return function(ctx)
                 if not self.partySeen73[individualId]then self.partySeen73[individualId]=true;if partyReady then ctx.uiKit:notify('Pal joined your party',label or id);if self.uiEntry then self.uiEntry:bindCurrent()end end end
                 text(nodes['PalLevel'..i],(ctx.config.task20_ui and''or'Lv ')..data:GetLevel())
                 if unavailable then
-                    nodes['PalHP'..i]:SetPercent(0);icon(nodes['PalIcon'..i],nil)
+                    if row.ratio~=0 then hp:SetPercent(0);row.ratio=0 end;icon(nodes['PalIcon'..i],nil)
                     if not self.partyLogged then log('PALCRAFT_PARTY_OPTIONAL_UNAVAILABLE id='..id..' pack=islands_animals saved_entry_preserved=true')end
                 else
-                    nodes['PalHP'..i]:SetPercent(clamp(data:GetHP().Value/(1000*math.max(1,data:GetMaxHP()))))
+                    local ratio=clamp(data:GetHP().Value/(1000*math.max(1,data:GetMaxHP())))
+                    if row.ratio~=ratio then hp:SetPercent(ratio);row.ratio=ratio end
                     icon(nodes['PalIcon'..i],nativeIcons['T_'..id..'_icon_normal'])
                 end
-                nodes['Party'..i]:SetBrushColor(ctx.config.task20_ui and{R=0,G=0,B=0,A=.5}or((i-1==active or (active<0 and i-1==selected)) and {R=.3,G=.5,B=.22,A=.8} or {R=.055,G=.06,B=.07,A=.68}))
-                if ctx.config.task20_ui then nodes['PalName'..i]:SetVisibility(i-1==selected and 3 or 1)end
+                local style=ctx.config.task20_ui and 1 or ((i-1==active or (active<0 and i-1==selected)) and 2 or 3)
+                if row.style~=style then
+                    plate:SetBrushColor(style==1 and {R=0,G=0,B=0,A=.5} or style==2 and {R=.3,G=.5,B=.22,A=.8} or {R=.055,G=.06,B=.07,A=.68})
+                    row.style=style
+                end
                 if not self.partyLogged then log('MC_PARTY slot='..i..' id='..id..' level='..data:GetLevel()) end
             else icon(nodes['PalIcon'..i],nil) end
         end
@@ -548,10 +664,10 @@ return function(ctx)
     function P:cancel()
         if statHandle then Timers.cancel(statHandle);statHandle=nil end
         if mining and mining.handle then Timers.cancel(mining.handle) end
-        self.cooldownNodes66=nil;self.cooldownBucket66=nil;UE.attack66=nil
+        self.ball235=nil;self.off235=nil;self.cooldownNodes66=nil;self.cooldownBucket66=nil;UE.attack66=nil
         mining=nil;overlay=nil;hud={};nodes={};hidden={};hiddenOrder={};hideCursor=0;owner=nil;weaponUpdatePending=false;self.weaponDirty65=nil;self.hudAlive=nil;self.cinematicCV=nil;self.armorPointsCV=nil
         self.nativeDiscovered=false;self.hudProfile=nil;self.nativeWeightText=nil;self.weightAt=nil;self.shownWeight=nil;self.nativePalName=nil;self.nativeThermometer=nil;self.palNames=nil;weaponTextures={}
-        assets={};assetIds={};rowValues={};iconPaths={};selfHide=nil;self.toastCounts=nil
+        assets={};assetIds={};rowValues={};iconPaths={};self.partyPaint202=nil;selfHide=nil;self.toastCounts=nil
         self.statLogged=false;self.partyLogged=false;self.partySeen73=nil;self.lastPartyAt=nil;self.partySlotsL=nil;self.partyHolderL=nil;self.weaponIDs=nil;self.displayedXP=nil;self.displayedLevel=nil;self.weaponVisual=nil;self.hotbarVisual=nil
         self.timeManager=nil;self.statParameter=nil;self.statIndividual=nil;self.shownStamina=nil;self.shownXPRatio=nil;self.shownXPUnit=nil;self.defenseAt=nil;self.expDatabase=nil;self.expLevel=nil;self.expLow=nil;self.expHigh=nil;self.clockFrame=nil;self.foodAt=nil;self.clockAt=nil
     end
@@ -563,6 +679,26 @@ return function(ctx)
         hud.widget:SetRenderOpacity(0);hud.widget:SetVisibility(3);if ctx.uiKit then ctx.uiKit:bindIconCacheRoot(nodes.Crosshair:GetParent())end
         for i=1,5 do for _,prefix in ipairs({'Party','PalIcon','PalLevel','PalHP','PalName'})do if valid(nodes[prefix..i])then nodes[prefix..i]:SetVisibility(1)end end end
         log('MC36_HUD_UI_PRESENT pawn_reads=0')
+    end
+    function P:nativeTravel33(env)
+        if not env or not valid(env.controller)then return false end
+        if self.travelApi33==nil then
+            self.travelApi33=valid(StaticFindObject('/Script/Pal.PalPlayerState:GetSyncTeleportComp'))
+                and valid(StaticFindObject('/Script/Pal.PalSyncTeleportComponent:IsTeleporting'))
+            if not self.travelApi33 then log('MC33_TRAVEL_API unavailable=true hud_fallback=existing_policy')end
+        end
+        if not self.travelApi33 or self.travelFailed33 then return false end
+
+        local ok,travelling=pcall(function()
+            local state=env.controller:GetPalPlayerState();if not valid(state)then return false end
+            local teleport=state:GetSyncTeleportComp()
+            return valid(teleport)and teleport:IsTeleporting()==true
+        end)
+        if not ok then self.travelFailed33=true;log('MC33_TRAVEL_API rejected='..tostring(travelling));return false end
+        if self.nativeTravelling33~=travelling then
+            self.nativeTravelling33=travelling;log('MC33_NATIVE_TRAVEL_HUD hidden='..tostring(travelling))
+        end
+        return travelling
     end
     function P:setLife(status,env)
         local alive=status=='alive'
@@ -578,7 +714,7 @@ return function(ctx)
         if self.cinematicCV~=cinematic then self.cinematicCV=cinematic;log('MCCV_CINEMATIC_HUD hidden='..tostring(cinematic))end
         local modal=(self.items and self.items.open)or(self.menuOpen and self.menuOpen())
         local cover=UE.loadingCover51
-        local covered=cover and(cover.armed or cover.at)
+        local covered=(cover and(cover.armed or cover.at))or(alive and self:nativeTravel33(env))
         local alpha=alive and self.visible and not modal and not covered and not cinematic and 1 or 0
         if valid(hud.widget)and hud.widget:GetRenderOpacity()~=alpha then hud.widget:SetRenderOpacity(alpha)end
         if self.hudAlive~=alive then self.hudAlive=alive;log('MC44_HUD_LIFE alive='..tostring(alive)..' pawn_reads=0')end
@@ -616,7 +752,7 @@ return function(ctx)
             local current=live(stamp);if not current then return true end
             local ok=guarded('stats',function() P:updateStats(current);if P.captureHUD then P.captureHUD(current,P.visible)end end)
             return not ok
-        end)
+        end,'hud-stats')
         dofile(ctx.base..'/dx_guard68.lua').entry(ctx,env)
         log('MC_READY hud=true slots=9 interval_ms=250')
     end

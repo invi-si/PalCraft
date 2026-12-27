@@ -36,7 +36,7 @@ function F.state(instance,input)
  if kind=='chicken'then if input.flap~=nil then s['icu.a']=f(input.flap)end;if input.flapSpeed~=nil then s['icu.b']=f(input.flapSpeed)end end
  if kind=='irongolem'then if input.attackTicksRemaining~=nil then s['ieb.a']=f(input.attackTicksRemaining)end;if input.offerFlowerTick~=nil then s['ieb.b']=math.floor(input.offerFlowerTick)end end
  if kind=='skeleton'and input.bowAiming~=nil then s['ich.f']=P.enum('gzo$a',input.bowAiming and 'd'or'a')end
- if kind=='zombie'or kind=='husk'then if input.aggressive~=nil then s['ify.a']=input.aggressive and 1 or 0 end end
+ if kind=='zombie'then if input.aggressive~=nil then s['ify.a']=input.aggressive and 1 or 0 end end
  if kind=='warden'then
   if input.wardenCounters then
    local c=input.wardenCounters;local o={['dch.cV']=c.previousTendril,['dch.cU']=c.tendril,['dch.cX']=c.previousHeart,['dch.cW']=c.heart}
@@ -94,25 +94,37 @@ function F.frame(instance,input)
  return out,material,source
 end
 
-function F.assemble(ctx,actor,root,kind,transform)
+function F.beginAssembly(ctx,kind)
  local inst=F.new(kind);inst.parts={};inst.materials={};inst.ctx=ctx
- for i,m in ipairs(inst.models)do
+ return inst
+end
+function F.assembleParts(inst,actor,root,transform,count,deadline)
+ local ctx=inst.ctx;local first=#inst.parts+1
+ for i=first,math.min(#inst.models,first+count-1)do
+  local m=inst.models[i]
   local cls=m.mesh and'/Script/Engine.StaticMeshComponent'or'/Script/Engine.SceneComponent'
   local c=actor:AddComponentByClass(ctx.UE.Object(cls),false,transform,false);c:SetMobility(2)
   assert(c:K2_AttachToComponent(m.parent and inst.parts[m.parent]or root,ctx.UE.FindOrAddFName('None'),2,2,2,false))
   if m.mesh then
    c:SetCollisionEnabled(0);c:SetGenerateOverlapEvents(false);assert(c:SetStaticMesh(assert(ctx.asset(m.mesh))))
-   local mid=c:CreateDynamicMaterialInstance(0,c.StaticMesh:GetMaterial(0),ctx.UE.FindOrAddFName('None'));inst.materials[i]=mid
+
+    local mid=c:CreateDynamicMaterialInstance(0,c:GetMaterial(0),ctx.UE.FindOrAddFName('None'));if mid and mid:IsValid()then inst.materials[i]=mid end
   end
   inst.parts[i]=c
+  if deadline and os.clock()>=deadline then break end
  end
+ return #inst.parts==#inst.models
+end
+function F.assemble(ctx,actor,root,kind,transform)
+ local inst=F.beginAssembly(ctx,kind)
+ F.assembleParts(inst,actor,root,transform,#inst.models)
  return inst
 end
 function F.apply(instance,input)
  local frames,material=F.frame(instance,input)
  for i,p in ipairs(frames)do
   local c=instance.parts[i];_G.MC_OUT_K('K2_SetRelativeLocation',c,p.location,false,ignoredHitJ(),true);_G.MC_OUT_K('K2_SetRelativeRotation',c,p.rotation,false,ignoredHitJ(),true);c:SetRelativeScale3D(p.scale);c:SetVisibility(p.visible,false)
-  local mid=instance.materials[i];if mid then for k,value in pairs(material)do mid:SetScalarParameterValue(instance.ctx.UE.FindOrAddFName(k),value)end end
+  local mid=instance.materials[i];if mid and mid:IsValid()then for k,value in pairs(material)do mid:SetScalarParameterValue(instance.ctx.UE.FindOrAddFName(k),value)end end
  end
  return frames,material
 end

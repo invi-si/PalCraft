@@ -7,5 +7,11 @@
   },
   "DT_PalLongDescriptionText": {
     "PAL_LONG_DESC_MC_Pig": "평원 섬에서 살아가는 온순한 돼지."
+  },
+  "DT_SkillNameText": {
+    "PARTNERSKILL_MC_Pig": "먹이 사냥꾼"
+  },
+  "DT_PalFirstActivatedInfoText": {
+    "PAL_FIRST_SPAWN_DESC_MC_Pig": "작업 속도 +12%  체력 +8%"
   }
 }

@@ -9,9 +9,11 @@
     "PAL_LONG_DESC_CP_PatchworkBrute": "거대한 장갑을 낀 누더기 수호자. 밤마다 평원의 폐허를 지킨다."
   },
   "DT_SkillNameText": {
-    "PARTNERSKILL_CP_PatchworkBrute": "섬의 수호자"
+    "PARTNERSKILL_CP_PatchworkBrute": "꿰맨 근육",
+    "PARTNERSKILL_CP_PatchworkBruteAlpha": "강화 봉합"
   },
   "DT_PalFirstActivatedInfoText": {
-    "PAL_FIRST_SPAWN_DESC_CP_PatchworkBrute": "함께 싸우며 고유 전투 기술을 사용합니다."
+    "PAL_FIRST_SPAWN_DESC_CP_PatchworkBrute": "근접 +15%  체력 +6%",
+    "PAL_FIRST_SPAWN_DESC_CP_PatchworkBruteAlpha": "근접 +15%  방어 +10%"
   }
 }

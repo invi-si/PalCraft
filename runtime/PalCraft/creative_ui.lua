@@ -21,7 +21,7 @@ return function(ctx)
  end
  function V:hide(ns)
   for key in pairs(ns.cmKeys or{})do if valid(ns[key])then ns[key]:SetVisibility(1)end end
-  ns.cmModeBox=nil;ns.cmCatalogBox=nil
+  ns.cmModeBox=nil;ns.cmCatalogBox=nil;ns.cmSpeedBox=nil
  end
  function V:cancel(host)
   if self.pending and(not host or self.pending.host==host)then self.pending=nil;ctx.log('MCCM_CONFIRM_CANCEL');return true end
@@ -45,10 +45,14 @@ return function(ctx)
   end
   button(ns,'CMMode',(host=='game'and'Game Mode: 'or'Mode: ')..(G:mode()=='creative'and'Creative'or'Survival'),ns.cmModeBox,unit,180)
   if ns.cmCatalogBox then button(ns,'CMCatalog',B and B.creative and'Inventory'or'Catalog',ns.cmCatalogBox,unit,180)end
+  if G:enabled()and host=='inventory'and not(U.character67 and U.character67.open)then
+   ns.cmSpeedBox={layout.width/2+8,ns.cmModeBox[2],106,18}
+   button(ns,'CMSpeed','Flight speed: '..string.format('%g',G:flightSpeed()/900)..'x',ns.cmSpeedBox,unit,180)
+  end
   local p=self.pending
   if not p or p.host~=host then return end
   if p.epoch~=ctx.epoch()or p.world~=ctx.world()then self.pending=nil;return end
-  local offset=host=='inventory'and-((B and B.recipeBook and 74 or 0)+(B and B.drawerShift67 or 0))or 0
+  local offset=host=='inventory'and-(B and B.drawerShift67 or 0)or 0
   local messages=p.target=='creative'and{
    'Creative catalog and unlimited block placement.',
    'Instant block break, no drops. Containers lose contents.',
@@ -91,12 +95,13 @@ return function(ctx)
    return true
   end
   if right then return false end
+  if G:enabled()and inside(x,y,ns.cmSpeedBox)then G:cycleFlightSpeed(env);return true end
   if inside(x,y,ns.cmModeBox)then self:request(host);return true end
   if G:enabled()and B and inside(x,y,ns.cmCatalogBox)then B:toggleCatalog(env);return true end
   return false
  end
  function V:hover(ns,x,y)
-  for _,row in ipairs({{'CMMode',ns.cmModeBox},{'CMCatalog',ns.cmCatalogBox},{'CMConfirmYes',self.pending and self.yes},{'CMConfirmNo',self.pending and self.no}})do
+  for _,row in ipairs({{'CMMode',ns.cmModeBox},{'CMCatalog',ns.cmCatalogBox},{'CMSpeed',ns.cmSpeedBox},{'CMConfirmYes',self.pending and self.yes},{'CMConfirmNo',self.pending and self.no}})do
    if row[2]and valid(ns[row[1]])then U:brush(ns[row[1]],inside(x,y,row[2])and'T_MC_UI_widget_button_highlighted'or'T_MC_UI_widget_button')end
   end
  end

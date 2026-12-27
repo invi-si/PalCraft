@@ -83,7 +83,7 @@ UE.worldScope65=UE.dofileJ(base..'/world_scope.lua')(base,UE.testWorld65)
 UE.language57=UE.dofileJ(base..'/language.lua')({base=base,valid=live})
 local Timers=UE.dofileJ(base..'/timers.lua')
 UE.hitch109=UE.dofileJ(base..'/hitch109.lua');UE.hitch109:install(UE,Timers);Timers.hitch=UE.hitch109
-Timers.breadcrumbPath=base..'/lifecycle-breadcrumbs.txt'
+Timers.breadcrumbPath=nil
 Timers.onEpoch('native-resolvers',function()cdos={};gameInstance=nil;playerController=nil;UE.controllerScanAt109e=nil;UE.instanceScanAt109e=nil;environmentCache=nil;UE.environmentFrame=nil;UE.worldAddress61=nil;UE.worldIdentity61=nil;objects={} end)
 local path = base..'/blocks-'..WORLD..'.json'
 local cells, chunks, session, sequence = {}, {}, nil, 0
@@ -118,7 +118,7 @@ local typeByName={}
 for i,definition in ipairs(registry) do typeByName[definition.name]=i end
 assert(registry[1].name=='dirt','Legacy cells require dirt as first type')
 local selectedType, testGranted = 1, false
-local placeCell, returnCell, selfTest, houseTest
+local placeCell, returnCell
 local updateHotbar
 local phaseA,phaseB,phaseC,phaseD,task12,config,blockMode
 config=UE.packFlags:apply(UE.dofileJ(base..'/config.lua'))
@@ -147,6 +147,7 @@ Startup=UE.dofileJ(base..'/startup_gate.lua')({timers=Timers,now=function()retur
 Timers.admission=function(owner)return owner=='startup-probe'or owner=='startup-admission'or owner=='loading-cover-preload'or owner=='loading-cover-display'or(owner=='ui-preload'and Startup.schemaAdmitted)or(owner=='native-save-title'and UE.leaving62)or(Startup.open and not UE.restartPending65b)end
 Timers.onEpoch('startup-admission',function()Startup:reset()end)
 local function valid(o) return live(o) end
+UE.damage118=UE.dofileJ(base..'/damage118.lua')(valid,log)
 UE.texRuntime=dofile(base..'/tex_runtime.lua')({base=base,UE=UE,valid=live,log=log,timers=Timers});UE.texRuntime:install()
 local function str(s) return type(s)=='string' and s or s:ToString() end
 local function key(x,y,z) return string.format('%d,%d,%d',x,y,z) end
@@ -248,15 +249,35 @@ local function gameplayInput(env)
     return not UE.Object('/Script/Pal.Default__PalUIUtility'):IsToggleBuildMode(env.player)
 end
 local island
+
+function UE.space165(n)
+    local hold=0
+    if inventoryTransaction then
+        local w=inventoryTransaction
+        local kind=registry[w.blockType].kind
+        if w.action=='BREAK'then hold=w.otherDoor and 2 or 1
+        elseif kind=='door'or kind=='tallplant'then hold=1 end
+    end
+    return UE.placementCount68+hold+n<=20000
+end
 local function decode(text)
     if not text then return nil end
     local ok,doc=pcall(J.decode,text)
     if not ok or type(doc)~='table'or doc.world~=WORLD or not({[1]=true,[2]=true,[3]=true,[4]=true})[doc.version]then return nil end
     if type(doc.sequence)~='number'or doc.sequence<0 or type(doc.cells)~='table'or #doc.cells>20000 then return nil end
+    if doc.sequence%1~=0 or doc.sequence>9007199254740990 then return nil end
+
+    local clock=doc.clock==nil and 0 or tonumber(doc.clock)
+    if not clock or not(clock>=0 and clock<1e12)then return nil end
+    for i in pairs(doc.cells)do
+        if type(i)~='number'or i%1~=0 or i<1 or i>#doc.cells then return nil end
+    end
     local result={}
-    for _,r in ipairs(doc.cells)do
+    for i=1,#doc.cells do
+        local r=doc.cells[i]
         if type(r)~='table'then return nil end
         local x,y,z=r[1],r[2],r[3]
+        if x==nil or y==nil or z==nil then return nil end
         for _,v in ipairs({x,y,z})do if type(v)~='number'or v%1~=0 or math.abs(v)>100000 then return nil end end
         local t=doc.version==1 and 1 or typeByName[r[5]];local variant=doc.version>=3 and(r[6]or 0)or 0
         if not registry[t]or type(variant)~='number'or variant%1~=0 or variant<0 or variant>=#(registry[t].variants or{registry[t].mesh})then return nil end
@@ -268,30 +289,62 @@ local function decode(text)
     for k,e in pairs(storage)do
         local c=result[k];local kind=c and registry[c.type].kind
         if not c or type(e)~='table'or e.kind~=kind or(kind~='chest'and kind~='furnace')or type(e.slots)~='table'then return nil end
-        if #e.slots~=(kind=='chest'and 27 or 3)then return nil end
-        for _,slot in ipairs(e.slots)do
+        if #e.slots~=(kind=='chest'and 27 or 3)and not(kind=='furnace'and #e.slots==5)then return nil end
+        for index in pairs(e.slots)do
+            if type(index)~='number'or index%1~=0 or index<1 or index>#e.slots then return nil end
+        end
+        if kind=='furnace'then
+            local function validTimer(name,limit,default)
+                local n=e[name]
+                if n==nil then e[name]=default;return true end
+                return type(n)=='number'and n>=0 and n<=limit
+            end
+            if not(validTimer('burn',1000,0)and validTimer('cook',10,0)
+                and validTimer('fuelTime',1000,e.burn)and validTimer('last',1e12,clock))then return nil end
+        end
+        for index=1,#e.slots do
+            local slot=e.slots[index]
             if slot~=false and(type(slot)~='table'or type(slot.id)~='string'or not slot.id:match('^[%w_]+$')or type(slot.count)~='number'or slot.count%1~=0 or slot.count<1 or slot.count>999)then return nil end
         end
     end
     local nodes=ResourceState.validate(doc.resources)
     if not nodes then return nil end
-    return result,doc.sequence,storage,tonumber(doc.clock)or 0,nodes,UE.worldModeStateCM.read(doc)
+    return result,doc.sequence,storage,clock,nodes,UE.worldModeStateCM.read(doc)
 end
-local function read(file)
-    local f=io.open(file,'rb')
-    if not f then return nil end
-    local text=f:read('*a');f:close()
+local function read(file,candidate)
+    local f,err,code=io.open(file,'rb')
+    if not f then assert(code==2,err or 'Cannot check mod state');return nil end
+    local text,reason=f:read(3000000)
+    assert(f:close())
+    assert(not reason,reason)
+    if not text then text=''end
+    if candidate and #text>=3000000 then return ''end
     assert(#text<3000000,'Sidecar exceeds size limit')
     return text
 end
 local function restoreData()
     local best,seq,bestEntities,bestClock,bestResources,bestMode=nil,-1,nil,0,nil,'survival'
-    local any=false
-    for _,suffix in ipairs({'','.tmp','.bak'}) do
-        local text=read(path..suffix)
-        if text then any=true end
-        local data,n,e,c,r,m=decode(text)
-        if data and n>seq then best,seq,bestEntities,bestClock,bestResources,bestMode=data,n,e,c,r,m end
+    local any,primary=false,false
+    local function candidate(suffix)
+        local text=read(path..suffix,true)
+        if not text then return end
+        any=true
+        local ok,data,n,e,c,r,m=pcall(decode,text)
+        if ok and data then
+            if suffix==''then primary=true end
+            if n>seq then best,seq,bestEntities,bestClock,bestResources,bestMode=data,n,e,c,r,m end
+        else
+            log('PC142_INVALID_GENERATION '..(suffix==''and 'primary'or suffix))
+        end
+    end
+    candidate('')
+    candidate('.tmp')
+    candidate('.bak')
+    if not primary then
+
+        candidate('.mechanics.tmp')
+        candidate('.swap142')
+        if any then UE.worldScope65:protect142(path)end
     end
     assert(best or not any,'Sidecar invalid; preserve files and repair before changes')
     cells,sequence=best or {},math.max(seq,0);UE.placementCount68=count(cells)
@@ -316,11 +369,18 @@ local function save()
     for _,k in ipairs(sorted(cells))do local c=cells[k]
         rows[#rows+1]=CellState.row(c,registry[c.type or 1].name)
     end
-    sequence=sequence+1
-    local text=J.encode({version=4,world=WORLD,sequence=sequence,cells=rows,entities=entities,clock=entityClock,resources=resourceState or ResourceState.empty(),game_mode=UE.worldModeCM})..'\n'
-    local f=assert(io.open(path..'.tmp','wb'));assert(f:write(text));assert(f:flush());assert(f:close())
-    assert(decode(assert(read(path..'.tmp'))),'Temporary sidecar validation failed')
-    if read(path)then assert(os.remove(path))end;assert(os.rename(path..'.tmp',path))
+    local nextSequence=sequence+1
+    local text=J.encode({version=4,world=WORLD,sequence=nextSequence,cells=rows,entities=entities,clock=entityClock,resources=resourceState or ResourceState.empty(),game_mode=UE.worldModeCM})..'\n'
+    assert(#text<3000000,'Sidecar exceeds size limit')
+    local temporary=path..'.next142'
+    local f=assert(io.open(temporary,'wb'));assert(f:write(text));assert(f:flush());assert(f:close())
+    local bytes=read(temporary)
+    assert(bytes==text and decode(bytes),'Temporary sidecar validation failed')
+    UE.worldScope65:publish142(path,temporary)
+    sequence=nextSequence
+    if mechanics and mechanics.queue and mechanics.head and mechanics.head>#mechanics.queue then
+        mechanics.dirty=false
+    end
     UE.placementCount68=#rows
     if UE.placementDirty68 and not inventoryTransaction then if read(pendingPath)then assert(os.remove(pendingPath))end;UE.placementDirty68=false end
     log('SAVE sequence='..sequence..' cells='..#rows..' entities='..count(entities))
@@ -331,11 +391,12 @@ mechanicsWriter=UE.dofileJ(base..'/state_writer.lua')({json=J,state=CellState,ce
     metadata=function()return{entities=J.encode(entities),clock=entityClock,resources=J.encode(resourceState or ResourceState.empty()),game_mode=J.encode(UE.worldModeCM)}end,
     cancelCommit=function()saveCommit=nil end,
     commitStep=function(parts,meta)
+        assert(#parts<=20000,'Refusing oversized cell generation')
         if saveCommit then
             local s=saveCommit
             if s.stage==1 then local f=assert(io.open(s.temporary,'wb'));assert(f:write(s.text));assert(f:flush());assert(f:close());s.stage=2;return false end
             if s.stage==2 then assert(read(s.temporary)==s.text,'Autosave bytes did not settle');s.stage=3;return false end
-            if s.stage==3 then if read(path)then assert(os.remove(path))end;assert(os.rename(s.temporary,path));sequence=s.sequence
+            if s.stage==3 then UE.worldScope65:publish142(path,s.temporary);sequence=s.sequence
                 UE.placementCount68=#parts
                 if UE.placementDirty68 and not inventoryTransaction then if read(pendingPath)then assert(os.remove(pendingPath))end;UE.placementDirty68=false end
                 log('SAVE sequence='..sequence..' cells='..#parts..' entities='..count(entities)..' incremental=true');saveCommit=nil;return true end
@@ -344,7 +405,7 @@ mechanicsWriter=UE.dofileJ(base..'/state_writer.lua')({json=J,state=CellState,ce
         local text='{"version":4,"world":'..J.encode(WORLD)..',"sequence":'..nextSequence..
             ',"cells":['..table.concat(parts,',')..'],"entities":'..meta.entities..',"clock":'..J.encode(meta.clock)..',"resources":'..meta.resources..',"game_mode":'..meta.game_mode..'}\n'
         assert(#text<3000000,'Sidecar exceeds size limit')
-        saveCommit={stage=1,text=text,temporary=path..'.mechanics.tmp',sequence=nextSequence};return false
+        saveCommit={stage=1,text=text,temporary=path..'.slice142',sequence=nextSequence};return false
     end})
 do
     local originalSave,originalStep=save,mechanicsWriter.step
@@ -461,6 +522,59 @@ local function rebuild(chunk)
     if #group>0 then addBatch(group,assert(environment()))end
     assert(chunk.component:GetInstanceCount()==count(chunk.index),'Chunk index conservation failed')
 end
+
+function UE.detach162(ch,k)
+    local component=ch.component
+    local i=assert(ch.index[k],'Missing instance index')
+    local last=component:GetInstanceCount()-1
+    local function recover()
+        ch.index[k]=nil
+        rebuild(ch)
+        return false
+    end
+    if i<0 or i>last or ch.keys[i]~=k or not ch.keys[last]then return recover()end
+    local middle=i+1<last
+    if middle then
+        if UE.instanceRead162==nil then
+            UE.instanceRead162=pcall(signature,'/Script/Engine.InstancedStaticMeshComponent:GetInstanceTransform',
+                {'InstanceIndex','OutInstanceTransform','bWorldSpace','ReturnValue'})
+        end
+        if not UE.instanceRead162 then return recover()end
+    end
+    local did,removed=pcall(component.RemoveInstance,component,i)
+    if not did or not removed or component:GetInstanceCount()~=last then return recover()end
+    local swap=false
+    if middle then
+        local out={}
+        local ok,x,y,z=pcall(function()
+            if not _G.MC_OUT_K('GetInstanceTransform',component,i,out,true)then return end
+            local p=(out.OutInstanceTransform or out).Translation
+            return p.X,p.Y,p.Z
+        end)
+        if not ok or type(x)~='number'or type(y)~='number'or type(z)~='number'then
+            UE.instanceRead162=false;return recover()
+        end
+        local function matches(index)
+            local c=cells[ch.keys[index]]
+            return c and math.abs(x-(c.x*SIZE+50))<1 and math.abs(y-(c.y*SIZE+50))<1
+              and math.abs(z-(c.z*SIZE+50-(c.state and c.state.embed or 0)))<1
+        end
+        swap=matches(last)
+        if not swap and not matches(i+1)then return recover()end
+    end
+    ch.index[k]=nil
+    if swap then
+        local moved=ch.keys[last];ch.keys[i]=moved;ch.index[moved]=i
+    else
+        for j=i,last-1 do
+            local moved=ch.keys[j+1]
+            if not moved then return recover()end
+            ch.keys[j]=moved;ch.index[moved]=j
+        end
+    end
+    ch.keys[last]=nil
+    return true
+end
 local function removeMany(keys)
     local affected={}
     for _,k in ipairs(keys)do local c=assert(cells[k]);assert(c.debug,'Bulk removal is debug-only')
@@ -489,10 +603,12 @@ local function init(env)
     log('MC_WORLD_EPOCH '..epoch..' world-entry')
     log('WORLD_READY '..WORLD..' identity='..session..' chunks=0 restore_pending=true native_refs='..Timers.nativeRefCount)
     log('WORLD_IDENTITY_LUA_RESET')
+    UE.damage118.inspect()
     restoring=true
     local identity=session;env=nil 
     local function restoreEntry()
-    Timers.beginBudgetProfile()
+    local entryProfile187=config.debug and not Timers.budgetProfile
+    if entryProfile187 then Timers.beginBudgetProfile();entryProfile187=Timers.budgetProfile end
     local env=assert(environment(),'Living player changed during startup delay')
     assert(env.identity==identity,'World changed during startup delay')
     local level=env.world.PersistentLevel;assert(valid(level),'World persistent level unavailable at chunk entry')
@@ -594,7 +710,9 @@ local function init(env)
             log(string.format('MC_E_RESTORE total_ms=%.3f longest_tick_ms=%.3f cells=%d ism=%d adaptive=true max_batch=16 max_batches_per_tick=8 final_budget_ms=%d moved=%s',(os.clock()-restoreStarted)*1000,longest,count(cells),count(chunks),budget,tostring(moved)))
             log(string.format('MC109_BACKGROUND_RESTORE_DONE visual_ms=%.3f background_max_ms=%.3f budget_overruns=%d',(os.clock()-visualStarted)*1000,backgroundMax109,backgroundOver109))
             log('MC29_BLOCK_RESTORE_DONE cells='..count(cells)..' chunks='..count(chunks)..' deferred='..count(deferred)..' native_refs='..Timers.nativeRefCount)
-            Timers.endBudgetProfile()
+            if entryProfile187 and Timers.budgetProfile==entryProfile187 then
+                Timers.endBudgetProfile()
+            end
             return true
         end
         return false
@@ -794,17 +912,29 @@ local function beginInventoryChange(action,c,env,before,quantity)
     return w
 end
 local function rollbackVisual(w,env)
-    if w.action=='PLACE' then remove(w.key);if w.replaced then addVisual(w.replaced,env);cells[w.key]=w.replaced end
-    else addVisual(w.cell,env);cells[w.key]=w.cell end
+    local function restoreBlock(c)
+        local k=key(c.x,c.y,c.z)
+        assert(not cells[k],'Rollback occupied '..k)
+        addVisual(c,env);cells[k]=c;UE.placementCount68=UE.placementCount68+1
+        if mechanics then mechanics:changed(nil,c)end
+        if phaseC then phaseC.connected:neighbors(c)end
+    end
+    if w.action=='PLACE'then
+        remove(w.key);if w.replaced then restoreBlock(w.replaced)end
+    else
+        restoreBlock(w.cell)
+        if w.otherDoor then restoreBlock(w.otherDoor)end
+    end
 end
 local function finishInventoryChange(w,env,after)
     assert(after==w.before+w.delta,'Native inventory changed by an unexpected amount')
     if w.action=='PLACE'then UE.placementDirty68=true;inventoryTransaction=nil
     else save();assert(os.remove(pendingPath));UE.placementDirty68=false;inventoryTransaction=nil end
     log(w.action..' '..w.key..' type='..registry[w.blockType].name..' item_before='..w.before..' item_after='..after..' settlement_ticks='..w.ticks..' PASS')
-    if mechanics then mechanics:changed(w.action=='PLACE'and w.replaced or w.cell,cells[w.key])end
+
+    if mechanics and w.action=='PLACE'then mechanics:changed(w.replaced,cells[w.key])end
     if phaseC then phaseC:changed(w.cell,env);if w.action~='PLACE'then phaseC:dropUnsupported(env)end end
-    if w.action=='PLACE'then mechanics.dirty=true;mechanics.saveAt=os.clock()+.8 else save()end
+    if w.action=='PLACE'then mechanics.dirty=true;mechanics.saveAt=os.clock()+.8 end
     if updateHotbar then updateHotbar(env) end
 end
 local function settleInventoryChange(w,env,inventory,item)
@@ -849,7 +979,12 @@ local function place()
 end
 placeCell=function(c,env)
     c.type=c.type or selectedType
-    if beds and registry[c.type].kind=='bed'then return beds:place(c,env)end
+    local kind=registry[c.type].kind
+    local need=(kind=='bed'or kind=='door'or kind=='tallplant')and 2 or 1
+    if not UE.space165(need)and not(c.merge and kind=='slab'and cells[key(c.x,c.y,c.z)])then
+        log('PLACE_REJECT cell_limit');return false
+    end
+    if beds and kind=='bed'then return beds:place(c,env)end
     local inventory,item=nativeDirtInventory(env,c.type)
     local before=inventory:CountItemNum(item)
     if before<1 then log('PLACE_REJECT no_item type='..registry[c.type].name);return false end
@@ -859,13 +994,20 @@ placeCell=function(c,env)
     local replaced=cells[k]
     if replaced and not c.merge then log('PLACE_REJECT occupied '..k);return end
     if intersectsPlayer(c,env) then log('PLACE_REJECT player '..k);return end
-    assert(UE.placementCount68<20000,'Prototype cell limit reached')
+    if not replaced and not UE.space165(need)then return false end
     
-    if not(UE.creativeMode and UE.creativeMode:enabled())then nativeDirtRemoval(env,inventory,item)end
+    if not(UE.creativeMode and UE.creativeMode:enabled())then
+        
+        local ok,reason=pcall(nativeDirtRemoval,env,inventory,item)
+        if not ok then
+            log('MC232_PLACE_REJECT type='..tostring(c.type)..' '..tostring(reason):sub(1,260))
+            return false
+        end
+    end
     local w=beginInventoryChange('PLACE',c,env,before);w.replaced=replaced
     if replaced then remove(k)end
     c.merge=nil;addVisual(c,env);cells[k]=c
-    if not replaced then UE.placementCount68=UE.placementCount68+1 end
+    UE.placementCount68=UE.placementCount68+1
     if mechanicsWriter then mechanicsWriter:cancel()end
     
     w.handle=Timers.after(1,function()
@@ -881,33 +1023,20 @@ remove=function(k)
     UE.geometryRevisionL=(UE.geometryRevisionL or 0)+1
     local c=assert(cells[k])
     if phaseC and not phaseC:beforeBreak(k,environment())then return false end
-    if deferred[k] then deferred[k]=nil;cells[k]=nil;if phaseC then phaseC.connected:neighbors(c)end;return end
+    local w=inventoryTransaction
+    UE.placementCount68=UE.placementCount68-1
+    if w and w.action=='BREAK'and w.key~=k and registry[c.type].kind=='door'then w.otherDoor=c end
+    if deferred[k]then
+        deferred[k]=nil;cells[k]=nil
+        if mechanics then mechanics:changed(c,nil)end
+        if phaseC then phaseC.connected:neighbors(c)end
+        return true
+    end
     local chunk=assert(chunks[c.chunk])
     assert(chunk.index[k]~=nil,'Removed cell not indexed')
-    cells[k]=nil;chunk.index[k]=nil;rebuild(chunk);if mechanics then mechanics:changed(c,nil)end;if phaseC then phaseC.connected:neighbors(c)end;return true
-end
-local function smoke()
-    local env=active();local p=env.player:K2_GetActorLocation()
-    local yaw=math.rad(env.controller.PlayerCameraManager:GetCameraRotation().Yaw)
-    local c={x=math.floor((p.X+300*math.cos(yaw))/SIZE),
-        y=math.floor((p.Y+300*math.sin(yaw))/SIZE),
-        z=math.ceil((p.Z-env.player.CapsuleComponent:GetScaledCapsuleHalfHeight())/SIZE),debug=true}
-    local k=key(c.x,c.y,c.z)
-    assert(not cells[k],'Smoke cell already occupied')
-    assert(not intersectsPlayer(c,env),'Smoke overlaps player')
-    addVisual(c,env);cells[k]=c;save()
-    log('SMOKE_PLACED '..k..' (debug-only; no inventory refund)')
-end
-local function breakBlock()
-    if not inventoryTransactionsReady then active();log('BREAK_REJECT inventory_setup_pending');return end
-    local env=active();local hit=trace(env);if not hit then return end
-    local chunk=hitChunk(hit)
-    if not chunk then log('BREAK_REJECT native target');return end
-    local k=assert(chunk.keys[hit.Item],'Hit instance not mapped')
-    local c=assert(cells[k])
-    if beds and registry[c.type].kind=='bed'then return beds:remove(k,env)end
-    if c.debug then remove(k);save();log('DEBUG_BREAK '..k..' no_inventory_refund');return end
-    return returnCell(k,env)
+    cells[k]=nil
+    if UE.raid31 and UE.raid31.active then chunk.index[k]=nil;rebuild(chunk)else UE.detach162(chunk,k)end
+    if mechanics then mechanics:changed(c,nil)end;if phaseC then phaseC.connected:neighbors(c)end;return true
 end
 returnCell=function(k,env)
     if UE.creativeMode and UE.creativeMode:enabled()then
@@ -920,12 +1049,16 @@ returnCell=function(k,env)
     if beds and cells[k]and registry[cells[k].type].kind=='bed'then return beds:remove(k,env)end
     if mechanics and not directReturns then local result=mechanics:harvest(k,env,'mine');if result~=nil then return result end end
     local c=assert(cells[k])
-    if phaseC and not phaseC:beforeBreak(k,env)then return false end
+
+    if registry[c.type].kind~='door'and phaseC and not phaseC:beforeBreak(k,env)then return false end
     local quantity=registry[c.type].kind=='slab'and c.variant==2 and 2 or 1
     local inventory,item=nativeDirtInventory(env,c.type);local before=inventory:CountItemNum(item)
     if not phaseC:capacity(env,registry[c.type].item,quantity)then log('MC66_MINE_FULL kept='..k);return false end
     local w=beginInventoryChange('BREAK',c,env,before,quantity)
-    remove(k)
+    if remove(k)==false then
+        assert(os.remove(pendingPath));inventoryTransaction=nil
+        return false
+    end
     local result=inventory:AddItem_ServerInternal(item,quantity,false,0.0,true)
     local after=inventory:CountItemNum(item)
     log('DIRT_NATIVE_RETURN requested=1 result='..tostring(result)..' before='..before..' after='..after)
@@ -937,251 +1070,19 @@ returnCell=function(k,env)
     settleInventoryChange(w,env,inventory,item)
     return not inventoryTransaction and cells[k]==nil
 end
-local function fill()
-    local env=active();local p=env.player:K2_GetActorLocation()
-    local x,y,z=math.floor(p.X/SIZE)+6,math.floor(p.Y/SIZE)-5,math.floor((p.Z-100)/SIZE)
-    local added=0
-    for i=0,9 do for j=0,9 do for h=0,9 do
-        local c={x=x+i,y=y+j,z=z+h,debug=true};local k=key(c.x,c.y,c.z)
-        if not cells[k] and not intersectsPlayer(c,env) then addVisual(c,env);cells[k]=c;added=added+1 end
-    end end end
-    save();log('DEBUG_FILL added='..added..' cells='..count(cells)..' chunks='..count(chunks))
-end
-local function clearDebug()
-    active();local affected={};local removed=0
-    for k,c in pairs(cells) do if c.debug then
-        local chunk=c.chunk and chunks[c.chunk]
-        if chunk then chunk.index[k]=nil;affected[c.chunk]=true end
-        deferred[k]=nil;cells[k]=nil;removed=removed+1
-    end end
-    for k in pairs(affected) do rebuild(chunks[k]) end
-    save();log('DEBUG_CLEAR removed='..removed..' cells='..count(cells))
-end
-local function status()
-    local env=active();local p=env.player:K2_GetActorLocation()
-    local camera=env.controller.PlayerCameraManager
-    local rotation=camera:GetCameraRotation()
-    log(string.format('STATUS cells=%d chunks=%d pos=%.1f,%.1f,%.1f yaw=%.1f pitch=%.1f',
-        count(cells),count(chunks),p.X,p.Y,p.Z,rotation.Yaw,rotation.Pitch))
-    for k,chunk in pairs(chunks) do
-        assert(chunk.component:GetInstanceCount()==count(chunk.index),'Index count mismatch')
-        for i,cell in pairs(chunk.keys) do assert(chunk.index[cell]==i and cells[cell],'Index mapping mismatch') end
-    end
-    log('CELL_KEYS '..table.concat(sorted(cells),'|'))
-    local inventory,item=nativeDirtInventory(env);log('DIRT_NATIVE_COUNT '..inventory:CountItemNum(item))
-    local hit=trace(env)
-    if hit then
-        local h=hit.ImpactPoint
-        log(string.format('TRACE item=%s position=%.1f,%.1f,%.1f',tostring(hit.Item),h.X,h.Y,h.Z))
-    end
-end
-local function cameraInput(pitch,yaw)
-    local env=active()
-    local r=env.controller:GetControlRotation()
-    local signed=(r.Pitch+180)%360-180
-    env.controller:SetControlRotation({Pitch=math.max(-80,math.min(80,signed+pitch)),Yaw=r.Yaw+yaw,Roll=0})
-    log('DEBUG_CAMERA pitch_delta='..pitch..' yaw_delta='..yaw)
-end
-
 local function requireProperty(className,propertyName,kind)
     local class=StaticFindObject(className);assert(valid(class),'Missing class '..className)
     local found
     class:ForEachProperty(function(p)
         local name=p:GetFullName()
-        if name:match('([^:]+)$')==propertyName then found=name end
+        local field=name:match('([^:]+)$')
+        
+        if field and field:lower()==propertyName:lower() then found=name end
     end)
     assert(found and found:match('^'..kind..' '),'Property changed '..className..':'..propertyName..' actual='..tostring(found))
     log('PROPERTY_OK '..found)
 end
 local function sameObject(a,b) return valid(a) and valid(b) and a:GetAddress()==b:GetAddress() end
-local function diagnosticAvailable()
-    if diagnostic then log('DIAGNOSTIC_REJECT already running');return false end
-    return true
-end
-local function runDiagnostic(label,limit,env,watch,tick,finish)
-    assert(type(Timers.loop)=='function' and type(Timers.cancel)=='function'
-        and type(IsInGameThread)=='function' and IsInGameThread(),'Game-thread diagnostic API unavailable')
-    watch.label=label;watch.epoch=epoch;watch.player=env.player
-    watch.address=env.player:GetAddress();watch.ticks=0;watch.cancelled=false;watch.stopped=false
-    diagnostic=watch
-    local function stop(reason,touch)
-        if watch.stopped then return true end
-        watch.stopped=true
-        if diagnostic==watch then diagnostic=nil end
-        local cancelled=false 
-        if touch then
-            local ok,failure=xpcall(function()
-                if watch.jumping then watch.player:StopJumping();watch.jumping=false end
-                if finish then finish(watch,reason) end
-            end,debug.traceback)
-            if not ok then log('DIAGNOSTIC_FINISH_ERROR '..label..' '..failure) end
-        end
-        log('DIAGNOSTIC_END '..label..' ticks='..watch.ticks..' reason='..reason..' cancelled='..tostring(cancelled))
-        return true
-    end
-    watch.handle=Timers.loop(50,function()
-        
-        if quiesced or watch.epoch~=epoch then return stop('MAP_CHANGED',false) end
-        if watch.stopped then return true end
-        local ok,result=xpcall(function()
-            assert(IsInGameThread(),'Diagnostic tick outside game thread')
-            if not valid(watch.player) or watch.player:GetAddress()~=watch.address then
-                return stop('PLAYER_CHANGED',false)
-            end
-            if watch.cancelled then return stop('CANCELLED',true) end
-            watch.ticks=watch.ticks+1
-            local done=tick(watch)
-            if done or watch.ticks>=limit then return stop('COMPLETE',true) end
-            return false
-        end,debug.traceback)
-        if not ok then
-            log('DIAGNOSTIC_ERROR '..label..' '..result)
-            
-            local canTouch=watch.epoch==epoch and valid(watch.player) and watch.player:GetAddress()==watch.address
-            return stop('ERROR',canTouch)
-        end
-        return result
-    end)
-    log('DIAGNOSTIC_BEGIN '..label..' limit='..limit..' delay_ms=50')
-end
-local faces={['+X']=vector(1,0,0),['-X']=vector(-1,0,0),['+Y']=vector(0,1,0),
-    ['-Y']=vector(0,-1,0),['+Z']=vector(0,0,1),['-Z']=vector(0,0,-1)}
-local viewIndex,selectedView,woodGranted=0,nil,false
-local function walkCheck()
-    if not diagnosticAvailable() then return end
-    local env=active();assert(not env.controller:IsMoveInputIgnored(),'Close native menus before walking')
-    local direction
-    if selectedView then direction=faces[selectedView.walk] else
-        local yaw=math.rad(env.controller:GetControlRotation().Yaw)
-        direction=vector(math.cos(yaw),math.sin(yaw),0)
-    end
-    local p=env.player:K2_GetActorLocation()
-    log(string.format('FREE_WALK_DIRECTION %.0f,%.0f,%.0f',direction.X,direction.Y,direction.Z))
-    runDiagnostic('FREE_WALK',60,env,{start=vector(p.X,p.Y,p.Z)},function(w)
-        w.player:AddMovementInput(direction,1.0,false)
-    end,function(w,reason)
-        local q=w.player:K2_GetActorLocation()
-        log(string.format('FREE_WALK %s moved_cm=%.3f position=%.3f,%.3f,%.3f',reason,
-            math.sqrt((q.X-w.start.X)^2+(q.Y-w.start.Y)^2),q.X,q.Y,q.Z))
-    end)
-end
-
-local function viewConfig()
-    local f=assert(io.open(base..'/views.txt','rb'),'No view preset file')
-    local text=f:read(16385);f:close();assert(#text<=16384,'View file too large')
-    text=text:gsub('\r\n','\n');local header,body=text:match('^([^\n]+)\n(.*)$')
-    assert(header=='views-v1|'..WORLD,'View world/header mismatch')
-    local result,seen={},{}
-    local function xyz(s,bound,integer)
-        local x,y,z=s:match('^([+-]?%d+%.?%d*),([+-]?%d+%.?%d*),([+-]?%d+%.?%d*)$')
-        x,y,z=tonumber(x),tonumber(y),tonumber(z)
-        assert(x and y and z and math.max(math.abs(x),math.abs(y),math.abs(z))<=bound,'View coordinate bounds')
-        if integer then assert(x%1==0 and y%1==0 and z%1==0,'View cell must be integral') end
-        return vector(x,y,z)
-    end
-    for row in body:gmatch('[^\n]+') do
-        local name,anchor,standing,face,target,walk=row:match('^([%w_-]+)|([^|]+)|([^|]+)|([^|]+)|([^|]+)|([^|]+)$')
-        assert(name and #name<=48 and not seen[name],'Invalid/duplicate view name')
-        assert(faces[face] or face=='terrain','Unknown view face')
-        assert(walk=='+X' or walk=='-X' or walk=='+Y' or walk=='-Y','Unknown walk axis')
-        result[#result+1]={name=name,anchor=xyz(anchor,100000,true),standing=xyz(standing,20,false),
-            face=face,target=xyz(target,20,face~='terrain'),walk=walk}
-        seen[name]=true;assert(#result<=32,'Too many views')
-    end
-    assert(#result>0,'Empty view file');return result
-end
-local function presetPosition(v,half)
-    return vector((v.anchor.X+v.standing.X)*SIZE+50,(v.anchor.Y+v.standing.Y)*SIZE+50,
-        (v.anchor.Z+v.standing.Z+1)*SIZE+half+5)
-end
-local function presetTarget(v)
-    local n=faces[v.face] or vector(0,0,0)
-    local p=vector((v.anchor.X+v.target.X)*SIZE+50+n.X*50,
-        (v.anchor.Y+v.target.Y)*SIZE+50+n.Y*50,(v.anchor.Z+v.target.Z)*SIZE+50+n.Z*50)
-    return phaseC and phaseC:viewPoint(v,p)or p
-end
-local function capsuleClear(p,env)
-    local r=env.player.CapsuleComponent:GetScaledCapsuleRadius()+2
-    local h=env.player.CapsuleComponent:GetScaledCapsuleHalfHeight()+2
-    for _,c in pairs(cells) do
-        local dx=math.max(math.abs(p.X-(c.x*SIZE+50))-50,0)
-        local dy=math.max(math.abs(p.Y-(c.y*SIZE+50))-50,0)
-        assert(dx*dx+dy*dy>=r*r or math.abs(p.Z-(c.z*SIZE+50))>=h+50,'View capsule intersects '..key(c.x,c.y,c.z))
-    end
-end
-local function aimPreset(env,v)
-    local p=env.controller.PlayerCameraManager:GetCameraLocation();local t=presetTarget(v)
-    local x,y,z=t.X-p.X,t.Y-p.Y,t.Z-p.Z
-    local pitch=math.deg(math.atan(z,math.sqrt(x*x+y*y)))
-    assert(math.abs(pitch)<=80,'View pitch exceeds native diagnostic limit')
-    env.controller:SetControlRotation({Pitch=pitch,Yaw=math.deg(math.atan(y,x)),Roll=0})
-end
-local function reportPreset(env,v)
-    local camera=env.controller.PlayerCameraManager;local p,r=camera:GetCameraLocation(),camera:GetCameraRotation()
-    local hit=trace(env);local matched=false;local info='miss'
-    if hit then
-        local c=hitChunk(hit);local n,h=hit.ImpactNormal,hit.ImpactPoint
-        if v.face=='terrain' then
-            local t=presetTarget(v)
-            matched=not c and (h.X-t.X)^2+(h.Y-t.Y)^2+(h.Z-t.Z)^2<=225
-        else
-            local wanted=key(v.anchor.X+v.target.X,v.anchor.Y+v.target.Y,v.anchor.Z+v.target.Z)
-            local axis=faces[v.face]
-            matched=c and c.keys[hit.Item]==wanted and n.X*axis.X+n.Y*axis.Y+n.Z*axis.Z>=0.9 or false
-        end
-        local component=hit.Component:Get()
-        info=string.format('component=%s item=%s cell=%s impact=%.3f,%.3f,%.3f normal=%.3f,%.3f,%.3f',
-            valid(component) and component:GetFullName() or 'none',tostring(hit.Item),c and tostring(c.keys[hit.Item]) or 'native',
-            h.X,h.Y,h.Z,n.X,n.Y,n.Z)
-    end
-    log(string.format('VIEW_READY name=%s matched=%s face=%s camera=%.3f,%.3f,%.3f yaw=%.3f pitch=%.3f %s',
-        v.name,tostring(matched),v.face,p.X,p.Y,p.Z,r.Yaw,r.Pitch,info))
-end
-local function applyView(delta)
-    if not diagnosticAvailable() then return end
-    local ok,views=pcall(viewConfig)
-    if not ok then log('VIEW_CONFIG_REJECT '..tostring(views));return end
-    local env=active();assert(not env.controller:IsMoveInputIgnored(),'Close menus before applying a view')
-    viewIndex=(viewIndex+delta-1)%#views+1;local v=views[viewIndex];selectedView=v
-    local movement=env.player.CharacterMovement
-    local p=presetPosition(v,env.player.CapsuleComponent:GetScaledCapsuleHalfHeight());capsuleClear(p,env)
-    local watch={stage='drop',env=env,view=v,position=p,stable=0}
-    if movement.MovementMode==6 or movement.MovementMode==5 then
-        movement:SetMovementMode(3,0);log('VIEW_RELEASE_CUSTOM_MODE native SetMovementMode Falling')
-    end
-    runDiagnostic('TEST_VIEW',40,env,watch,function(w)
-        local mode=w.player.CharacterMovement.MovementMode
-        if w.stage=='drop' then
-            if mode==6 then assert(w.ticks<10,'View could not release custom movement');return end
-            local hit={};w.player:K2_SetActorLocation(w.position,false,hit,true)
-            log('VIEW_SETUP_TELEPORT '..w.view.name);w.stage='settle';return
-        end
-        if w.stage=='settle' then
-            local z=w.player:K2_GetActorLocation().Z
-            w.stable=mode==1 and w.lastZ and math.abs(z-w.lastZ)<=1 and w.stable+1 or 0;w.lastZ=z
-            if w.stable>=2 then aimPreset(w.env,w.view);w.stage='aim';w.at=w.ticks end
-        elseif w.stage=='aim' then
-
-            aimPreset(w.env,w.view)
-            if w.ticks-w.at>=20 then w.stage='report';w.at=w.ticks end
-        elseif w.stage=='report' and w.ticks-w.at>=2 then
-            reportPreset(w.env,w.view);w.ready=true;return true
-        end
-    end,function(w,reason)
-        if not w.ready then log('VIEW_NOT_READY '..w.view.name..' reason='..reason..' stage='..w.stage) end
-    end)
-end
-local function woodFixture()
-    local env=active();if woodGranted then log('NATIVE_FIXTURE_REJECT already_granted');return end
-    local inventory=env.controller:GetPalPlayerState():GetInventoryData()
-    assert(valid(inventory),'Native inventory absent');woodGranted=true
-    for _,name in ipairs({'Wood','Stone'}) do
-        local item=UE.FindOrAddFName(name);local before=inventory:CountItemNum(item)
-        inventory:AddItem_ServerInternal(item,2,false,0.0,true)
-        local after=inventory:CountItemNum(item)
-        log('NATIVE_FIXTURE '..name..' before='..before..' after='..after..' '..(after==before+2 and 'PASS' or 'FAIL'))
-    end
-end
 nativeDirtInventory=function(env,blockType)
     signature('/Script/Pal.PalPlayerController:GetPalPlayerState',{'ReturnValue'})
     signature('/Script/Pal.PalPlayerState:GetInventoryData',{'ReturnValue'})
@@ -1240,238 +1141,6 @@ nativeDirtRemoval=function(env,inventory,item)
     local g=library:NewGuid();local request={A=g.A,B=g.B,C=g.C,D=g.D}
     return network,request,selected
 end
-local function dirtFixture()
-    if not diagnosticAvailable() then return end
-    local env=active()
-    if testGranted then log('TEST_GRANT_REJECT once_per_process');return end
-    testGranted=true
-    signature('/Script/Engine.DataTableFunctionLibrary:DoesDataTableRowExist',{'Table','RowName','ReturnValue'})
-    local table=StaticFindObject('/Game/Pal/DataTable/Item/DT_ItemDataTable.DT_ItemDataTable')
-    local library=UE.Object('/Script/Engine.Default__DataTableFunctionLibrary')
-    assert(valid(table) and valid(library),'Native item table absent')
-    for i,definition in ipairs(registry)do if i>9 then break end
-        local inventory,item=nativeDirtInventory(env,i);local before=inventory:CountItemNum(item)
-        assert(library:DoesDataTableRowExist(table,item),'Item row absent '..definition.item)
-        local result=inventory:AddItem_ServerInternal(item,64,false,0.0,true)
-        local after=inventory:CountItemNum(item)
-        log('TEST_GRANT '..definition.item..' before='..before..' requested=64 after='..after..' result='..tostring(result))
-        assert(after==before+64,'Test grant failed '..definition.item)
-    end
-    log('TEST_GRANT PASS types='..math.min(9,#registry))
-end
-local function inventoryMetadata()
-    local env=active();local inventory,item=nativeDirtInventory(env)
-    log('DIRT_NATIVE_COUNT '..inventory:CountItemNum(item))
-    for _,name in ipairs({'PalPlayerInventoryData','PalItemContainer','PalItemSlot','PalItemContainerMultiHelper',
-        'PalNetworkItemComponent','PalNetworkPlayerComponent','PalNetworkComponentUtility','PalStaticItemDataBase',
-        'PalItemSlotIdAndNum','PalItemSlotId','PalContainerId','PalItemId'}) do
-        local class=StaticFindObject('/Script/Pal.'..name)
-        if valid(class) then
-            log('ITEM_META_CLASS '..class:GetFullName())
-            if name~='PalItemSlotIdAndNum' and name~='PalItemSlotId' and name~='PalContainerId' and name~='PalItemId' then
-                class:ForEachFunction(function(fn)
-                    log('ITEM_META_FUNCTION '..fn:GetFullName())
-                    fn:ForEachProperty(function(p) log('ITEM_META_PARAMETER '..p:GetFullName()) end)
-                end)
-            end
-            class:ForEachProperty(function(p) log('ITEM_META_PROPERTY '..p:GetFullName()) end)
-        else log('ITEM_META_CLASS_MISSING '..name) end
-    end
-    signature('/Script/Engine.Actor:GetComponentByClass',{'ComponentClass','ReturnValue'})
-    local networkClass=UE.Object('/Script/Pal.PalNetworkItemComponent')
-    local network=env.controller:GetComponentByClass(networkClass)
-    log('ITEM_META_LOCAL_NETWORK '..(valid(network) and network:GetFullName() or 'absent'))
-    
-    for _,name in ipairs({'/Script/Pal.PalUtility:GetNetworkTransmitterByPlayerCharacter',
-        '/Script/Pal.PalNetworkTransmitter:GetItem','/Script/Pal.PalPlayerInventoryData:TryGetContainerFromStaticItemID',
-        '/Script/Pal.PalItemContainer:Num','/Script/Pal.PalItemContainer:Get',
-        '/Script/Pal.PalItemSlot:GetItemId','/Script/Pal.PalItemSlot:GetSlotId',
-        '/Script/Pal.PalItemSlot:GetStackCount','/Script/Engine.KismetGuidLibrary:NewGuid'}) do
-        local fn=StaticFindObject(name);assert(valid(fn),'Native route absent '..name)
-        log('DIRT_ROUTE_FUNCTION '..fn:GetFullName())
-        fn:ForEachProperty(function(p) log('DIRT_ROUTE_PARAMETER '..p:GetFullName()) end)
-    end
-    signature('/Script/Pal.PalUtility:GetNetworkTransmitterByPlayerCharacter',{'Player','ReturnValue'})
-    signature('/Script/Pal.PalNetworkTransmitter:GetItem',{'ReturnValue'})
-    signature('/Script/Pal.PalPlayerInventoryData:TryGetContainerFromStaticItemID',{'StaticItemId','OutContainer','ReturnValue'})
-    signature('/Script/Pal.PalItemContainer:Num',{'ReturnValue'})
-    signature('/Script/Pal.PalItemContainer:Get',{'Index','ReturnValue'})
-    signature('/Script/Pal.PalItemSlot:GetItemId',{'ReturnValue'})
-    signature('/Script/Pal.PalItemSlot:GetSlotId',{'ReturnValue'})
-    signature('/Script/Pal.PalItemSlot:GetStackCount',{'ReturnValue'})
-    signature('/Script/Engine.KismetGuidLibrary:NewGuid',{'ReturnValue'})
-    local utility=UE.Object('/Script/Pal.Default__PalUtility');assert(valid(utility),'PalUtility absent')
-    local transmitter=utility:GetNetworkTransmitterByPlayerCharacter(env.player)
-    assert(valid(transmitter) and transmitter:HasAuthority(),'Local authority transmitter absent')
-    assert(transmitter:GetWorld():GetAddress()==env.world:GetAddress(),'Transmitter world mismatch')
-    network=transmitter:GetItem();assert(valid(network),'Local item component absent')
-    log('DIRT_ROUTE_COMPONENT '..network:GetFullName()..' transmitter='..transmitter:GetFullName())
-    local out={};local found=inventory:TryGetContainerFromStaticItemID(item,out)
-    local container=out.OutContainer
-    log('DIRT_ROUTE_CONTAINER found='..tostring(found)..' valid='..tostring(valid(container)))
-    if found then
-        assert(valid(container),'Native container output absent')
-        local size=container:Num();assert(size>=0 and size<=1024,'Native slot count exceeds bound')
-        local sum=0
-        for i=0,size-1 do
-            local slot=container:Get(i)
-            if valid(slot) and str(slot:GetItemId().StaticId)=='MC_Dirt' then
-                local n=slot:GetStackCount();local id=slot:GetSlotId();local guid=id.ContainerId.ID
-                assert(id.SlotIndex==i,'Native slot identity mismatch')
-                log('DIRT_ROUTE_SLOT index='..i..' count='..n..' guid='..guid.A..','..guid.B..','..guid.C..','..guid.D)
-                sum=sum+n
-            end
-        end
-        assert(sum==inventory:CountItemNum(item),'Native slot/count mismatch')
-        log('DIRT_ROUTE_SLOT_SUM '..sum)
-    end
-    local library=UE.Object('/Script/Engine.Default__KismetGuidLibrary');assert(valid(library),'Native Guid library absent')
-    local guid=library:NewGuid()
-    assert(type(guid.A)=='number' and type(guid.B)=='number' and type(guid.C)=='number' and type(guid.D)=='number',
-        'Native request Guid fields unavailable')
-    log('DIRT_ROUTE_GUID_READ_OK; no inventory mutation performed')
-end
-local function flatTestRow(env)
-    local p=env.player:K2_GetActorLocation()
-    local ignored={env.player}
-    for _,chunk in pairs(chunks) do ignored[#ignored+1]=chunk.actor end
-    local system=UE.GetKismetSystemLibrary();local colour={R=0,G=0,B=0,A=0}
-    for _,offset in ipairs({{6,0},{-6,0},{0,6},{0,-6},{10,8},{-10,8},{10,-8},{-10,-8}}) do
-        local x,y=math.floor(p.X/SIZE)+offset[1],math.floor(p.Y/SIZE)+offset[2]
-        local row,low,high={},math.huge,-math.huge
-        local all=true
-        for i=0,math.min(9,#registry)-1 do
-            local xx=x+i;local hit={}
-            if not system:LineTraceSingle(env.player,vector(xx*SIZE+50,y*SIZE+50,p.Z+2000),
-                vector(xx*SIZE+50,y*SIZE+50,p.Z-4000),0,false,ignored,0,hit,true,colour,colour,0) then all=false;break end
-            low=math.min(low,hit.ImpactPoint.Z);high=math.max(high,hit.ImpactPoint.Z)
-            row[#row+1]={x=xx,y=y,z=math.ceil(hit.ImpactPoint.Z/SIZE),debug=false,type=i+1}
-        end
-        if all and high-low<=40 then
-            local z=math.ceil(high/SIZE);local clear=true
-            for _,c in ipairs(row) do c.z=z;if cells[key(c.x,c.y,c.z)] or intersectsPlayer(c,env) then clear=false end end
-            if clear then log('SELF_TEST_FLAT_GROUND height_range_cm='..(high-low));return row end
-        end
-    end
-    error('Self-test needs a clear flat 9m row nearby')
-end
-selfTest=function()
-    local env=active();local rowOK,row=pcall(flatTestRow,env)
-    if not rowOK then
-        local before={};for _,k in ipairs(sorted(cells))do before[#before+1]=CellState.row(cells[k],registry[cells[k].type or 1].name)end
-        save();local loaded=assert(decode(read(path)),'F5 state sidecar decode failed');local after={}
-        for _,k in ipairs(sorted(loaded))do after[#after+1]=CellState.row(loaded[k],registry[loaded[k].type or 1].name)end
-        assert(J.encode(before)==J.encode(after),'F5 state conservation failed')
-        log('SELF_TEST PASS STATE_V4_CONSERVATION cells='..#before..' flat_fixture=skipped')
-        log('SELF_TEST_SKIP_BLOCK_AREA '..tostring(row));return false
-    end
-    local before={};local baseline=count(cells);local existing={};for k,c in pairs(cells)do existing[k]={x=c.x,y=c.y,z=c.z,type=c.type,state=J.encode(c.state or{})}end
-    for i=1,math.min(9,#registry)do local inv,item=nativeDirtInventory(env,i);before[i]=inv:CountItemNum(item);assert(before[i]>=3,'Grant test kit first (F3)') end
-    local previousReturns=directReturns;directReturns=true
-    local owned={}
-    local passed,failure=xpcall(function()
-        for _,c in ipairs(row) do
-            assert(not cells[key(c.x,c.y,c.z)],'Self-test target no longer empty')
-            assert(placeCell(c,env),'Self-test placement did not settle')
-            local k=key(c.x,c.y,c.z);owned[k]=true
-            local inv,item=nativeDirtInventory(env,c.type)
-            assert(cells[k].type==c.type and inv:CountItemNum(item)==before[c.type]-1,'Row type/count mismatch')
-            log('SELF_TEST PASS place '..registry[c.type].name)
-        end
-        for _,c in ipairs(row) do
-            local k=key(c.x,c.y,c.z);assert(owned[k]and not existing[k]and cells[k]and cells[k].type==c.type,'Self-test may only return its own new cell');assert(returnCell(k,env),'Self-test return did not settle');owned[k]=nil
-            local inv,item=nativeDirtInventory(env,c.type)
-            assert(not cells[k] and inv:CountItemNum(item)==before[c.type],'Break/count mismatch')
-            log('SELF_TEST PASS return '..registry[c.type].name..' mode=direct')
-        end
-        local anchor=row[1]
-        for i=1,3 do
-            local c={x=anchor.x,y=anchor.y,z=anchor.z+i-1,debug=false,type=i}
-            local k=key(c.x,c.y,c.z);assert(not cells[k],'Stack target occupied')
-            assert(placeCell(c,env));owned[k]=true
-            assert(cells[k].type==i,'Stack type mismatch')
-        end
-        log('SELF_TEST PASS mixed_stack height=3')
-        for i=3,1,-1 do
-            local k=key(anchor.x,anchor.y,anchor.z+i-1);assert(owned[k]and not existing[k],'Self-test stack ownership missing');assert(returnCell(k,env));owned[k]=nil
-        end
-        assert(count(cells)==baseline,'Cleanup cell count mismatch')
-        for k,c in pairs(existing)do assert(cells[k]and cells[k].type==c.type and J.encode(cells[k].state or{})==c.state,'Pre-existing cell changed '..k)end
-        for i=1,math.min(9,#registry)do local inv,item=nativeDirtInventory(env,i);assert(inv:CountItemNum(item)==before[i],'Final inventory mismatch') end
-        log('SELF_TEST PASS cleanup counts_conserved types='..math.min(9,#registry)..' pre_existing_preserved='..baseline)
-    end,debug.traceback)
-    directReturns=previousReturns
-    if not passed then
-        log('SELF_TEST FAIL '..failure)
-        if not inventoryTransaction then
-            for _,k in ipairs(sorted(owned)) do if cells[k]and not existing[k] then pcall(returnCell,k,env) end end
-        end
-        error(failure)
-    end
-    log('SELF_TEST PASS COMPLETE')
-end
-houseTest=function()
-    local env=active();local row=flatTestRow(env);local a=row[1];local plan={}
-    for x=0,4 do for y=0,4 do
-        plan[#plan+1]={x=a.x+x,y=a.y+y,z=a.z,debug=false,type=typeByName.oak_planks}
-        if x==0 or x==4 or y==0 or y==4 then
-            for h=1,3 do
-                if not(x==2 and y==0 and h<3) then
-                    local t=(x==0 or x==4) and (y==0 or y==4) and 'oak_log' or (h==2 and 'glass' or 'cobblestone')
-                    plan[#plan+1]={x=a.x+x,y=a.y+y,z=a.z+h,debug=false,type=typeByName[t]}
-                end
-            end
-        end
-        plan[#plan+1]={x=a.x+x,y=a.y+y,z=a.z+4,debug=false,type=typeByName.oak_planks}
-    end end
-    plan[#plan+1]={x=a.x+1,y=a.y+1,z=a.z+1,debug=false,type=typeByName.crafting_table}
-    local needed={}
-    for _,c in ipairs(plan) do assert(not cells[key(c.x,c.y,c.z)] and not intersectsPlayer(c,env),'House footprint occupied');needed[c.type]=(needed[c.type] or 0)+1 end
-    for t,n in pairs(needed) do local inv,item=nativeDirtInventory(env,t);assert(inv:CountItemNum(item)>=n,'Insufficient house materials; grant kit') end
-    for _,c in ipairs(plan) do assert(placeCell(c,env),'House placement failed') end
-    log('HOUSE_TEST PASS placed='..#plan..' anchor='..key(a.x,a.y,a.z))
-end
-local probeRegistered=false
-local function houseView()
-    if not diagnosticAvailable() then return end
-    local env=active();local tableCell
-    for _,k in ipairs(sorted(cells)) do
-        if cells[k].type==typeByName.crafting_table then tableCell=cells[k];break end
-    end
-    assert(tableCell,'Build the F6 house before using F9')
-    local target=vector((tableCell.x+1.5)*SIZE,(tableCell.y+1.5)*SIZE,(tableCell.z+1.5)*SIZE)
-    local p=vector(target.X+650,target.Y-600,target.Z)
-    local hit={};local color={R=0,G=0,B=0,A=0};local ignore={env.player}
-    for _,chunk in pairs(chunks) do ignore[#ignore+1]=chunk.actor end
-    local found=UE.GetKismetSystemLibrary():LineTraceSingle(env.player,vector(p.X,p.Y,p.Z+1000),
-        vector(p.X,p.Y,p.Z-2000),0,false,ignore,0,hit,true,color,color,0)
-    assert(found,'House view ground absent')
-    p.Z=hit.ImpactPoint.Z+env.player.CapsuleComponent:GetScaledCapsuleHalfHeight()+5
-    capsuleClear(p,env)
-    local out={};env.player:K2_SetActorLocation(p,false,out,true)
-    runDiagnostic('HOUSE_VIEW',20,env,{},function(w)
-        local camera=env.controller.PlayerCameraManager:GetCameraLocation()
-        local x,y,z=target.X-camera.X,target.Y-camera.Y,target.Z-camera.Z
-        env.controller:SetControlRotation({Pitch=math.deg(math.atan(z,math.sqrt(x*x+y*y))),Yaw=math.deg(math.atan(y,x)),Roll=0})
-        return w.ticks>=8
-    end,function() log('HOUSE_VIEW_READY') end)
-end
-local function probeValue(v,depth)
-    depth=depth or 0
-    local ok,result=pcall(function()
-        if type(v)=='string' or type(v)=='number' or type(v)=='boolean' then return tostring(v) end
-        if depth>1 then return tostring(v) end
-        local parts={}
-        for _,field in ipairs({'X','Y','Z','Num','SlotId','StaticItemId','StaticId','Count','SlotIndex','ContainerId','ID'}) do
-            local good,value=pcall(function()return v[field]end)
-            if good and value~=nil then parts[#parts+1]=field..'='..probeValue(value,depth+1) end
-        end
-        if #parts>0 then return '{'..table.concat(parts,',')..'}' end
-        if type(v)=='table' then for i,value in ipairs(v) do if i<=4 then parts[#parts+1]=probeValue(value,depth+1) end end;return '['..table.concat(parts,',')..']' end
-        return tostring(v)
-    end)
-    return ok and result or '<unreadable>'
-end
 local uiKit,uiWidgets
 local function safe(action,loadProbe,recoverable,onMasterTick)
     if quiesced or transitioning or(restoring and not loadProbe)or busy or disabled then return end
@@ -1482,6 +1151,10 @@ local function safe(action,loadProbe,recoverable,onMasterTick)
     local function run()
         if quiesced or transitioning then busy=false;return end
         if uiAction and uiKit and uiKit.input57 and uiGeneration~=uiKit.input57.serial then busy=false;return end
+        if(uiAction or(uiKit and uiKit.input57 and uiKit.input57.owner))and UE.nativeUI43 then
+            local env=environment()
+            if env and UE.nativeUI43:state43(env.controller).owner then busy=false;return end
+        end
         local ok,error= xpcall(action,debug.traceback)
         busy=false
         if not ok then
@@ -1536,24 +1209,6 @@ UE.uiCache51=UE.dofileJ(base..'/ui_cache.lua')({base=base,UE=UE,valid=valid,log=
     epoch=function()return epoch end,environment=environment,scale=function(env)return uiKit:metrics(env)end,locale=function()UE.language57:refresh();return UE.language57.generation end,quiesced=function()return quiesced or transitioning end})
 local function createUI(env,name,kind)return UE.uiCache51:get(env,name,kind)end
 function UE.hideUI51(w)return UE.uiCache51:hide(w)end
-local function uiProbe()
-    local env=active()
-    if uiStage=='failed' then log('UI_PROBE_STOPPED');return end
-    if ui and ui.kind=='probe' then
-        ui.widget:RemoveFromParent()
-        ui=nil;probeRemovedAt=os.time();uiStage='removed'
-        log('UI_PROBE_REMOVED wait_seconds=60');return
-    end
-    if uiStage=='removed' then
-        local seconds=os.time()-probeRemovedAt
-        if seconds<60 then log('UI_PROBE_WAIT seconds='..seconds);return end
-        uiStage='passed';log('UI_PROBE_PASS removed_and_game_alive_seconds='..seconds);return
-    end
-    if uiStage=='passed' then log('UI_PROBE_ALREADY_PASSED');return end
-    local ok,result=xpcall(function() return createUI(env,'WBP_MCProbe','probe') end,debug.traceback)
-    if not ok or not result then uiStage='failed';log('UI_PROBE_FAIL '..tostring(result));return end
-    ui=result;uiStage='shown'
-end
 UE.widgetNodes58={}
 Timers.onEpoch('widget-node-maps',function()UE.widgetNodes58={}end)
 uiWidgets=function(widget)
@@ -1617,105 +1272,40 @@ end
 local function bind(k,action,allowMenu,modifiers,loadProbe,recoverable)
     modifiers=modifiers or{}
     assert(not IsKeyBindRegistered(k,modifiers),'Key conflict '..k)
+    local priority231=k==Key.UP_ARROW or k==Key.DOWN_ARROW or k==Key.LEFT_ARROW or k==Key.RIGHT_ARROW or k==Key[config.steve_perspective_key or 'F5']
     Timers.key(k,modifiers,function()
-        safe(function()
+
+        if k==Key.Q and not (quiesced or transitioning or restoring or disabled
+            or (phaseB and phaseB.open)or (phaseD and phaseD.open)
+            or (uiKit and uiKit.input57 and uiKit.input57.owner))then
+            UE.sphereEdge315={epoch=epoch,at=os.clock()}
+        end
+        local function invoke231()
             local env=loadProbe and loadEnvironment()or environment()
             if not env then return end
+            if UE.nativeUI43 and UE.nativeUI43:state43(env.controller).owner then return end
             if uiKit and uiKit:editing() and #modifiers==0 then
                 return 
             end
             if not allowMenu and env.controller:IsMoveInputIgnored() then return end
             action()
-        end,loadProbe,recoverable)
-    end)
-end
-local wallAnchor
-local function wallFixture()
-    local env=active();local row=flatTestRow(env);wallAnchor=row[1]
-    for i=1,4 do row[i].type=typeByName.dirt;assert(placeCell(row[i],env),'Wall fixture placement failed')end
-    local f=assert(io.open(base..'/views.txt','wb'))
-    local anchor=key(wallAnchor.x,wallAnchor.y,wallAnchor.z)
-    f:write('views-v1|'..WORLD..'\nwall_south|'..anchor..'|1.5,-3,0|-Y|1,0,0|+Y\nwall_north|'..anchor..'|1.5,5,0|+Y|1,0,0|-Y\n');f:close()
-    viewIndex=0;applyView(1);log('PAL_WALL_BUILT width=4 height=1 anchor='..anchor)
-end
-local function wallFollow()
-    assert(wallAnchor,'Create wall fixture first')
-    local env=active();local stamp=epoch;applyView(1)
-    Timers.after(2500,function()
-        if stamp~=epoch or quiesced or transitioning then return end
-        local current=environment();if not current or diagnostic then log('PAL_WALL_UNAVAILABLE view-not-ready');return end
-        local pal=current.controller.BP_OtomoPalHolderComponent:TryGetCurrentSelectPalActor()
-        if not valid(pal) then log('PAL_WALL_UNAVAILABLE no-active-pal');return end
-        local start=pal:K2_GetActorLocation()
-        runDiagnostic('PAL_WALL',300,current,{pal=pal,start=start,last=start,maxStep=0,crossed=false,around=false},function(w)
-            if not valid(w.pal) then return true end
-            local p=w.pal:K2_GetActorLocation()
-            local dx,dy,dz=p.X-w.last.X,p.Y-w.last.Y,p.Z-w.last.Z
-            w.maxStep=math.max(w.maxStep,math.sqrt(dx*dx+dy*dy+dz*dz));w.last=vector(p.X,p.Y,p.Z)
-            local y=wallAnchor.y*SIZE
-            if p.Y>=y-100 and p.Y<=y+200 then
-                if p.X<wallAnchor.x*SIZE-30 or p.X>(wallAnchor.x+4)*SIZE+30 then w.around=true end
+        end
+        if not priority231 then safe(invoke231,loadProbe,recoverable);return end
+        if quiesced or transitioning or restoring or disabled or inventoryTransaction or (phaseB and phaseB.open)or(phaseD and phaseD.open)then return end
+        local stamp,world,serial=os.clock(),epoch,uiKit and uiKit.input57 and uiKit.input57.serial
+        local tries=0
+        local function dispatch231()
+            if world~=epoch or os.clock()-stamp>.22 or quiesced or transitioning or restoring or disabled or inventoryTransaction then return end
+            if (phaseB and phaseB.open)or(phaseD and phaseD.open)or(uiKit and uiKit.input57 and (uiKit.input57.serial~=serial or uiKit.input57.owner))then return end
+            if busy then
+                tries=tries+1
+                if tries<=4 then Timers.after(16,dispatch231,'play-key231')end
+                return
             end
-            w.crossed=w.crossed or (w.start.Y<y and p.Y>y+100)
-            if w.ticks%20==0 then log(string.format('PAL_WALL_POSITION t=%.1f x=%.1f y=%.1f z=%.1f',w.ticks*.05,p.X,p.Y,p.Z))end
-            return w.crossed and w.around
-        end,function(w)
-            log('PAL_WALL_RESULT '..(w.crossed and w.around and w.maxStep<250 and 'PASS_WALK_AROUND' or 'FAIL_OR_INCONCLUSIVE')..
-                ' crossed='..tostring(w.crossed)..' around='..tostring(w.around)..' max_step_cm='..string.format('%.1f',w.maxStep))
-        end)
+            safe(invoke231,loadProbe,true,true)
+        end
+        Timers.deferInput(dispatch231,false)
     end)
-end
-if config.legacy_debug_keys then
-bind(Key.NUM_ONE,place);bind(Key.NUM_SEVEN,breakBlock)
-bind(Key.NUM_NINE,smoke)
-bind(Key.NUM_FIVE,fill);bind(Key.NUM_ZERO,clearDebug);bind(Key.MULTIPLY,status)
-assert(Key.DIVIDE~=nil,'NumDivide key unavailable')
-bind(Key.DIVIDE,function() active();log('MANUAL_INIT_READY') end)
-bind(Key.PAGE_DOWN,function() cameraInput(-10,0) end)
-bind(Key.PAGE_UP,function() cameraInput(10,0) end)
-bind(Key.HOME,function() cameraInput(0,-10) end)
-bind(Key.END,function() cameraInput(0,10) end)
-bind(Key.NUM_EIGHT,walkCheck)
-assert(Key.ADD and Key.SUBTRACT and Key.F2,'Task6A keys unavailable')
-bind(Key.ADD,function() applyView(1) end);bind(Key.SUBTRACT,function() applyView(-1) end)
-bind(Key.F2,function()
-    local env=active();local selected
-    for _,parameter in ipairs(env.player.LoadoutSelectorComponent:GetWeaponList()) do
-        local good,w=pcall(function()return parameter:get()end);if not good then w=parameter end
-        if valid(w) and w:GetItemId().StaticId:ToString():lower():find('pickaxe',1,true) then selected=w:GetLoadoutSelectorIndex()+1 end
-    end
-    assert(selected,'Smoke test needs a native pickaxe in one of the four weapon slots')
-    phaseA:select(selected);log('MC_PICKAXE_READY slot='..selected)
-end)
-assert(Key.F3 and Key.F4,'Dirt setup keys unavailable')
-bind(Key.F3,dirtFixture)
-local miningFixtureIndex=0
-bind(Key.F4,function()
-    miningFixtureIndex=miningFixtureIndex+1
-    assert(miningFixtureIndex<=4,'Four mining fixtures already created')
-    local env=active();local row=flatTestRow(env);local c=row[1]
-    c.type=(miningFixtureIndex%2==1) and typeByName.dirt or typeByName.stone
-    assert(placeCell(c,env),'Mining fixture did not settle')
-    local f=assert(io.open(base..'/views.txt','wb'))
-    f:write('views-v1|'..WORLD..'\nmining_'..miningFixtureIndex..'|'..c.x..','..c.y..','..c.z..'|2,-1,0|+X|0,0,0|-X\n');f:close()
-    viewIndex=0;applyView(1)
-    log('MC_FIXTURE '..miningFixtureIndex..' type='..registry[c.type].name..' cell='..key(c.x,c.y,c.z))
-end)
-bind(Key.F6,wallFixture)
-bind(Key.F7,function()
-    local env=active();selectedType=selectedType%#registry+1
-    log('SELECTED_BLOCK '..registry[selectedType].label);updateHotbar(env)
-end)
-bind(Key.F11,uiProbe)
-bind(Key.F9,wallFollow)
-bind(Key.F1,function()
-    local env=active();previewEnabled=not previewEnabled
-    if not liveHandle then startLiveTimer(env) end
-    if previewEnabled and not preview then makePreview(env) end
-    log('PREVIEW_ENABLED '..tostring(previewEnabled))
-end)
-assert(Key.DECIMAL~=nil,'NumDecimal key unavailable')
-bind(Key.DECIMAL,function() if diagnostic then diagnostic.cancelled=true;log('DIAGNOSTIC_CANCEL_REQUEST') end end)
 end
 local function overlayCube(env)
     local gameplay=UE.Object('/Script/Engine.Default__GameplayStatics')
@@ -1729,7 +1319,7 @@ local function overlayCube(env)
     actor:SetActorScale3D(vector(1.005,1.005,1.005));actor:SetActorHiddenInGame(true)
     return {actor=actor,component=component}
 end
-if config.task19_ui then uiKit=UE.dofileJ(base..'/ui_kit.lua')({UE=UE,base=base,config=config,valid=valid,log=log,widgets=uiWidgets,
+if config.task19_ui then uiKit=UE.dofileJ(base..'/ui_kit.lua')({UE=UE,base=base,environment=environment,quiesced=function()return quiesced or transitioning end,config=config,valid=valid,log=log,widgets=uiWidgets,
     epoch=function()return epoch end,nativeUIReady=function()return worldReady and Startup.open and not transitioning and not quiesced and not disabled end,
     nativeUIReadReady=function()return not busy and not(phaseB and phaseB.open)and not(phaseD and phaseD.open)and not(deathScreen and deathScreen.open)end})end
 phaseA=UE.dofileJ(base..'/phase_a.lua')({UE=UE,base=base,registry=registry,config=config,valid=valid,log=log,
@@ -1748,26 +1338,35 @@ end
 phaseC=UE.dofileJ(base..'/phase_c.lua')({UE=UE,base=base,world=WORLD,config=config,registry=registry,typeByName=typeByName,valid=valid,log=log,
     epoch=function()return epoch end,quiesced=function()return quiesced or transitioning end,active=active,environment=environment,gameplayInput=gameplayInput,phaseA=phaseA,items=phaseB,
     cells=function()return cells end,entities=function()return entities end,clock=function(v)if v then entityClock=v end;return entityClock end,save=save,key=key,
-    loadMesh=loadMesh,hitChunk=hitChunk,intersectsPlayer=intersectsPlayer,placeCell=placeCell,returnCell=returnCell,addVisual=addVisual,remove=remove,chunks=function()return chunks end,transform=transform,flatRow=flatTestRow,
-    setVariant=function(k,v,opened)local c=assert(cells[k]);if deferred[k]then c.variant=v;if opened~=nil then c.open=opened end;return end;local ch=assert(chunks[c.chunk]);ch.index[k]=nil;rebuild(ch);c.variant=v;if opened~=nil then c.open=opened end;addVisual(c,active())end})
+    loadMesh=loadMesh,hitChunk=hitChunk,intersectsPlayer=intersectsPlayer,placeCell=placeCell,returnCell=returnCell,pending167=function()return inventoryTransaction~=nil end,addVisual=function(c,env)
+        addVisual(c,env);UE.placementCount68=UE.placementCount68+1
+    end,remove=remove,chunks=function()return chunks end,transform=transform,
+    setVariant=function(k,v,opened)local c=assert(cells[k]);if deferred[k]then c.variant=v;if opened~=nil then c.open=opened end;return end;local ch=assert(chunks[c.chunk])
+        if UE.raid31 and UE.raid31.active then ch.index[k]=nil;rebuild(ch)else UE.detach162(ch,k)end
+        c.variant=v;if opened~=nil then c.open=opened end;addVisual(c,active())end})
 
 local function mechanicMutation(k,new,env)
     UE.geometryRevisionL=(UE.geometryRevisionL or 0)+1
     local old=cells[k]
+    if new and not old and not UE.space165(1)then return false end
     if old and phaseC and not phaseC:beforeBreak(k,env)then return false end
     if old then
         if deferred[k]then deferred[k]=nil
         else
+            if UE.raid31 and UE.raid31.active then
             local ch=assert(chunks[old.chunk]);local index=assert(ch.index[k]);local last=ch.component:GetInstanceCount()-1
             assert(ch.component:RemoveInstance(index),'Mechanics RemoveInstance failed')
             ch.index[k]=nil
             for j=index,last-1 do local shifted=ch.keys[j+1];ch.keys[j]=shifted;ch.index[shifted]=j end
             ch.keys[last]=nil
             assert(ch.component:GetInstanceCount()==count(ch.index),'Mechanics index conservation')
+            else UE.detach162(assert(chunks[old.chunk]),k)end
         end
         cells[k]=nil
     end
     if new then addVisual(new,env);cells[k]=new end
+    if new and not old then UE.placementCount68=UE.placementCount68+1
+    elseif old and not new then UE.placementCount68=UE.placementCount68-1 end
     if mechanics then mechanics:changed(old,new)end
     phaseC.dirty=true
     if old then phaseC.connected:neighbors(old)end
@@ -1797,7 +1396,7 @@ mechanics=UE.dofileJ(base..'/mechanics.lua')({base=base,config=config,UE=UE,vali
     key=key,cells=function()return cells end,items=phaseB,phaseA=phaseA,phaseC=phaseC,save=save,mutate=mechanicMutation,
     variant=mechanicVariant,emptyNative=mechanicNativeEmpty,intersects=intersectsPlayer,targetCell=targetCell,hitChunk=hitChunk,
     environment=environment,epoch=function()return epoch end,quiesced=function()return quiesced or transitioning end,
-    saveActive=function()return mechanicsWriter:active()end,saveSlice=function(budget)return mechanicsWriter:step(budget)end,
+    saveActive=function()return mechanicsWriter:active()end,saveSlice=function(budget)if inventoryTransaction then return false end;return mechanicsWriter:step(budget)end,
     cancelSave=function()mechanicsWriter:cancel()end,
     flashJobs=function(c,env)return phaseC:explosionFlashJobs(c,env)end})
 phaseB.mechanics=mechanics
@@ -1817,15 +1416,15 @@ beds=UE.dofileJ(base..'/beds.lua')({base=base,UE=UE,world=WORLD,active=active,va
 phaseB.beds=beds;mechanics.beds=beds
 steve=UE.dofileJ(base..'/steve.lua')({base=base,UE=UE,config=config,valid=valid,log=log,phaseC=phaseC,items=phaseB,phaseA=phaseA,environment=environment,epoch=function()return epoch end,quiesced=function()return quiesced or transitioning end})
 UE.mount76=UE.dofileJ(base..'/mount76.lua')({base=base,UE=UE,valid=valid,log=log,epoch=function()return epoch end})
-UE.controls68=UE.dofileJ(base..'/controls68.lua')({base=base,UE=UE,valid=valid,log=log,items=phaseB,phaseA=phaseA,mobs=mobs,trace=trace,gameplayInput=gameplayInput,environment=environment})
+UE.controls68=UE.dofileJ(base..'/controls68.lua')({base=base,config=config,UE=UE,valid=valid,log=log,items=phaseB,phaseA=phaseA,mobs=mobs,trace=trace,gameplayInput=gameplayInput,environment=environment})
 phaseA.attackSync68=function(env)UE.controls68:sync(env)end
-local task26=config.test_mode and (function()return nil end)()
+local task26=false
 phaseA.onSelection=function(env)if UE.controls68 then UE.controls68:sync(env)end;if phaseC.started then phaseC:updateHand(env);steve:tick(env);return{frame=Timers.frameCounter,engineFrame=UE.GetKismetSystemLibrary():GetFrameCount(),handFrame=phaseC.handFrame,itemFrame=steve.itemFrame,id=steve.itemId}end end
-local task27=config.test_mode and (function()return nil end)()
-UE.task52=config.test_mode and (function()return nil end)()
-UE.task56=config.test_mode and (function()return nil end)()
-local task28=config.test_mode and (function()return nil end)()
-local task31Stage=config.test_mode and (function()return nil end)()or{mode='S3'}
+local task27=false
+UE.task52=false
+UE.task56=false
+local task28=false
+local task31Stage={mode='S3'}
 if UE.packFlags:has('islands_animals')then
 island=UE.dofileJ(base..'/islands88.lua')({base=base,world=WORLD,config=config,UE=UE,valid=valid,log=log,environment=function()return environment()or(UE.earlyEnvironment51 and UE.earlyEnvironment51())end,epoch=function()return epoch end,quiesced=function()return quiesced or transitioning end,ready=function()return worldReady end,
  entryFooting=function(env)if UE.entryHold51 then UE.entryHold51:rebaseOwnedFooting(env)end end,
@@ -1838,10 +1437,10 @@ island=UE.dofileJ(base..'/islands88.lua')({base=base,world=WORLD,config=config,U
   return not pending
  end})
 end
-local task30=config.test_mode and (function()return nil end)()
-local task31=(config.test_mode and (function()return nil end)()or UE.dofileJ(base..'/owned_travel.lua'))({base=base,world=WORLD,UE=UE,valid=valid,log=log,active=active,beds=beds,environment=environment,epoch=function()return epoch end,quiesced=function()return quiesced or transitioning end,island=island,mode=task31Stage.mode})
-local task25=config.test_mode and (function()return nil end)()
-local task23=config.test_mode and (function()return nil end)()
+local task30=false
+local task31=( UE.dofileJ(base..'/owned_travel.lua'))({base=base,world=WORLD,UE=UE,valid=valid,log=log,active=active,beds=beds,environment=environment,epoch=function()return epoch end,quiesced=function()return quiesced or transitioning end,island=island,mode=task31Stage.mode})
+local task25=false
+local task23=false
 phaseD=UE.dofileJ(base..'/phase_d.lua')({UE=UE,valid=valid,log=log,base=base,config=config,active=active,environment=environment,items=phaseB,uiKit=uiKit,phaseA=phaseA,phaseC=phaseC,beds=beds,steve=steve,
     epoch=function()return epoch end,quiesced=function()return quiesced or transitioning end,busy=function()return busy end,gameplayInput=gameplayInput,createUI=createUI,hideUI=UE.hideUI51,uiWidgets=uiWidgets,beginTransition=function(...)return beginTransition(...)end})
 phaseD.menuInput=UE.dofileJ(base..'/menu_input.lua')({base=base,UE=UE,log=log,uiKit=uiKit,environment=environment,items=phaseB,menu=phaseD,trade=function()return UE.waystones83 and UE.waystones83.open and UE.waystones83 or UE.alexTrade end,epoch=function()return epoch end,quiesced=function()return quiesced or transitioning end})
@@ -1866,16 +1465,10 @@ uiKit.recoverInputZ1=function(reason)
     if phaseB and phaseB.open then phaseB:close()end
     phaseD.pendingNav46=nil;phaseD.intent=nil;phaseD.escapeDirty=nil;phaseD.escapeDue=nil
     if phaseB then phaseB.openRequest=nil;phaseB.intent=nil;phaseB.nativeInventoryDirty=nil end
-    local env=environment()
-    if env and env.status=='alive'and not(UE.nativeInputG4 and UE.nativeInputG4:blocksMenu())then
-        UE.nativeInputG4:releaseMain(env)
-        env.controller:ResetIgnoreMoveInput();env.controller:ResetIgnoreLookInput();env.controller.bShowMouseCursor=false
-        UE.Object('/Script/UMG.Default__WidgetBlueprintLibrary'):SetInputMode_GameOnly(env.controller,true)
-    end
-    uiKit:releaseInput();log('MCZ1_UI_WATCHDOG stack_reset=true reason='..tostring(reason))
+    uiKit:releaseInput();log('MCZ1_UI_WATCHDOG owned_lease_only=true reason='..tostring(reason))
 end
 phaseA.captureHUD=function(env,visible)phaseD.features:updateCapture(env,visible);phaseD.armor:tick(env)end
-local task33=config.test_mode and (function()return nil end)()
+local task33=false
 deathScreen=UE.dofileJ(base..'/death_screen.lua')({base=base,UE=UE,valid=valid,log=log,beds=beds,uiKit=uiKit,cover=UE.loadingCover51,createUI=createUI,widgets=uiWidgets,loadEnvironment=loadEnvironment,closeMenus=function()if phaseD.open then phaseD:close(false,true)end;if phaseB.open then phaseB:teardown(nil)end end})
 if UE.packFlags:has('islands_animals')then
 resources=UE.dofileJ(base..'/resources.lua')({base=base,world=WORLD,island=island,types=typeByName,registry=registry,key=key,cells=function()return cells end,state=function()return resourceState end,mechanics=mechanics,cancelSave=function()mechanicsWriter:cancel()end,
@@ -1892,7 +1485,7 @@ resources=UE.dofileJ(base..'/resources.lua')({base=base,world=WORLD,island=islan
     end,intersects=intersectsPlayer,log=log,UE=UE,environment=environment,epoch=function()return epoch end,quiesced=function()return quiesced or transitioning end})
 mechanics.resources=resources
 else resources={start=function()end,scan=1}end
-local task34=config.test_mode and (function()return nil end)()
+local task34=false
 phaseA.menuOpen=function()return phaseD.open or phaseD.nativeVisibleG or deathScreen.open or(UE.alexTrade and UE.alexTrade.open)or(UE.waystones83 and(UE.waystones83.open or UE.waystones83.busy))end
 local uiEntry=UE.dofileJ(base..'/ui_entry.lua')({base=base,UE=UE,valid=valid,log=log,config=config,world=WORLD,phaseA=phaseA,items=phaseB,uiKit=uiKit,startup=Startup,loadWidgetClass=loadWidgetClass,preloadSteve=function(retain)steve:preload(retain)end,
     preloadIslands=function(add,retain)if island then island:preloadAssetsOC(add,retain)end;if UE.zombie77 then UE.zombie77:preloadAssetsVF(add,retain)end end,
@@ -1914,6 +1507,12 @@ phaseA.uiEntry=uiEntry;uiEntry:start()
 UE.entryHold51=UE.dofileJ(base..'/entry_hold.lua')({valid=valid,epoch=function()return epoch end,log=log,timers=Timers})
 UE.loadingCover51=UE.dofileJ(base..'/loading_cover.lua')({valid=valid,UE=UE,uiKit=uiKit,create=UE.createRawUI51,loadClass=loadWidgetClass,widgets=uiWidgets,dirt=function()return UE.loadingDirt51 end,log=log,resetReady=function()UE.sceneReady52=nil;UE.coverStable52=nil end})
 
+Timers.overworld159=function()
+    return Startup.open and UE.sceneReady52 and not UE.restartPending65b
+        and not UE.leaving62 and not UE.resumePawn78 and not UE.resumingPawn78
+        and not(UE.loadingCover51 and(UE.loadingCover51.at or UE.loadingCover51.armed))
+        and not(UE.raid31 and UE.raid31.active)and not UE.raid72PauseActive
+end
 Timers.coveredBudget=function()return Startup.open and UE.loadingCover51.at and not UE.leaving62 and 40 or nil end
 UE.prespawnQ2=UE.dofileJ(base..'/native_prespawnQ2.lua')({valid=valid,log=log})
 Timers.onEpoch('native-prespawn-Q2',function()UE.prespawnQ2:reset();UE.prespawnNextQ2=nil;UE.prespawnActiveQ2=nil end)
@@ -1929,6 +1528,15 @@ function UE.observePrespawnQ2()
     UE.prespawnActiveQ2=native
     if native then cover:suspendForSetupQ2(native)
     elseif status=='alive'and valid(pc.Pawn)then cover:resumeAfterSetupQ2()end
+
+    if UE.localStart246 and not native and status=='alive' and valid(pc.Pawn)
+        and transitioning and not Startup.open and not Startup.probing
+        and not restoreHandle and not UE.restartPending65b and cover.armed
+        and os.clock()-UE.localStart246>=14 and w:GetFullName():find('/Game/Pal/Maps/MainWorld_5/',1,true)then
+        UE.localStart246=nil
+        UE.restartPending65b=true;playerController=nil;UE.controllerScanAt109e=nil;environmentCache=nil;UE.environmentFrame=nil
+        log('MC246_LOCAL_POSSESSION_RECOVERED')
+    end
     return native
 end
 
@@ -1941,7 +1549,7 @@ Timers.loop(100,function()
         local function loader(path)local o=StaticFindObject(path);if not valid(o)then local lib=UE.GetKismetSystemLibrary();o=UE.Native109(lib,'LoadClassAsset_Blocking',lib:Conv_SoftClassPathToSoftClassRef(lib:MakeSoftClassPath(path)))end;assert(valid(o));return o end
         UE.loadingCover51:preload(function(o)uiEntry:retain(o)end,loader,base)
         uiEntry:retain(loader('/Game/Pal/Blueprint/UI/Title/WBP_TitleLocalWorldSelect.WBP_TitleLocalWorldSelect_C'))
-        Timers.hook('/Game/Pal/Blueprint/UI/Title/WBP_TitleLocalWorldSelect.WBP_TitleLocalWorldSelect_C:OnClickedStartWorldButtonEventInternal',function()UE.loadingCover51:arm()end)
+        Timers.hook('/Game/Pal/Blueprint/UI/Title/WBP_TitleLocalWorldSelect.WBP_TitleLocalWorldSelect_C:OnClickedStartWorldButtonEventInternal',function()UE.localStart246=os.clock();playerController=nil;UE.controllerScanAt109e=nil;UE.loadingCover51:arm() end)
         UE.frontG=UE.dofileJ(base..'/front_endG.lua')({valid=valid,cover=UE.loadingCover51,log=log})
         UE.loadingCover51.preloaded=true;log('MC63_LOADING_PRELOAD_READY cover_only=true gameplay_fence_unchanged=true')
     end,debug.traceback)
@@ -2033,10 +1641,10 @@ Timers.frame('entry-loading',function()
     end
 end)
 if config.test_mode then (function()return nil end)()end
-local task36=config.test_mode and (function()return nil end)()
+local task36=false
 local mobs=UE.packServices.disabledMobs()
 if UE.packFlags:has('islands_animals')then
-mobs=UE.dofileJ(base..'/mobs.lua')({base=base,config=config,world=WORLD,UE=UE,valid=valid,log=log,environment=environment,epoch=function()return epoch end,quiesced=function()return quiesced or transitioning end,ready=function()return worldReady and not restoring end,retain=function(o)phaseA.uiEntry:retain(o)end,gameplayInput=gameplayInput,
+mobs=UE.dofileJ(base..'/mobs.lua')({base=base,config=config,world=WORLD,island=island,UE=UE,valid=valid,log=log,environment=environment,epoch=function()return epoch end,quiesced=function()return quiesced or transitioning end,ready=function()return worldReady and not restoring end,retain=function(o)phaseA.uiEntry:retain(o)end,gameplayInput=gameplayInput,
  combatInput=function(env)
   if not env or env.controller.bShowMouseCursor or phaseB.open or phaseD.open then return false end
   if env.player.CharacterParameterComponent:GetIndividualParameter():IsDead()then return false end
@@ -2048,45 +1656,45 @@ mobs=UE.dofileJ(base..'/mobs.lua')({base=base,config=config,world=WORLD,UE=UE,va
 end
 UE.effects66=UE.dofileJ(base..'/particles73.lua')({base=base,UE=UE,valid=valid,log=log,registry=registry,types=typeByName,epoch=function()return epoch end,ready=function()return worldReady and not restoring and not transitioning and not quiesced end,retain=function(o)uiEntry:retain(o)end})
 UE.zombie77=UE.packFlags:has('islands_animals')and UE.dofileJ(base..'/zombie77.lua')({base=base,UE=UE,island=island,types=typeByName,valid=valid,log=log,environment=environment,sound=phaseC,retain=function(o)uiEntry:retain(o)end,ready=function()return Startup.open and worldReady and not restoring and not transitioning and not quiesced and not UE.resumePawn78 and not UE.leaving62 end})
-local task41=config.test_mode and (function()return nil end)()
-UE.task59=config.test_mode and (function()return nil end)()
-UE.task60=config.test_mode and (function()return nil end)()
-UE.task61=config.test_mode and (function()return nil end)()
-UE.task64=config.test_mode and (function()return nil end)()
-UE.task65=config.test_mode and (function()return nil end)()
-UE.task70=config.test_mode and (function()return nil end)()
-UE.task71=config.test_mode and (function()return nil end)()
-UE.task72=config.test_mode and (function()return nil end)()
-UE.task91=config.test_mode and (function()return nil end)()
-UE.task104=config.test_mode and (function()return nil end)()
+local task41=false
+UE.task59=false
+UE.task60=false
+UE.task61=false
+UE.task64=false
+UE.task65=false
+UE.task70=false
+UE.task71=false
+UE.task72=false
+UE.task91=false
+UE.task104=false
 UE.customPalsA=UE.packFlags:has('islands_animals')and UE.dofileJ(base..'/custom_palsA.lua')({base=base,UE=UE,valid=valid,log=log,island=island,environment=environment,ready=function()return Startup.open and worldReady and not restoring and not transitioning and not quiesced and not UE.leaving62 end})
-UE.task92=config.test_mode and (function()return nil end)()
-UE.task74=config.test_mode and (function()return nil end)()
-UE.task73=config.test_mode and (function()return nil end)()
+UE.task92=false
+UE.task74=false
+UE.task73=false
 UE.waystones83=UE.packFlags:has('islands_animals')and UE.dofileJ(base..'/waystones83.lua')({base=base,UE=UE,valid=valid,log=log,uiKit=uiKit,items=phaseB,menu=phaseD,beds=beds,island=island,routes=task31,environment=environment,epoch=function()return epoch end,ready=function()return worldReady and not restoring and not transitioning and island:nearbyReady(environment()) end,gameplayInput=gameplayInput,create=UE.createRawUI51,widgets=uiWidgets})
 UE.follow86=UE.packFlags:has('islands_animals')and UE.dofileJ(base..'/follow86.lua')({base=base,UE=UE,valid=valid,log=log,cells=function()return cells end,key=key,island=island,combat=mobs.combat,environment=environment,epoch=function()return epoch end,ready=function()return Startup.open and worldReady and not restoring and not transitioning and not quiesced and not UE.resumePawn78 and not UE.leaving62 and island:nearbyReady(environment()) end})
 UE.loot88=UE.packFlags:has('islands_animals')and UE.dofileJ(base..'/loot88.lua')({base=base,UE=UE,valid=valid,log=log,items=phaseB,ui=uiKit,island=island,environment=environment,gameplayInput=gameplayInput,ready=function()return Startup.open and worldReady and not restoring and not transitioning and not quiesced and not UE.resumePawn78 and not UE.leaving62 and island:nearbyReady(environment()) end})
 
 UE.map111=UE.packFlags:has('islands_animals')and UE.dofileJ(base..'/map111.lua')({base=base,enabled=true,world=function()return WORLD end,UE=UE,valid=valid,log=log,beds=beds,island=island,items=phaseB,environment=environment,epoch=function()return epoch end,ready=function()return Startup.open and UE.sceneReady52 and worldReady and not restoring and not transitioning and not quiesced and not UE.restartPending65b and not UE.resumePawn78 and not UE.leaving62 end})
-UE.task83=config.test_mode and (function()return nil end)()
+UE.task83=false
 UE.alexTrade=UE.packFlags:has('islands_animals')and UE.dofileJ(base..'/alex_trade.lua')({base=base,UE=UE,valid=valid,log=log,uiKit=uiKit,items=phaseB,phaseA=phaseA,menu=phaseD,environment=environment,epoch=function()return epoch end,create=UE.createRawUI51,widgets=uiWidgets,inRange=function(env)return UE.sliceX8 and UE.sliceX8:inRange(env)or(not UE.sliceX8 and UE.alex and UE.alex.p and UE.alex:distance(env)<=300)end})
-UE.alex=UE.packFlags:has('islands_animals')and UE.dofileJ(base..'/alex.lua')({base=base,UE=UE,valid=valid,log=log,registry=registry,types=typeByName,environment=environment,epoch=function()return epoch end,ready=function()return Startup.open and worldReady and not restoring and not transitioning and not quiesced and not UE.leaving62 end,retain=function(o)uiEntry:retain(o)end,gameplayInput=gameplayInput,trade=UE.alexTrade})
+UE.alex=UE.packFlags:has('islands_animals')and UE.dofileJ(base..'/alex.lua')({base=base,island=island,UE=UE,valid=valid,log=log,registry=registry,types=typeByName,environment=environment,epoch=function()return epoch end,ready=function()return Startup.open and worldReady and not restoring and not transitioning and not quiesced and not UE.leaving62 end,retain=function(o)uiEntry:retain(o)end,gameplayInput=gameplayInput,trade=UE.alexTrade})
 UE.sliceX8=UE.packFlags:has('islands_animals')and UE.dofileJ(base..'/slice_npcs_x8.lua')({base=base,UE=UE,valid=valid,log=log,registry=registry,types=typeByName,island=island,ui=uiKit,environment=environment,epoch=function()return epoch end,ready=function()return Startup.open and worldReady and not restoring and not transitioning and not quiesced and not UE.leaving62 end,retain=function(o)uiEntry:retain(o)end,gameplayInput=gameplayInput})
-UE.taskFB=config.test_mode and (function()return nil end)()
-UE.task62=config.test_mode and (function()return nil end)()
-local task47=config.test_mode and (function()return nil end)()
-if task47 then task47.task48=config.test_mode and (function()return nil end)() end
-local task44=(config.test_mode and (function()return nil end)())or{}
-UE.task54=config.test_mode and (function()return nil end)()
-UE.task57=config.test_mode and (function()return nil end)()
+UE.taskFB=false
+UE.task62=false
+local task47=false
+if task47 then task47.task48=false end
+local task44=(false)or{}
+UE.task54=false
+UE.task57=false
 task44.input=UE.dofileJ(base..'/input_layout.lua')({base=base,UE=UE,valid=valid,log=log,active=active,environment=environment,ready=function()return uiEntry:scoped()end,phaseA=phaseA,items=phaseB,phaseD=phaseD,gameplayInput=gameplayInput})
 uiEntry.input=task44.input
-task44.task49=config.test_mode and (function()return nil end)()
-task44.task50=config.test_mode and (function()return nil end)()
-local task37=config.test_mode and (function()return nil end)()
+task44.task49=false
+task44.task50=false
+local task37=false
 local titleOverlay=UE.dofileJ(base..'/title_overlay.lua')({base=base,valid=valid,log=log,UE=UE,widgets=uiWidgets,uiKit=uiKit,environment=environment,world=WORLD,inWorld=function()return worldReady and not UE.leaving62 end})
 startupJobs[#startupJobs+1]=function()titleOverlay:install()end
-local task17=config.test_mode and (function()return nil end)()
+local task17=false
 UE.worldIdentityQ3=UE.dofileJ(base..'/world_identityQ3.lua')({UE=UE,valid=valid,log=log,validId=function(id)return UE.worldScope65:valid(id)end})
 
 function UE.selectWorld65(instance)
@@ -2096,7 +1704,7 @@ function UE.selectWorld65(instance)
         UE.worldResolveRaw65b=raw;UE.worldResolveEpoch65b=epoch
         log('MC65B_WORLD_RESOLVE raw='..string.format('%q',raw)..' length='..#raw..' valid='..tostring(UE.worldScope65:valid(id))..' canChange='..tostring(transitioning or session==nil)..' epoch='..epoch..' instance='..instance:GetFullName())
     end
-    if id==UE.worldScope65.id then return true end
+    if id and id==UE.worldScope65.id then return true end
     return UE.worldScope65:select(id,transitioning or session==nil,function(selected,previous)
         assert(not session,'World switch before lifecycle quiescence')
         mechanicsWriter:cancel();WORLD=selected
@@ -2106,7 +1714,7 @@ function UE.selectWorld65(instance)
         phaseB:setWorld(selected);beds:setWorld(selected)
         resources.job=nil;resources.last=nil;resources.scan=1
         phaseA.selected=5;config.debug=config.test_mode and UE.worldScope65:testsAllowed()
-        Timers.breadcrumbPath=UE.worldScope65:path('lifecycle-breadcrumbs','.txt')
+        Timers.breadcrumbPath=config.debug and UE.worldScope65:path('lifecycle-breadcrumbs','.txt')or nil
         log('MC65_WORLD_BOUND '..selected..' previous='..tostring(previous)..' tests='..tostring(config.debug))
     end)
 end
@@ -2122,12 +1730,14 @@ UE.controls68.mobs=mobs
 Timers.key(Key.LEFT_MOUSE_BUTTON,function()
     local pressedAt=os.clock();local swing=mobs:captureSwing(pressedAt)
     Timers.deferInput(function()
+        local env=environment()
+        if env and UE.nativeUI43 and UE.nativeUI43:state43(env.controller).owner then return end
         if valid(titleOverlay.widget)then local ok,err=pcall(titleOverlay.click,titleOverlay);if not ok then titleOverlay:close();log('MC_H_TITLE_SKIP '..tostring(err))end
         elseif UE.waystones83 and UE.waystones83.open then UE.waystones83:click()
         elseif UE.alexTrade and UE.alexTrade.open then UE.alexTrade:click(false)
         elseif deathScreen and deathScreen.open then deathScreen:click()
-        else safe(function()local env=environment();if not env then return end;if phaseD.open then phaseD:click()elseif phaseB and phaseB.open then phaseB:click(false)else local handled=UE.controls68:hit(env,pressedAt,swing);if handled==nil then handled=mobs:hit(env,pressedAt,swing)end;if not handled then phaseA:beginMining()end end end,nil,nil,true)end
-    end)
+        else safe(function()local env=environment();if not env then return end;if phaseD.open then phaseD:click()elseif phaseB and phaseB.open then phaseB:click(false)else local handled=UE.damage118.hit(UE.controls68,env,pressedAt,swing);if handled==nil then handled=mobs:hit(env,pressedAt,swing)end;if not handled then phaseA:beginMining()end end end,nil,nil,true)end
+    end,not ((phaseD and phaseD.open) or (phaseB and phaseB.open) or (uiKit and uiKit.input57 and uiKit.input57.owner)))
 end)
 bind(Key.RIGHT_MOUSE_BUTTON,function()if phaseD.open then phaseD:click(false,true)elseif phaseB and phaseB.open then phaseB:click(true)else phaseA:place()end end,true)
 bind(Key.LEFT_MOUSE_BUTTON,function()if UE.waystones83 and UE.waystones83.open then UE.waystones83:click()elseif UE.alexTrade and UE.alexTrade.open then UE.alexTrade:click(true)elseif phaseD.open then phaseD:click(true)elseif phaseB and phaseB.open then phaseB:click(false,true)else phaseA:beginMining()end end,true,{ModifierKey.SHIFT})
@@ -2135,14 +1745,11 @@ bind(Key.RIGHT_MOUSE_BUTTON,function()if phaseD.open then phaseD:click(true,true
 if phaseB then
 
     bind(Key.Q,function()if phaseB.open then phaseB:drop()end end,true)
-    if config.legacy_debug_keys then bind(Key.F18,function()phaseB:grantTest()end)end
-    if config.legacy_debug_keys then bind(Key.F20,function()phaseB:snapshot()end,true)end
 end
 bind(Key.UP_ARROW,function()task44.input:party(1)end)
 bind(Key.RIGHT_ARROW,function()task44.input:party(1)end)
 bind(Key.DOWN_ARROW,function()task44.input:party(-1)end)
 bind(Key.LEFT_ARROW,function()task44.input:party(-1)end)
-bind(Key.R,function()task44.input:party(1)end)
 bind(Key[config.steve_perspective_key or 'F5'],function()local env=active();if steve.enabled and gameplayInput(env)then steve:perspective(env,not steve.requestedFirstPerson);log('MC27_PERSPECTIVE_TOGGLE first_person='..tostring(steve.requestedFirstPerson))end end,true)
 
 for _,name in ipairs({'OnUpdateInventoryContainer','OnUpdateEssentialContainer'}) do
@@ -2165,6 +1772,7 @@ for _,name in ipairs({'OnUpdateInventoryContainer','OnUpdateEssentialContainer'}
 end
 
 beginTransition=function(reason,cleanup,env)
+    if reason=='own-save-quit'and not transitioning and phaseB and phaseB.enchant then phaseB.enchant.armor:release(env)end
     if reason=='own-save-quit'and not transitioning and UE.creativeMode then UE.creativeMode:release(env,'save-quit')end
 
     if reason=='own-save-quit'and not transitioning and UE.map111 then UE.map111:beforeExit(env)end
@@ -2357,7 +1965,7 @@ function UE.restartWorld65b()
     log('AUTO_RESTORE_SCHEDULED delay_ms=250')
 end
 
-Timers.hook('/Script/Engine.PlayerController:ClientRestart',function()end,function()UE.restartPending65b=true;playerController=nil;UE.controllerScanAt109e=nil;environmentCache=nil;UE.environmentFrame=nil end)
+Timers.hook('/Script/Engine.PlayerController:ClientRestart',function()end,function()UE.localStart246=nil;UE.restartPending65b=true;playerController=nil;UE.controllerScanAt109e=nil;environmentCache=nil;UE.environmentFrame=nil end)
 Timers.frame('startup-probe',function()
     if not UE.restartPending65b or quiesced then return end
     if not Startup:bootstrapAllowed()then return end
@@ -2393,34 +2001,6 @@ Timers.frame('startup-probe',function()
         local e=environment();if e then steve:maskNative(e)end
     end
 end)
-local function quiesce()
-    assert(IsInGameThread(),'Quiesce must run on the game thread')
-    if UE.creativeMode then UE.creativeMode:release(environment(),'quiesce')end
-    quiesced=true;epoch=epoch+1
-    phaseA:cancel()
-    if phaseC then phaseC:cancel(true)end
-    if phaseB then phaseB:cancel()end
-    if phaseD then phaseD:cancel()end
-    for _,handle in ipairs({liveHandle or false,restoreHandle or false,
-        diagnostic and diagnostic.handle or false,inventoryTransaction and inventoryTransaction.handle or false}) do
-        if handle then Timers.cancel(handle) end
-    end
-    liveHandle=nil;restoreHandle=nil;diagnostic=nil
-    if ui and valid(ui.widget) then ui.widget:RemoveFromParent() end
-    ui=nil
-    uiInventoryHooks={}
-    local ticks=0
-    drainHandle=Timers.loop(50,function()
-        
-        ticks=ticks+1
-        if ticks>=3 then
-            drainHandle=nil
-            log('QUIESCED ticks=3 owned_timers=0 reload_key=Ctrl+R');return true
-        end
-    end)
-    log('QUIESCE_BEGIN')
-end
-if config.legacy_debug_keys then bind(Key.F10,quiesce,false,{ModifierKey.CONTROL}) end
 
 startupJobs[#startupJobs+1]=function() signature('/Script/Engine.Actor:AddComponentByClass',{'Class','bManualAttachment','RelativeTransform','bDeferredFinish','ReturnValue'}) end
 startupJobs[#startupJobs+1]=function() signature('/Script/Engine.Actor:K2_GetRootComponent',{'ReturnValue'}) end

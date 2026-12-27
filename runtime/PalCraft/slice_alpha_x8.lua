@@ -10,7 +10,7 @@ return function(ctx)
   M.events[#M.events+1]=row;if #M.events>80 then table.remove(M.events,1)end
   ctx.log('MCFC_ALPHA_'..kind)
  end
- function M:forget()self.actor=nil;self.actorName=nil;self.target=nil;self.nextAttack=nil;self.steerAt=nil end
+ function M:forget()self.actor=nil;self.actorName=nil;self.target=nil;self.nextAttack=nil;self.steerAt=nil;self.slamUntil=nil end
  function M:reset()self.seen={};self.events={};self:forget()end
  local function nearby(e)
   local p=e.player:K2_GetActorLocation();local q=D.ground
@@ -37,6 +37,12 @@ return function(ctx)
   if not valid(ip)or ip:GetCharacterID():ToString()~=D.id then self:forget();return end
   local owner=ip.SaveParameter.OwnerPlayerUId
   if owner.A~=0 or owner.B~=0 or owner.C~=0 or owner.D~=0 then self.target=nil;return end
+  
+  if now<(self.slamUntil or 0)then return end
+  local action=a:GetActionComponent();if not valid(action)then return end
+  local kind=action:GetCurrentActionType(false)
+  if kind==3 or kind==7 or kind==8 or kind==9 or kind==79 then return end
+  if kind~=0 and not(kind>=16 and kind<=23)and valid(action:GetCurrentAction())then return end
   local p=a:K2_GetActorLocation();local candidates={e.player}
   local holder=e.controller.BP_OtomoPalHolderComponent
   local pal=valid(holder)and holder:TryGetSpawnedOtomo()or nil
@@ -51,24 +57,27 @@ return function(ctx)
    self.target=target;event('AGGRO',a,target)
    local ai=a:GetController();if valid(ai)then ai:AddTargetNPC(target);local hate=ai:GetHateSystem();if valid(hate)then hate:ChangeHate(target,1000)end end
   end
-  local action=a:GetActionComponent();if not valid(action)then return end
-  local kind=action:GetCurrentActionType(false)
-  if kind==3 or kind==7 or kind==8 or kind==9 or kind==79 then return end
   local q=target:K2_GetActorLocation();local distance=math.sqrt(best);local yaw=math.deg(math.atan(q.Y-p.Y,q.X-p.X))
-  if now>=(self.steerAt or 0)then
-   self.steerAt=now+.5;local ai=a:GetController()
-   if valid(ai)then
-    ai:WaitForSeconds(2);ai:SetControlRotation({Pitch=0,Yaw=yaw,Roll=0});a:K2_SetActorRotation({Pitch=0,Yaw=yaw,Roll=0},true)
-    if distance>220 then
-     local ac=ai:GetAIActionComponent();if valid(ac)then ac:SetWalkSpeed_ForAIAction(2)end
-     ai:PalMoveToLocation(v(q),180,false,false,false,false,nil,false)
-    else ai:StopMovement()end
-   end
+  local classes=ctx.UE.customPalsA and ctx.UE.customPalsA.classes
+  local class=classes and classes.CP_PatchworkBrute
+  if not valid(class)and classes then class=classes[D.id]end
+  local swing=distance<=300 and now>=(self.nextAttack or 0)and valid(class)and kind~=11 and kind~=12
+  if not swing and now<(self.steerAt or 0)then return end
+  self.steerAt=now+.5
+  local ai=a:GetController()
+  if valid(ai)then
+   ai:WaitForSeconds(2)
+   ai:SetControlRotation({Pitch=0,Yaw=yaw,Roll=0})
+   if not swing and distance>220 then
+    local ac=ai:GetAIActionComponent();if valid(ac)then ac:SetWalkSpeed_ForAIAction(2)end
+    ai:PalMoveToLocation(v(q),180,false,false,false,false,nil,false)
+   else ai:StopMovement()end
   end
-  local class=ctx.UE.customPalsA and ctx.UE.customPalsA.classes[D.id]
-  if distance<=300 and now>=(self.nextAttack or 0)and valid(class)and kind~=11 and kind~=12 then
+  if swing then
+   a:K2_SetActorRotation({Pitch=0,Yaw=yaw,Roll=0},false)
    self.nextAttack=now+2.4
    local result=action:PlayAction(target,class)
+   if valid(result)then self.slamUntil=now+1.4 end
    event('ATTACK',a,target,{distance=distance,action=valid(result)and result:GetFullName()or false})
   end
  end
@@ -86,6 +95,7 @@ return function(ctx)
   local p=a:K2_GetActorLocation();local q=D.ground
   if(p.X-q.X)^2+(p.Y-q.Y)^2>2500^2 then return end
   local key=a:GetAddress();local half=a.CapsuleComponent:GetScaledCapsuleHalfHeight()
+  if self.actorName~=a:GetFullName() or not valid(self.actor) or self.actor:GetAddress()~=key then self:forget()end
   self.actor=a;self.actorName=a:GetFullName()
   local first=not self.seen[key];local fallen=p.Z-half<q.Z-180
   if not first and not fallen then return end

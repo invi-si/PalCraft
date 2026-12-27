@@ -7,5 +7,11 @@
   },
   "DT_PalLongDescriptionText": {
     "PAL_LONG_DESC_MC_Panda": "A Minecraft Panda from the jungle island."
+  },
+  "DT_SkillNameText": {
+    "PARTNERSKILL_MC_Panda": "Bamboo Guard"
+  },
+  "DT_PalFirstActivatedInfoText": {
+    "PAL_FIRST_SPAWN_DESC_MC_Panda": "DEF +12%  HP +5%"
   }
 }

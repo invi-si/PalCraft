@@ -9,9 +9,9 @@
     "PAL_LONG_DESC_CP_FungalHost": "A gentle fungal guardian that tends the mushroom island by day."
   },
   "DT_SkillNameText": {
-    "PARTNERSKILL_CP_FungalHost": "Island Guardian"
+    "PARTNERSKILL_CP_FungalHost": "Mycelium"
   },
   "DT_PalFirstActivatedInfoText": {
-    "PAL_FIRST_SPAWN_DESC_CP_FungalHost": "Fights alongside you using its native combat abilities."
+    "PAL_FIRST_SPAWN_DESC_CP_FungalHost": "Grass +12%  HP +8%"
   }
 }

@@ -9,9 +9,9 @@
     "PAL_LONG_DESC_CP_Mossback": "이끼를 두른 희귀한 거인. 세 다리로 묵직하게 걸어간다."
   },
   "DT_SkillNameText": {
-    "PARTNERSKILL_CP_Mossback": "섬의 수호자"
+    "PARTNERSKILL_CP_Mossback": "살아 있는 방벽"
   },
   "DT_PalFirstActivatedInfoText": {
-    "PAL_FIRST_SPAWN_DESC_CP_Mossback": "함께 싸우며 고유 전투 기술을 사용합니다."
+    "PAL_FIRST_SPAWN_DESC_CP_Mossback": "방어 +12%  풀 +8%"
   }
 }

@@ -9,9 +9,9 @@
     "PAL_LONG_DESC_MC_Wither": "Wither"
   },
   "DT_SkillNameText": {
-    "PARTNERSKILL_MC_Wither": "Wither Flight"
+    "PARTNERSKILL_MC_Wither": "Skull Barrage"
   },
   "DT_PalFirstActivatedInfoText": {
-    "PAL_FIRST_SPAWN_DESC_MC_Wither": "Ride with a Minecraft Saddle. Hold F to mount; Space rises and Ctrl descends."
+    "PAL_FIRST_SPAWN_DESC_MC_Wither": "Hold F to mount; Space rises and Ctrl descends. Cooldown -12%  ATK +5%"
   }
 }

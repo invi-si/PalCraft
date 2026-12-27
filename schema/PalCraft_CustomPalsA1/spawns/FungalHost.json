@@ -18,8 +18,8 @@
         "PalList": [
           {
             "PalId": "CP_FungalHost",
-            "Level": 6,
-            "Level_Max": 8,
+            "Level": 15,
+            "Level_Max": 18,
             "Num": 1,
             "Num_Max": 1
           }

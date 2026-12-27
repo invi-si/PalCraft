@@ -17,9 +17,9 @@ return function(recipes)
                     required=recipe.cells[ry*recipe.width+rx+1]
                 end
                 local index=gy*size+gx+1;local entry=grid[index]
-                if not accepts(required,entry and entry.id)then good=false end
+                if not accepts(required,entry and entry.id)then good=false;break end
                 if required then used[#used+1]=index end
-            end end
+            end;if not good then break end end
             if good then return used end
         end end end
     end
@@ -39,17 +39,62 @@ return function(recipes)
         end
         if assign(1)then return present end
     end
-    return function(grid,size,preferred)
-        local ordered=recipes
-        if preferred then ordered={preferred};for _,r in ipairs(recipes)do if r~=preferred then ordered[#ordered+1]=r end end end
-        for _,recipe in ipairs(ordered)do
-            if type(recipe.result)=='string'and recipe.result:sub(1,3)=='MC_'then
-            local used=recipe.kind=='crafting_shaped' and shaped(recipe,grid,size)or(recipe.kind=='crafting_shapeless' and shapeless(recipe,grid,size))
-            if used then
-                local maximum=math.huge
-                for _,index in ipairs(used)do maximum=math.min(maximum,grid[index].count)end
-                return recipe,used,maximum
+
+    local index
+    local function build()
+        index={}
+        for _,r in ipairs(recipes)do
+            local inputs=r.kind=='crafting_shaped' and r.cells or r.kind=='crafting_shapeless' and r.ingredients
+            if inputs and type(r.result)=='string'and r.result:sub(1,3)=='MC_'then
+                local n,seen=0,{}
+                for _,options in ipairs(inputs)do
+                    if options then
+                        n=n+1
+                        for _,id in ipairs(options)do seen[id]=true end
+                    end
+                end
+                if n>0 then
+                    local byId=index[n]or{};index[n]=byId
+                    for id in pairs(seen)do
+                        local batch=byId[id]or{};byId[id]=batch;batch[#batch+1]=r
+                    end
+                end
             end
+        end
+    end
+    local function try(r,grid,size)
+        if type(r.result)~='string'or r.result:sub(1,3)~='MC_'then return end
+        local used=r.kind=='crafting_shaped' and shaped(r,grid,size)or(r.kind=='crafting_shapeless' and shapeless(r,grid,size))
+        if used and #used>0 then
+            local maximum=math.huge
+            for _,i in ipairs(used)do maximum=math.min(maximum,grid[i].count)end
+            return r,used,maximum
+        end
+    end
+    return function(grid,size,preferred)
+        local n=0
+        for i=1,size*size do if grid[i]and grid[i].id then n=n+1 end end
+        if n==0 then return end
+        if preferred then
+            local r,used,maximum=try(preferred,grid,size)
+            if r then return r,used,maximum end
+        end
+        if not index then build()end
+        local byId=index[n]
+        if not byId then return end
+        local ordered
+        for i=1,size*size do
+            local id=grid[i]and grid[i].id
+            if id then
+                local batch=byId[id]
+                if not batch then return end
+                if not ordered or #batch<#ordered then ordered=batch end
+            end
+        end
+        for _,candidate in ipairs(ordered)do
+            if candidate~=preferred then
+                local r,used,maximum=try(candidate,grid,size)
+                if r then return r,used,maximum end
             end
         end
     end

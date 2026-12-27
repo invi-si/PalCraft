@@ -1,5 +1,43 @@
 {
   "EPalTribeID": [
     "MC_Warden"
+  ],
+  "EPalWazaID": [
+    "Unique_MC_Warden_GroundSlam",
+    "Unique_MC_Warden_SonicBoom",
+    "Unique_MC_Warden_Charge",
+    "Unique_MC_Wither_Barrage",
+    "Unique_MC_Wither_BlueSkull",
+    "Unique_MC_Wither_Dash",
+    "Unique_MC_EnderDragon_Fireball",
+    "Unique_MC_EnderDragon_Dive",
+    "Unique_MC_EnderDragon_Breath",
+    "Unique_MC_IronGolem_Uppercut",
+    "Unique_MC_Zombie_Charge",
+    "Unique_MC_Skeleton_Archery",
+    "Unique_MC_Spider_Pounce",
+    "Unique_MC_Enderman_Ambush",
+    "Unique_MC_Slime_Bounce",
+    "Unique_MC_Creeper_Explosion",
+    "Unique_MC_Chicken_Peck",
+    "Unique_MC_Cat_Scratch",
+    "Unique_MC_Camel_Kick",
+    "Unique_MC_Cow_Headbutt",
+    "Unique_MC_Mooshroom_Headbutt",
+    "Unique_MC_Sheep_Ram",
+    "Unique_MC_Fox_Bite",
+    "Unique_MC_Horse_Kick",
+    "Unique_MC_Ocelot_Pounce",
+    "Unique_MC_Panda_Swipe",
+    "Unique_MC_Parrot_Peck",
+    "Unique_MC_Pig_Tackle",
+    "Unique_MC_Rabbit_Kick",
+    "Unique_MC_Wolf_Bite",
+    "Unique_CP_IvoryRattle_Pounce",
+    "Unique_CP_FungalHost_SporePuff",
+    "Unique_CP_Mossback_Bash",
+    "Unique_CP_PatchworkBrute_GloveSlam",
+    "Unique_CP_PatchworkBruteAlpha_GloveSlam",
+    "Unique_CP_RedstoneRevenant_ChargePunch"
   ]
 }

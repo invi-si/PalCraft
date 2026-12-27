@@ -2,8 +2,8 @@
   "MC_Cat": {
     "OverrideNameTextID": "None",
     "NamePrefixID": "None",
-    "OverridePartnerSkillNameTextID": "PARTNERSKILL_Garm",
-    "OverridePartnerSkillDescTextID": "PAL_FIRST_SPAWN_DESC_Garm",
+    "OverridePartnerSkillNameTextID": "PARTNERSKILL_MC_Cat",
+    "OverridePartnerSkillDescTextID": "PAL_FIRST_SPAWN_DESC_MC_Cat",
     "IsPal": true,
     "Tribe": "EPalTribeID::MC_Cat",
     "BPClass": "MC_Cat",
@@ -18,9 +18,9 @@
     "Weapon": "None",
     "WeaponEquip": false,
     "Hp": 65,
-    "MeleeAttack": 110,
-    "ShotAttack": 90,
-    "Defense": 75,
+    "MeleeAttack": 85,
+    "ShotAttack": 80,
+    "Defense": 65,
     "Support": 100,
     "CraftSpeed": 100,
     "Friendship_HP": 5.0,
@@ -95,12 +95,12 @@
     "PassiveSkill4": "None",
     "FirstDefeatRewardItemID": "None",
     "IsUncapturable": false,
-    "BlueprintAssetPath": "/Game/MinecraftHosts99/BP_MC_Hidden_Garm.BP_MC_Hidden_Garm_C",
+    "BlueprintAssetPath": "/Game/Fleet291/BP_Cat.BP_Cat_C",
     "IconAssetPath": "/Game/MinecraftCreatures105/T_MC_CatIcon.T_MC_CatIcon",
     "AbilitiesByLevel": [
       {
-        "WazaID": "EPalWazaID::Unique_Garm_Bite",
-        "Level": 1
+        "Level": 1,
+        "WazaID": "EPalWazaID::Unique_MC_Cat_Scratch"
       }
     ],
     "Loot": [

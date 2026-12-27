@@ -22,7 +22,7 @@ return function(ctx)
  end
  local function nearby(e)
   if not e then return false end
-  if ctx.UE.sliceX8 and ctx.UE.sliceX8:inRange(e)then return true end
+  if ctx.UE.sliceX8 then return ctx.UE.sliceX8:inRange(e)end
   return ctx.UE.alex and ctx.UE.alex.p and ctx.UE.alex:distance(e)<=300
  end
  function A:paint()
@@ -34,7 +34,8 @@ return function(ctx)
  end
  function A:showVendorX8(e,vendor)
   if self.open then return end
-  local path=ctx.UE.worldScope65:path('plains-trades-x8');self.journal=Journal(J,path)
+  if not D.trades[vendor]then return end
+  local path=ctx.UE.worldScope65:path('plains-trades-x8');self.journal=Journal(J,path,ctx.UE.worldScope65)
   local ok,state=pcall(self.journal.load);local made,engine=pcall(Core.new,ok and state or nil)
   self.engine=made and engine or Core.new();if not ok or not made then self.engine.locked=true end
   self.vendor=vendor;self.offers=assert(D.trades[vendor]);self.selected=1;self.open=true;self.epoch=ctx.epoch();self:paint()

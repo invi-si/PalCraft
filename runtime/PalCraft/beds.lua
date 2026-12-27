@@ -15,14 +15,21 @@ return function(ctx)
  function B:setWorld(world)
   ctx.world=world;file=ctx.base..'/bed-spawn-'..world..'.json';entryFile=ctx.base..'/bed-entry-'..world..'.json'
   self.spawn=nil;self.pendingBed=nil;self.entryRecovered=nil;self.request=nil;self.sleeping=nil;self.health=nil;self.combatUntil=nil
-  local f=io.open(file,'rb');if f then local d=J.decode(f:read('*a'));f:close();assert(d.version==1 and d.world==world);self.spawn=d.spawn end
+  local scope=ctx.UE.worldScope65
+  local ok,d=pcall(scope.readRecord,scope,J,file)
+  self.locked143=not ok or d and (d.world~=world or d.spawn and
+   (type(d.spawn)~='table'or type(d.spawn.key)~='string'or type(d.spawn.facing)~='number'))
+  if self.locked143 then ctx.log('PC143_BED_INVALID');return end
+  if d then self.spawn=d.spawn end
  end
  local function name(c)return c and ctx.registry[c.type].name end
  local function key(c)return ctx.key(c.x,c.y,c.z)end
  function B:write()
-  local text=J.encode({version=1,world=ctx.world,spawn=self.spawn or false})
-  local f=assert(io.open(file..'.tmp','wb'));assert(f:write(text));f:close()
-  local old=io.open(file,'rb');if old then old:close();assert(os.remove(file))end;assert(os.rename(file..'.tmp',file))
+  if self.locked143 then return false end
+  local scope=ctx.UE.worldScope65
+  local ok,err=pcall(scope.writeRecord,scope,J,file,{version=1,world=ctx.world,spawn=self.spawn or false})
+  if not ok then self.locked143=true;ctx.log('PC143_BED_LOCK '..tostring(err))end
+  return ok
  end
  function B:message(env,s)
   if ctx.uiKit then ctx.uiKit.nativeHud=ctx.uiKit.nativeHud or{};ctx.uiKit.nativeHud.action={text=s,time=ctx.UE.Object('/Script/Engine.Default__GameplayStatics'):GetTimeSeconds(env.player)}end
@@ -168,7 +175,13 @@ return function(ctx)
   local a=self:pair(c);if not a then self:message(env,'This bed is incomplete');return true end
   local p=env.player:K2_GetActorLocation();local dx,dy,dz=p.X-(a.x*100+50),p.Y-(a.y*100+50),p.Z-(a.z*100+50)
   if dx*dx+dy*dy+dz*dz>600^2 then return true end
-  self.spawn={key=key(a),facing=a.state.facing};self:write();self:message(env,'Respawn point set')
+  local old=self.spawn
+  self.spawn={key=key(a),facing=a.state.facing}
+  if not self:write()then
+   self.spawn=old;self:message(env,ctx.UE.language57 and ctx.UE.language57.lang=='ko'and'리스폰 지점을 저장할 수 없습니다'or'Cannot save respawn point')
+   return true
+  end
+  self:message(env,'Respawn point set')
   local tm=ctx.UE.Object('/Script/Pal.Default__PalUtility'):GetTimeManager(env.player);local hour=tm:GetCurrentPalWorldTime_Hour()
   if hour>=5 and hour<19 then self:message(env,'You can only sleep at night');ctx.log('MC25_SLEEP_DAY_REJECT hour='..hour);return true end
   if self:isCombat(env)then self:message(env,'You cannot sleep during combat');ctx.log('MC25_SLEEP_COMBAT_REJECT');return true end

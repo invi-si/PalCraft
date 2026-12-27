@@ -7,7 +7,6 @@ return function(ctx)
   warden={{0,115,67,108},{15,218,55,57}},
   enderman={{0,150,32,115},{0,260,32,35}},
   slime={{0,120,105,120},{0,130,105,110}},
-  witch={{0,95,38,75},{20,177,33,42}},
   wolf={{-10,49,35,70},{48,69,29,38}},
   horse={{15,96,43,92},{95,145,34,55}},
   camel={{30,166,49,118},{156,233,39,75}},
@@ -37,7 +36,7 @@ return function(ctx)
    s.captureParts[#s.captureParts+1]={component=c,parent=c:GetAttachParent(),socket=c:GetAttachSocketName(),location=vec(c.RelativeLocation),rotation=rot(c.RelativeRotation),scale=vec(c.RelativeScale3D),radius=capsule and c:GetUnscaledCapsuleRadius()or c:GetUnscaledSphereRadius(),half=capsule and c:GetUnscaledCapsuleHalfHeight()or nil}
    assert(c:K2_AttachToComponent(s.host.RootComponent,UE.FindOrAddFName('None'),2,2,2,false))
    c:SetRelativeScale3D({X=1/math.abs(scale.X),Y=1/math.abs(scale.Y),Z=1/math.abs(scale.Z)})
-   _G.MC_OUT_K('K2_SetRelativeRotation',c,{Pitch=capsule and s.kind~='irongolem'and s.kind~='enderman'and s.kind~='witch'and s.kind~='slime'and s.kind~='warden'and s.kind~='wither'and 90 or 0,Yaw=0,Roll=0},false,{},true)
+   _G.MC_OUT_K('K2_SetRelativeRotation',c,{Pitch=capsule and s.kind~='irongolem'and s.kind~='enderman'and s.kind~='slime'and s.kind~='warden'and s.kind~='wither'and 90 or 0,Yaw=0,Roll=0},false,{},true)
    _G.MC_OUT_K('K2_SetRelativeLocation',c,{X=q[1]/scale.X,Y=0,Z=(q[2]-s.capsule:GetScaledCapsuleHalfHeight())/scale.Z},false,{},true)
    if capsule then c:SetCapsuleSize(q[3],q[4],true)else c:SetSphereRadius(q[3],true)end
   end

@@ -69,17 +69,26 @@ local function new(native)
         T.serial=T.serial+1;local info=debug.getinfo(callback,'S')
         return {id=T.serial,owner=owner or(info.short_src..':'..info.linedefined),fn=callback}
     end
-    local function enqueue(token,delay)
+    local function enqueue(token,delay,periodic301)
         token.epoch=T.epoch
         token.generation=(token.generation or 0)+1
-        token.due=native.now()+math.max(0,delay);if not T.pending[token]then T.pendingCountZ3=T.pendingCountZ3+1 end;T.pending[token]=true
+        local now=native.now()
+        if periodic301 then
+            
+            token.due=token.due+(1+math.floor(math.max(0,now-token.due)/delay))*delay
+        else token.due=now+math.max(0,delay)end
+        if not T.pending[token]then T.pendingCountZ3=T.pendingCountZ3+1 end;T.pending[token]=true
         if T.trace then trace('SCHEDULE',token,'delay='..delay..' native=false')end
     end
     function T.after(delay,callback,owner)
         local token=tokenFor(callback,owner);enqueue(token,delay);return token
     end
     function T.defer(callback)return T.after(0,callback,'lua-defer')end
-    function T.deferInput(callback)return T.after(0,callback,'menu-input')end
+    function T.deferInput(callback,fast)
+        local token=T.after(0,callback,'menu-input')
+        if fast and not T.fast135 then T.fast135=token end
+        return token
+    end
     function T.frame(owner,callback)
         assert(not T.frames[owner],'Duplicate frame owner');T.frames[owner]=callback;T.frameOrder[#T.frameOrder+1]=owner
         T.frameLabels[owner]='frame:'..owner
@@ -134,47 +143,62 @@ local function new(native)
         if ap~=bp then return ap>bp end
         return a.due==b.due and a.id<b.id or a.due<b.due
     end
-    local function tick()
-        if T.hitch then T.hitch:beginFrame(T.frameCounter+1)end
-        local crumbStart=T.hitch and T.hitch.active and os.clock()
-        T.flushBreadcrumbs()
-        if crumbStart and T.budgetProfile then T.budgetProfile:record("breadcrumbs",(os.clock()-crumbStart)*1000,T.frameCounter+1)end
-        if T.faulted then return end
-        local tickStarted=T.budgetProfile and os.clock()
-        T.frameCounter=T.frameCounter+1
-        local frameStart=native.now()
-        if not T.paused then for _,owner in ipairs(T.frameOrder)do local callback=T.frames[owner];if callback and(not T.admission or T.admission(owner))then
-            if T.hitch then T.hitch.owner=T.frameLabels[owner]end
-            T.breadcrumb(owner,'frame')
-            local started=(T.profile or T.budgetProfile)and os.clock()
-            local allocated=T.allocations and collectgarbage('count')
-            local ok,err=xpcall(callback,debug.traceback,value,reason)
-            if allocated and T.allocations then T.allocationRecord(T.frameLabels[owner],allocated)end
-            if started and T.profile then local values=T.profile['frame:'..owner]or{};T.profile['frame:'..owner]=values;values[#values+1]=(os.clock()-started)*1000 end
-            if started and T.budgetProfile then T.budgetProfile:record(T.frameLabels[owner],(os.clock()-started)*1000,T.frameCounter)end
-            if not ok then T.frames[owner]=nil;T.reportError(owner,err);print('[PalCraft] MC_TIMER_ERROR owner='..owner..' '..tostring(err)..'\n');io.flush()end
-            if T.faulted then return end
-        end end end
-        local due,now=T.due,native.now();for i=#due,1,-1 do due[i]=nil end
-        for token in pairs(T.pending)do if token.due<=now then due[#due+1]=token end end
-        table.sort(due,dueBefore)
-        local backgroundRan=false
-        for _,token in ipairs(due)do
-            if token.owner~='perf-sampler'then
-                local budget=T.coveredBudget and T.coveredBudget()or T.budgetMs
-                if budget and native.now()-frameStart>=budget and backgroundRan then break end
-            end
-            if not token.interval and token.epoch~=T.epoch then if T.pending[token]then T.pendingCountZ3=T.pendingCountZ3-1 end;T.pending[token]=nil;token.cancelled=true end
-            if T.pending[token]and not token.cancelled and(not T.paused or token.owner=='perf-sampler')and(not T.admission or T.admission(token.owner))then
-                if token.owner~='perf-sampler'and token.owner~='hotbar-input'then backgroundRan=true end
+
+    local bias301={
+        ['lua-mobs']=36,mechanics=28,
+        ['inventory-open-request']=24,['nav-palpedia']=24,['alex-trade']=20,
+        ['production-build']=18,['hud-stats']=16,['hud-dirty-mask']=12,
+        ['hud-opacity-mask']=12,['hotbar-prewarm-vf']=10,
+        ['island-resources']=0,['native-resource-R']=0,['alex-owned-actor']=0,
+        ['slice-x8-npcs']=0,loot88=0
+    }
+    local function classify301(t)
+        local k=t.owner
+        
+        local p=priority(k)
+        t.rank301=p>0 and p+1 or (k=='steve-appearance' and 1 or 0)
+        t.deadline301=t.due-(bias301[k] or 0)
+    end
+    local function earlier301(a,b)
+        if a.rank301~=b.rank301 then return a.rank301>b.rank301 end
+        if a.deadline301~=b.deadline301 then return a.deadline301<b.deadline301 end
+        return a.id<b.id
+    end
+
+    function T.cadence301()
+        local now=native.now()
+        local m=T.watch301
+        if not m or m.epoch~=T.epoch or m.expires<now then
+            m={epoch=T.epoch,first=T.frameCounter,at=now,owners={}}
+            T.watch301=m
+        end
+        m.expires=now+5000
+        return {first=m.first,frames=T.frameCounter-m.first,elapsedMs=now-m.at,owners=m.owners}
+    end
+    local function sample301(k,started)
+        local m=T.watch301
+        if not m then return end
+        local r=m.owners[k]
+        if not r then
+            r={calls=0,ms=0,worstMs=0,maxGap=0,previous=T.frameCounter}
+            m.owners[k]=r
+        end
+        local cost=native.now()-started
+        r.calls=r.calls+1;r.ms=r.ms+cost;r.worstMs=math.max(r.worstMs,cost)
+        r.maxGap=math.max(r.maxGap,T.frameCounter-r.previous);r.previous=T.frameCounter
+    end
+
+    local function fire135(token,live301)
                 T.pending[token]=nil;T.pendingCountZ3=T.pendingCountZ3-1;T.running[token]=true;T.runningCountZ3=T.runningCountZ3+1
-                if T.hitch then T.hitch.owner=token.owner end
-                T.breadcrumb(token.owner,'timer')
+                if T.hitch and T.hitch.active then T.hitch.owner=token.owner end
+                if T.breadcrumbPath then T.breadcrumb(token.owner,'timer')end
                 if T.ownerTrace then print('[PalCraft] MC37_OWNER_BEGIN '..token.owner..'\n');io.flush()end
                 trace('FIRE_ENTER',token)
                 local started=(T.profile or T.budgetProfile)and os.clock()
                 local allocated=T.allocations and collectgarbage('count')
+                local measured301=T.watch301 and native.now()
                 local ok,result=xpcall(token.fn,debug.traceback)
+                if measured301 then sample301(token.owner,measured301)end
                 if allocated and T.allocations then T.allocationRecord(token.owner,allocated)end
                 if started and T.profile then local values=T.profile[token.owner]or{};T.profile[token.owner]=values;values[#values+1]=(os.clock()-started)*1000 end
                 if started and T.budgetProfile then T.budgetProfile:record(token.owner,(os.clock()-started)*1000,T.frameCounter)end
@@ -186,15 +210,94 @@ local function new(native)
                     T.reportError(token.owner,result)
                     if T.onError then T.onError(token.owner,result)
                     else print('[PalCraft] MC_TIMER_ERROR owner='..token.owner..' '..tostring(result)..'\n');io.flush()end
-                elseif token.interval and result~=true and not token.cancelled then enqueue(token,token.interval)
+                elseif token.interval and result~=true and not token.cancelled then
+                    enqueue(token,token.interval,live301 and token.interval>=10 and bias301[token.owner]~=nil and token.epoch==T.epoch)
                 else token.finished=true end
+    end
+
+    local function early135(ready159)
+        local token=T.fast135;T.fast135=nil
+        if not token or T.paused or not T.pending[token] or token.cancelled
+          or token.epoch~=T.epoch or token.due>native.now() or (T.admission and not T.admission(token.owner))then return end
+        for other in pairs(T.pending)do
+            if other.id<token.id and (other.owner=='menu-input' or other.owner=='hotbar-input' or(not ready159 and other.owner=='alive-service-start'))then return end
+        end
+        fire135(token)
+    end
+
+    local function tick()
+        if T.hitch and T.hitch.active then T.hitch:beginFrame(T.frameCounter+1)end
+        local crumbStart=T.hitch and T.hitch.active and os.clock()
+        if T.breadcrumbPath then T.flushBreadcrumbs()end
+        if crumbStart and T.budgetProfile then T.budgetProfile:record("breadcrumbs",(os.clock()-crumbStart)*1000,T.frameCounter+1)end
+        if T.faulted then return end
+        local tickStarted=T.budgetProfile and os.clock()
+        T.frameCounter=T.frameCounter+1
+        local frameStart=native.now()
+        if T.watch301 and (T.watch301.epoch~=T.epoch or frameStart>T.watch301.expires)then T.watch301=nil end
+        local ready159=T.overworld159 and T.overworld159()
+        early135(ready159);if T.faulted then return end
+        if not T.paused then for _,owner in ipairs(T.frameOrder)do local callback=T.frames[owner];if callback and(not T.admission or T.admission(owner))then
+            if T.hitch and T.hitch.active then T.hitch.owner=T.frameLabels[owner]end
+            if T.breadcrumbPath then T.breadcrumb(owner,'frame')end
+            local started=(T.profile or T.budgetProfile)and os.clock()
+            local allocated=T.allocations and collectgarbage('count')
+            local measured301=T.watch301 and native.now()
+            local ok,err=xpcall(callback,debug.traceback,value,reason)
+            if measured301 then sample301(T.frameLabels[owner],measured301)end
+            if allocated and T.allocations then T.allocationRecord(T.frameLabels[owner],allocated)end
+            if started and T.profile then local values=T.profile['frame:'..owner]or{};T.profile['frame:'..owner]=values;values[#values+1]=(os.clock()-started)*1000 end
+            if started and T.budgetProfile then T.budgetProfile:record(T.frameLabels[owner],(os.clock()-started)*1000,T.frameCounter)end
+            if not ok then T.frames[owner]=nil;T.reportError(owner,err);print('[PalCraft] MC_TIMER_ERROR owner='..owner..' '..tostring(err)..'\n');io.flush()end
+            if T.faulted then return end
+        end end end
+        local due,now=T.due,native.now();for i=#due,1,-1 do due[i]=nil end
+        for token in pairs(T.pending)do
+            if ready159 and not token.interval and token.epoch~=T.epoch then
+
+                T.pending[token]=nil;token.cancelled=true;T.pendingCountZ3=T.pendingCountZ3-1
+            elseif token.due<=now or (ready159 and token.interval and token.owner=='steve-appearance' and token.epoch==T.epoch)then
+                if ready159 then classify301(token)end
+                due[#due+1]=token
+            end
+        end
+        table.sort(due,ready159 and earlier301 or dueBefore)
+        local backgroundRan,menuRan301=false,false
+        for _,token in ipairs(due)do
+            local skip301=false
+            if token.owner~='perf-sampler'then
+                local budget=T.coveredBudget and T.coveredBudget()or T.budgetMs
+                if budget and native.now()-frameStart>=budget then
+                    if not ready159 then
+                        if backgroundRan then break end
+                    elseif token.rank301==0 then
+                        if backgroundRan then break end
+                    elseif token.rank301==2 and menuRan301 and not token.interval then
+                        skip301=true
+                    end
+                end
+            end
+            if not token.interval and token.epoch~=T.epoch then if T.pending[token]then T.pendingCountZ3=T.pendingCountZ3-1 end;T.pending[token]=nil;token.cancelled=true end
+            if not skip301 and T.pending[token]and not token.cancelled and(not T.paused or token.owner=='perf-sampler')and(not T.admission or T.admission(token.owner))then
+                if token.owner~='perf-sampler'then
+                    if ready159 then
+
+                        if token.rank301==0 then backgroundRan=true
+                        elseif token.rank301==2 and not token.interval then
+
+                            if not menuRan301 and T.lastMenu301~=T.frameCounter-1 then backgroundRan=true end
+                            T.lastMenu301=T.frameCounter;menuRan301=true
+                        end
+                    elseif token.owner~='hotbar-input'then backgroundRan=true end
+                end
+                fire135(token,ready159)
                 if T.faulted then return end
             end
         end
         for i=#due,1,-1 do due[i]=nil end
-        if T.hitch then T.hitch.owner="lua-gc"end
+        if T.hitch and T.hitch.active then T.hitch.owner="lua-gc"end
         if T.gcBudget and not T.paused then T.gcBudget:tick()end
-        if T.hitch then T.hitch:endFrame()end
+        if T.hitch and T.hitch.active then T.hitch:endFrame()end
         if tickStarted and T.budgetProfile then T.budgetProfile:frame((os.clock()-tickStarted)*1000)end
     end
     

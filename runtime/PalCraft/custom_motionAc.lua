@@ -29,6 +29,13 @@ return function(ctx)
   local kind=valid(current)and action:GetCurrentActionType(false)or 0
   s.action=kind
   if kind~=0 and not(kind>=16 and kind<=23)then s.idle=now;return skip('action:'..tostring(kind))end
+  
+  if id=='CP_FungalHost'or id=='CP_IvoryRattle'or id=='CP_RedstoneRevenant'or id=='CP_Mossback'or id=='CP_PatchworkBrute'then
+   if id=='CP_Mossback'and a.A1State==3 then s.idle=now;return skip('mossback-attack')end
+   local mesh=a.Mesh
+   local anim=valid(mesh)and mesh:GetAnimInstance()
+   if valid(anim)and valid(anim:GetCurrentActiveMontage())then s.idle=now;return skip('montage')end
+  end
   if move:IsMoveDisabled()or move:IsInputDisabled()then return skip('movement-disabled')end
   local ai=a:GetController();if not valid(ai)or not ai:IsA(UE.Object('/Script/Pal.PalAIController'))then return skip('controller')end
   local ac=ai:GetAIActionComponent();local parent=valid(ac)and ac:GetCurrentTopParentAction_BP()

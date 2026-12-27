@@ -15,10 +15,19 @@ return function(ctx,A,env,persist)
   N:inventory(env):AddItem_ServerInternal(UE.FindOrAddFName(id),num,false,0,true)
   return true
  end
+
+ local last,layout
  local function fits(q,before)
+  if before~=last or not layout then
+   local fresh={}
+   for kind=0,5 do fresh[kind]={};local c=N:container(env,kind)
+    for i=0,c:Num()-1 do local s=c:Get(i);fresh[kind][i+1]={id=N:id(s),count=s:GetStackCount()}end
+   end
+   last,layout=before,fresh
+  end
   local slots={}
-  for kind=0,5 do slots[kind]={};local c=N:container(env,kind)
-   for i=0,c:Num()-1 do local s=c:Get(i);slots[kind][i+1]={id=N:id(s),count=s:GetStackCount()}end
+  for kind=0,5 do slots[kind]={}
+   for i,s in ipairs(layout[kind])do slots[kind][i]={id=s.id,count=s.count}end
   end
   for id,n in pairs(q.cost)do local left=n
    for kind=0,5 do for _,s in ipairs(slots[kind])do if s.id==id and left>0 then local take=math.min(s.count,left);s.count=s.count-take;left=left-take;if s.count==0 then s.id=nil end end end end

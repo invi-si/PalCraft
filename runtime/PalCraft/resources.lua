@@ -2,6 +2,8 @@
 -- Copyright Invi
 return function(ctx)
  local Timers=dofile(ctx.base..'/timers.lua');local R={plans={},byId={},scan=1,max_ms=0};local M=ctx.mechanics
+ local Life=dofile(ctx.base..'/island_outposts.lua')
+ if ctx.UE.islandTools then ctx.UE.islandTools.state=ctx.state end
  local sites={{120,136},{110,124},{136,126},{108,144},{142,146},{124,154},{94,130},{152,120},{100,110},{142,108}}
  local ores={{126,128},{116,116},{134,138},{106,136},{146,132}}
  local function key(c)return ctx.key(c.x,c.y,c.z)end
@@ -17,12 +19,16 @@ return function(ctx)
    if #self.plans>0 then return end
    for _,key in ipairs({'plains','desert','jungle','mushroom'})do
     local island=assert(ctx.island.all[key])
-    for _,raw in ipairs(island.data.x5Resources or {})do
+    for ix,raw in ipairs(island.data.x5Resources or {})do
      local node={id=raw.id,kind=raw.kind,delay=raw.delay,root=raw.root,islandKey=key,cells={}}
-     for _,p in ipairs(raw.cells)do node.cells[#node.cells+1]={x=p.x,y=p.y,z=p.z,type=assert(ctx.types[p.block])}end
+     for _,p in ipairs(raw.cells)do
+      local name=island.data.x6Rebuilt and Life.ore(key,ix,p,raw)or p.block
+      node.cells[#node.cells+1]={x=p.x,y=p.y,z=p.z,type=assert(ctx.types[name],name)}
+     end
      self.plans[#self.plans+1]=node;self.byId[node.id]=node
     end
    end
+   if ctx.island.data.x6Rebuilt then self.sites=Life.build(ctx,self)end
    return
   end
   if ctx.island.data.resourcesStatic then return end
@@ -90,8 +96,15 @@ return function(ctx)
   if not self:migrateX6(env,d)then return end
   local now=ctx.UE.Object('/Script/Engine.Default__GameplayStatics'):GetTimeSeconds(env.player)
   if self.last and now>=self.last then d.clock=d.clock+(now-self.last)*M.growth_speed end;self.last=now
+  self.fitNext=not self.fitNext
+  if self.fitNext and Life.seed(ctx,self,d,env)then return end
   local n=self.plans[self.scan];self.scan=self.scan%#self.plans+1;local r=d.nodes[n.id]
-  if not r then r={phase='new',cycle=0};d.nodes[n.id]=r;self:dirty()end
+  if not r then
+   
+   local count=0;for _ in pairs(d.nodes)do count=count+1 end
+   if count>=67 then return end
+   r={phase='new',cycle=0};d.nodes[n.id]=r;self:dirty()
+  end
   if r.phase=='active'and self:remaining(n)==0 then r.phase='waiting';r.due=d.clock+n.delay;self:dirty();ctx.log('MC34_NODE_EXHAUSTED id='..n.id..' due='..r.due..' clock='..d.clock)end
   if not self.job and(r.phase=='new'or r.phase=='growing'or r.phase=='waiting'and d.clock>=r.due)and self:near(n,env)then
    self.job={node=n,at=1,stage='check',resume=r.phase=='growing',added=0};r.phase=r.phase=='growing'and'growing'or r.phase
@@ -100,23 +113,38 @@ return function(ctx)
   if j then
    local p=j.node.cells[j.at];local c=ctx.cells()[key(p)];local rec=d.nodes[j.node.id]
    local blocked=c and not(j.resume and owned(c,j.node.id))or ctx.intersects(p,env)
-   if not blocked then blocked=not ctx.emptyNative(p,env)end
+   if not blocked and not c then blocked=not ctx.emptyNative(p,env)end
    if blocked then self.job=nil;ctx.log('MC34_NODE_BLOCKED id='..j.node.id..' cell='..key(p))
    elseif j.stage=='check'then
     j.at=j.at+1;if j.at>#j.node.cells then j.stage='put';j.at=1;rec.phase='growing';self:dirty()end
    else
+    if not c and ctx.UE.space165 and not ctx.UE.space165(1)then return end
     if not c then assert(ctx.mutate(key(p),clone(p,j.node.id),env));j.added=j.added+1 end
     j.at=j.at+1
     if j.at>#j.node.cells then rec.phase='active';rec.due=nil;rec.cycle=rec.cycle+1;self.job=nil;self:dirty();ctx.log('MC34_NODE_GROWN id='..j.node.id..' cycle='..rec.cycle..' added='..j.added)end
    end
   end
 
-  if now>=(self.saveAt or 0)then self.saveAt=now+5;M.dirty=true end
+  if now>=(self.saveAt or 0)then
+   self.saveAt=now+5
+   local previous=self.checkpointClock or d.clock
+   self.checkpointClock=d.clock
+   if d.clock>previous and not M.dirty then
+    for _,node in pairs(d.nodes)do
+     if node.phase=='waiting'and node.due>previous then M.dirty=true;break end
+    end
+    if not M.dirty and d.pods then
+     for _,due in pairs(d.pods)do
+      if due>previous then M.dirty=true;break end
+     end
+    end
+   end
+  end
   self.max_ms=math.max(self.max_ms,(os.clock()-begin)*1000)
  end
  function R:start(env)
   if ctx.island.data.resourcesStatic then ctx.log('MC83_LEGACY_RESOURCES_RETIRED');return end
-  self:build();if self.handle then Timers.cancel(self.handle)end;self.last=nil;self.job=nil;self.scan=1
+  self:build();if self.handle then Timers.cancel(self.handle)end;self.last=nil;self.job=nil;self.scan=1;self.saveAt=nil;self.checkpointClock=nil
   local epoch=ctx.epoch();self.handle=Timers.loop(ctx.island.data.x5Resources and 200 or 33,function()
    if epoch~=ctx.epoch()or ctx.quiesced()then return true end
    local alive=ctx.environment();if not alive then self.last=nil;return false end
@@ -128,6 +156,9 @@ return function(ctx)
   for _,n in ipairs(self.plans)do out.nodes[#out.nodes+1]={id=n.id,kind=n.kind,root=n.root,total=#n.cells,remaining=self:remaining(n),state=ctx.state().nodes[n.id]or false}end
   return out
  end
- Timers.onEpoch('resource-nodes',function()R.handle=nil;R.job=nil;R.last=nil;R.x6Migrated=nil;R.x6Cleanup=nil;R.x6At=nil end)
+ Timers.onEpoch('resource-nodes',function()
+  R.handle=nil;R.job=nil;R.last=nil;R.x6Migrated=nil;R.x6Cleanup=nil;R.x6At=nil;R.fitNext=nil
+  for _,g in ipairs(R.sites or{})do g.retry=nil end
+ end)
  return R
 end

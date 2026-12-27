@@ -28,7 +28,7 @@ return function(ctx,costume)
   if s.kind=='enderman'and dead then self:clear(s);return end
   if s.kind=='slime'and not dead and s.split107 then
    self:clear(s)
-   for i=1,#s.models do s.parts[i]:SetVisibility(true,false)end
+   if not s.rig263 then for i=1,#s.models do s.parts[i]:SetVisibility(true,false)end end
   end
   if s.kind=='enderman'and not dead then
    local hurt=s.lastHP and hp<s.lastHP
@@ -56,7 +56,7 @@ return function(ctx,costume)
     local c=s.splitParts107[i]
     if not valid(c)then
      local t={Rotation={X=0,Y=0,Z=0,W=1},Translation=v(0,0,0),Scale3D=v(1,1,1)}
-     c=s.actor:AddComponentByClass(UE.Object('/Script/Engine.StaticMeshComponent'),false,t,false);s.splitParts107[i]=c
+     c=(s.direct259 or s.actor):AddComponentByClass(UE.Object('/Script/Engine.StaticMeshComponent'),false,t,false);s.splitParts107[i]=c
      c.ComponentTags={UE.FindOrAddFName('MC107Split')};c:SetMobility(2);c:SetCollisionEnabled(0);c:SetGenerateOverlapEvents(false)
      assert(c:K2_AttachToComponent(s.root,UE.FindOrAddFName('None'),2,2,2,false))
      c:SetStaticMesh(costume:asset('/Game/MinecraftHostiles107/SM_slime_child.SM_slime_child'))
@@ -70,7 +70,7 @@ return function(ctx,costume)
   if s.kind=='enderman'then
    local t=s.teleport107
    if t then
-    s.actor:SetActorHiddenInGame(now<t.untilAt or s.capturing)
+    if not s.direct259 then s.actor:SetActorHiddenInGame(now<t.untilAt or s.capturing)end
     if now>=t.untilAt then self:burst(e,t.destination);s.teleport107=nil end
    end
    local open=s.aggressive or now<(s.panicUntil or 0)

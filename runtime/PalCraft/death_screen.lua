@@ -8,7 +8,6 @@ return function(ctx)
   ctx.uiKit:releaseInput(widget)
   if ctx.valid(widget)then widget:RemoveFromParent()end
   widget,nodes=nil,nil;self.open=false
-  if env then env.controller:ResetIgnoreMoveInput();env.controller:ResetIgnoreLookInput();env.controller.bShowMouseCursor=false;ctx.UE.Object('/Script/UMG.Default__WidgetBlueprintLibrary'):SetInputMode_GameOnly(env.controller,false)end
  end
  function D:show(env,list)
   assert(env.status=='dead');self:close(env)

@@ -7,5 +7,11 @@
   },
   "DT_PalLongDescriptionText": {
     "PAL_LONG_DESC_MC_Parrot": "정글 나무 사이를 날아다니는 작은 빨간 앵무새."
+  },
+  "DT_SkillNameText": {
+    "PARTNERSKILL_MC_Parrot": "메아리"
+  },
+  "DT_PalFirstActivatedInfoText": {
+    "PAL_FIRST_SPAWN_DESC_MC_Parrot": "재사용 시간 -12%"
   }
 }

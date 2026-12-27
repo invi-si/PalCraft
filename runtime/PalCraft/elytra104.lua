@@ -16,6 +16,7 @@ return function(ctx,M,asset)
   self.boost=nil
  end
  function E:clear(touch)
+  self.flightSP135=nil
   if touch then
    self:restoreBoost()
    if self.masked and valid(self.glider)then self.glider:SetGliderVisibility(self.glider:IsGliding(),true)end
@@ -60,9 +61,30 @@ return function(ctx,M,asset)
   
   self.deployAtO=os.clock()+.10
  end
+
+ function E:flight135(env,flying)
+  if not flying then self.flightSP135=nil;return end
+  local p=env.player.CharacterParameterComponent
+  if not valid(p) or p:IsDead() then self.flightSP135=nil;return end
+  local id=p:GetAddress();local v=p:GetSP().Value
+  local f=self.flightSP135
+  if not f or f.id~=id or f.epoch~=env.epoch then
+   self.flightSP135={id=id,epoch=env.epoch,value=v};return
+  end
+  f.value=math.min(p:GetMaxSP().Value,math.max(v,f.value))
+  if v<f.value then p:SetSP({Value=f.value}) end
+ end
  function E:tick(env,S)
-  local now=os.clock();if now<(self.nextAt or 0)then return end;self.nextAt=now+.1
+  local now=os.clock()
+  if now<(self.nextAt or 0)and not self.equipped then return end
   local equipped=N:id(N:container(env,4):Get(1))=='MC_Elytra'
+  if equipped and self.mesh==S.mesh and now<(self.nextAt or 0)then
+   local g=self.glider
+   self:flight135(env,valid(g)and g:IsGliding()and not env.controller:IsRiding())
+   return
+  end
+  self.nextAt=now+.1
+
   if not equipped then
    if self.equipped then self:clear(true);self:event('UNEQUIPPED')end
    return
@@ -78,10 +100,11 @@ return function(ctx,M,asset)
   if self.deployAtO and now>=self.deployAtO then
    self.deployAtO=nil
    if env.player.CharacterMovement.MovementMode==3 and not env.controller:IsRiding()and valid(glider)and not glider:IsGliding()and glider:IsEquipGlider()and glider:CanGliding()then
-    glider:StartGliding_ToServer();self:event('SPACE_DEPLOY',{airborne=true})
+    self:flight135(env,true);glider:StartGliding_ToServer();self:event('SPACE_DEPLOY',{airborne=true})
    end
   end
   local flying=valid(glider)and glider:IsGliding()and not env.controller:IsRiding()
+  self:flight135(env,flying)
   if flying~=self.gliding then
    self.gliding=flying;self:event(flying and'SPREAD'or'FOLDED')
    if flying then ctx.phaseC:play('item.elytra.flying',env.player:K2_GetActorLocation(),.35,env)else self:restoreBoost()end

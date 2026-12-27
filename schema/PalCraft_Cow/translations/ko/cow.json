@@ -7,5 +7,11 @@
   },
   "DT_PalLongDescriptionText": {
     "PAL_LONG_DESC_MC_Cow": "평원 섬에서 살아가는 온순한 소."
+  },
+  "DT_SkillNameText": {
+    "PARTNERSKILL_MC_Cow": "튼튼한 골격"
+  },
+  "DT_PalFirstActivatedInfoText": {
+    "PAL_FIRST_SPAWN_DESC_MC_Cow": "체력 +10%  방어 +6%"
   }
 }

@@ -1,167 +1,39 @@
-<details>
-<summary><b>🌐 English</b> (click to open)</summary>
+# PalCraft · 팰크래프트
 
-## PalCraft v1.1 (English)
+**팰월드에서 마인크래프트 스킨을 입고, 블록으로 집을 짓고, 위더와 싸워 보세요.** 팰크래프트는 두 게임을 좋아하는 팬이 만든 비공식 싱글 플레이 모드입니다.
 
-Play Palworld the Minecraft way: blocks, tools, Minecraft controls and menus,
-creatures, four themed islands, village trades and bosses, with native Palworld
-Pals and progression. See the [release notes](RELEASE_v1.1.md) for known limitations.
+[**공개 베타 다운로드**](https://github.com/invi-si/PalCraft/releases/tag/v1.2.0-beta.2) · [설치와 제거](INSTALL.md) · [오류 제보](https://github.com/invi-si/PalCraft/issues/new?template=bug.yml) · [개발 가이드](docs/MODDING.ko.md) · [English](README.en.md)
 
-Requires Windows single-player Palworld 1.0.5.102999, separately installed UE4SS
-(compatibility baseline `2281fa31`) and PalSchema `0.6.71`, and your own Minecraft
-Java Edition **1.21.11** resources. No external dependencies or extracted
-Minecraft/Palworld assets are bundled. See [INSTALL.md](INSTALL.md) and the [player guide](PLAYER_GUIDE.md).
+> **v1.2.0-beta.2** · Windows 싱글 플레이용입니다. 버그가 남아 있으니 세이브를 백업하고 새 월드에서 먼저 시작해 주세요. 이전 정식 버전은 [v1.1](https://github.com/invi-si/PalCraft/releases/tag/v1.1)입니다.
 
-Choose **All**, **HUD & Skins only**, or **Islands & Animals only**. Core is always
-included. HUD & Skins provides building, equipment, skins and Minecraft menus;
-Islands & Animals provides islands, mobs, custom Pals, bosses and village NPCs,
-using native HUD/controls when installed alone. Bram is the windmill toolsmith;
-Rina is the farm fletcher. Their skins are original art.
+## 어디부터 가볼까요?
 
-The offline installer reconstructs textures, fonts, data and Minecraft sound
-payloads from your own install, then patches cleared blank cooked templates.
-Missing/invalid sound inputs retain authored silence. Patched paks and extracted
-resources stay local and must not be redistributed. Initial setup can take
-several minutes. Legacy sidecars and per-world mode settings are preserved;
-keep sidecars when updating. Use the original release templates for reinstall.
+- **평원섬**에서 알렉스와 거래하고 대장장이 브람, 화살 제작자 리나를 만나 보세요.
+- **사막섬, 정글섬, 버섯섬**에는 각각 Ivory Rattle, Mossback, Fungal Host가 기다리고 있습니다.
+- 팰월드 자원을 바꿔 마인크래프트 방식으로 아이템을 만들고 블록을 배치하세요. 직접 쓰던 스킨도 가져올 수 있습니다.
+- 워든과 위더, 엔더드래곤에 도전하거나 전용 레이드에서 히로빈을 만나 보세요.
+- 건축부터 해 보고 싶다면 전체 설치 후 Esc → 게임 모드에서 크리에이티브로 전환하고 Tab → 아이템 목록을 여세요. 모드 선택은 월드별로 저장됩니다.
 
-## Creative mode and controls
+## 설치는 두 가지 방법 중 하나만
 
-Creative requires **All** or **HUD & Skins**. Open **Esc → Game Mode** or the
-inventory **Mode** button and confirm the change. New and existing worlds without
-a saved preference start in Survival; each world saves its own mode. **Cancel**,
-Esc and Tab close the confirmation without switching.
+Windows용 Palworld, [Palworld용 UE4SS](https://github.com/Okaetsu/RE-UE4SS/releases/tag/experimental-palworld), [PalSchema](https://github.com/Okaetsu/PalSchema/releases), 본인 소유의 **Minecraft Java Edition 1.21.11**이 필요합니다. 바닐라 버전을 한 번 실행해 리소스를 받아 두세요.
 
-| Control | Creative action |
-| --- | --- |
-| Tab, then Catalog | Open the vanilla-style Creative inventory |
-| Item-icon tabs / compass tab | Choose a category / type a search |
-| Mouse wheel over panel / drag scrollbar | Scroll rows |
-| Click / Shift-click an item | Carry an item / obtain a stack |
-| Click hotbar while carrying | Assign the carried item |
-| Trash slot | Delete the carried amount |
-| Chest tab / Inventory | Return to the ordinary inventory |
-| Middle mouse | Pick a mod block within normal reach |
-| RMB / hold LMB | Place without consumption / instantly break mod blocks without drops |
-| Double-tap Space within 0.3 s | Toggle flight |
-| Space / Shift while flying | Rise / descend; landing ends flight |
+1. 게임을 종료하고 [설치 패키지](https://github.com/invi-si/PalCraft/releases/download/v1.2.0-beta.2/PalCraft-v1.2.0-beta.2-Installer-and-Overlay.zip)를 짧은 경로에 전부 풉니다. 소스 코드 ZIP으로는 설치할 수 없습니다.
+2. **자동 설치**는 `Install-PalCraft.bat`를 실행하고 두 게임 폴더를 확인하세요. 영상처럼 플레이하려면 All을 선택하세요.
+3. **수동 설치**를 선호하면 2번을 건너뛰고 `Make-Overlay.bat`를 실행하세요. 생성된 개인용 ZIP 안의 폴더를 Palworld.exe 옆에 합칩니다. 생성된 파일에는 본인 게임의 리소스가 들어 있으니 공유하지 마세요.
 
-Keep at least one selected block item; the catalog supplies it. Breaking a
-container destroys its contents. Player damage, hunger and stamina drain are
-guarded while Creative is active. Flight cannot start while mounted, swimming,
-climbing, gliding or using menus. Returning to Survival ends flight and restores
-normal damage, drops and consumption; switching in midair can cause fall damage.
-Items already obtained remain. Pals, capture, quests and technology use native
-rules. Islands & Animals only has no Creative mode.
+제거는 설치 패키지의 `Uninstall-PalCraft.bat` 또는 [별도 제거기](https://github.com/invi-si/PalCraft/releases/download/v1.2.0-beta.2/PalCraft-v1.2.0-beta.2-Uninstaller.zip)를 사용하세요. 설치 기록이 필요합니다. [설치 전 점검 및 복구 안내](INSTALL.md)
 
-## Performance and limitations
+## 버그를 발견했다면
 
-VF measured two fresh-process All world entries at **15.152178 s** and
-**15.348525 s**, from actual world-start mouse release to cover end. Their first
-60-second post-cover native simulation maxima were **87.321803 ms** and
-**61.863199 ms**; first-visible deltas are included. Island admission measured
-3/2 ms. These are acceptance-machine observations, without OS-cache flushing,
-not GPU/present latency or a promise of hitch-free menus.
+[제보 양식](https://github.com/invi-si/PalCraft/issues/new?template=bug.yml)에 **어디서 무엇을 했는지, 예상과 실제 결과, 새 월드에서도 발생하는지** 알려 주세요. 공개 게시판입니다. 개인 경로, 계정 정보, 토큰, 세이브와 전체 로그를 올리지 마세요. [기존 제보 검색](https://github.com/invi-si/PalCraft/issues)
 
-The final night scene held four zombies, two skeletons and two spiders for
-**300.02 s**, with exactly eight mobs, zero missed frames and zero registry
-growth. Maximum native delta was **92.548802 ms**, with **one frame above 60 ms**;
-the earlier 60 ms soak reference was missed. Heap range was 2.807236 MiB and
-maximum GC time about 5 ms. This bounded observation does not prove unlimited
-stability. First-use menus can still pause while their UI is built.
+## 모드 개발자분들께
 
-- A mob can remain trapped in one penetrating farm-border corner. Recovery and
-  bounded give-up run; no penetration teleport is used. Other tested curb and
-  farm-border approaches reached contact.
-- The 300-second soak includes one 92.55 ms frame above the earlier 60 ms
-  reference. No owner attribution was captured for that frame.
-- Palworld's native previous-session/mod warning can appear after a normal
-  save/title return. Its cause is unresolved. A rare upstream UE4SS async-load
-  crash remains a known limitation; the final VF pack runs recorded no new crash.
-- Alex's original full-pack legacy anchor still lacks verified footing. VF
-  verified her trade using a disposable placement on existing owned floor;
-  production terrain and the legacy anchor were unchanged.
-- Minecraft sounds are reconstructed locally for existing sound bindings. Real
-  player footsteps and bow retain their native audio routes. SA's isolated
-  footstep sample correlation was 0.845659, below its strict 0.85 check.
-- HUD-only custom-species portraits require assets from Islands & Animals.
-- New-player coverage is partial: basic crafting, harvesting, statue, two
-  deaths/respawns and save/reload were exercised; a complete shelter, first
-  capture, natural-night mob encounter and full village route were not completed.
-  First-person aim/table selection, empty-armor display, intermittent shoulder
-  artifacts and native UI remnants remain reported issues. No complete new-player
-  or zero-native-HUD-frame claim is made.
-- Five original source texture packages remain excluded. Deleted historical cook
-  inputs have not been recovered; source is not a complete clean-rebuild kit.
-  Candidate recovery and deterministic repacking preserve existing cooked bytes.
-- Initial installation and first-use setup can take several minutes. The
-  blank-font diagnostic fallback is unreadable and is not normal play.
+자유롭게 포크해서 더 재미있는 기능을 만들어 주세요. 재현 가능한 버그 수정과 호환성 개선 PR을 환영합니다.
 
-## Source and licensing
+- [PalCraft MCP](docs/MCP.ko.md) · AI 도구에서 소스와 등록 데이터 검색, 설치 기록 확인, 파일 비교, UE4SS 오류 집계가 가능합니다. Python 표준 라이브러리로 실행하는 선택 사항입니다.
+- [다음 모드를 만들 때 참고할 기록](docs/MODDING.ko.md) · 위더가 한 번 공격한 뒤 멈춘 사례, 입력 복구, 에셋 누락, 프레임 지연을 조사한 순서와 배포 점검법을 정리했습니다.
+- [코드 구조](ARCHITECTURE.md) · [기여 방법](CONTRIBUTING.md) · [빌드 제약](BUILD.md) · [베타 변경 사항](RELEASE_NOTES.md)
 
-The public source retains 13,136 cleared source packages and five explicit
-texture exclusions. It is not a complete rebuild kit; see BUILD.md. Code is
-GPL-3.0-or-later and original art is CC BY 4.0. Custom Pal models by Invi (created
-with Meshy). See LICENSE, LICENSE-ART.md and THIRD_PARTY.md.
-
-</details>
-
-# PalCraft v1.1
-
-팰월드를 마인크래프트 방식으로 즐기는 싱글플레이 모드입니다. 블록 건축, 도구,
-몹, 섬 네 곳, 마을 거래, 보스와 마인크래프트식 메뉴를 제공합니다. 팰과 진행은
-팰월드 기본 규칙을 따릅니다. 알려진 제한 사항은 [릴리스 노트](RELEASE_v1.1.md)를 참고하세요.
-
-Windows용 Palworld 1.0.5.102999, 별도 설치한 UE4SS(기준 커밋 2281fa31),
-PalSchema 0.6.71 및 본인 소유 Minecraft Java Edition 1.21.11이 필요합니다.
-설치 프로그램은 로컬 리소스로 텍스처, 글꼴과 소리를 재구성합니다. 추출한 리소스나
-패치한 팩을 재배포하지 마세요. 첫 설치와 초기 설정에는 수 분이 걸릴 수 있습니다.
-
-All, HUD & Skins only, Islands & Animals only 중 선택하며 Core는 항상 포함됩니다.
-Islands & Animals만 사용하면 팰월드 기본 HUD와 조작을 사용합니다.
-[플레이 가이드](PLAYER_GUIDE.ko.md) · [설치](INSTALL.md) · [릴리스 노트](RELEASE_v1.1.md)
-
-## 크리에이티브 모드와 조작
-
-**All** 또는 **HUD & Skins**가 필요합니다. **Esc → 게임 모드** 또는 인벤토리의
-**모드(Mode)** 버튼을 누르고 확인하세요. 저장된 설정이 없는 월드는 서바이벌로
-시작하며, 모드는 월드마다 따로 저장됩니다. **취소**, Esc, Tab은 모드를 바꾸지
-않고 확인 창을 닫습니다.
-
-| 조작 | 크리에이티브 기능 |
-| --- | --- |
-| Tab → 아이템 목록(Catalog) | 바닐라 스타일 크리에이티브 인벤토리 열기 |
-| 아이콘 탭 / 나침반 탭 | 분류 선택 / 검색어 입력 |
-| 패널 위 마우스 휠 / 스크롤 막대 드래그 | 목록 스크롤 |
-| 아이템 클릭 / Shift 클릭 | 아이템 들기 / 한 묶음 받기 |
-| 아이템을 든 상태로 단축바 클릭 | 단축바에 지정 |
-| 휴지통 칸 | 들고 있는 수량 삭제 |
-| 상자 탭 / 인벤토리(Inventory) | 일반 인벤토리로 돌아가기 |
-| 마우스 가운데 버튼 | 일반 상호작용 거리 안의 모드 블록 선택 |
-| 마우스 오른쪽 / 왼쪽 누르기 | 소모 없이 설치 / 모드 블록 즉시 파괴, 드롭 없음 |
-| 0.3초 안에 Space 두 번 | 비행 켜기 또는 끄기 |
-| 비행 중 Space / Shift | 상승 / 하강, 착지하면 비행 종료 |
-
-선택한 블록 아이템을 하나 이상 보유하세요. 목록에서 받을 수 있습니다.
-보관함을 파괴하면 내용물도 사라집니다. 크리에이티브에서는 플레이어 피해,
-허기와 스태미나 소모를 막습니다. 탑승, 수영, 등반, 활공 또는 메뉴 사용 중에는
-비행을 시작할 수 없습니다. 서바이벌로 돌아가면 비행이 끝나고 일반 피해,
-드롭과 아이템 소모가 복원됩니다. 공중에서 전환하면 낙하 피해를 받을 수 있습니다.
-이미 받은 아이템은 유지됩니다. 팰, 포획, 퀘스트와 기술은 기본 규칙을 따릅니다.
-Islands & Animals만 설치한 경우 크리에이티브를 사용할 수 없습니다.
-
-## 성능과 알려진 제한
-
-VF의 동일 빌드 새 프로세스 All 진입은 15.152178초와 15.348525초였습니다.
-커버 종료 후 60초 최대 네이티브 시뮬레이션 간격은 87.321803ms와 61.863199ms입니다.
-8마리 300.02초 관찰에서 최대 92.548802ms, 60ms 초과 1프레임, 누락 프레임과
-레지스트리 증가는 0이었습니다. GPU 표시 지연이나 무제한 안정성을 뜻하지 않습니다.
-
-- 농장 경계의 특정 모서리에 몹이 끼일 수 있습니다.
-- 첫 메뉴 생성 때 지연이 남을 수 있습니다.
-- 기본 이전 세션/모드 경고와 드문 상위 UE4SS 비동기 로드 충돌이 알려져 있습니다.
-- Alex의 기존 전체 팩 위치는 지지 바닥이 검증되지 않았습니다. 거래 검증은 기존 바닥의 임시 배치로 수행했습니다.
-- 실제 플레이어 발소리와 활 소리는 기존 기본 경로를 사용합니다. 별도 발소리 샘플 검사는 엄격한 기준에 조금 못 미쳤습니다.
-- HUD 전용 팩의 커스텀 종 초상화에는 Islands 에셋이 필요합니다.
-- 새 플레이어의 첫 포획, 완성된 집, 자연 야간 몹 및 마을 전체 경로는 완전히 검증되지 않았습니다. 1인칭 조준, 빈 방어구 표시, 간헐적 어깨 표시와 기본 UI 흔적 문제가 남아 있습니다.
-- 소스 텍스처 5개는 출처 검토로 제외되어 완전한 재빌드 키트가 아닙니다.
+코드는 [GPL-3.0-or-later](LICENSE), 자체 제작 아트는 [별도 라이선스](LICENSE-ART.md)를 따릅니다. [제3자 자료](THIRD_PARTY.md)도 확인하세요. Pocketpair, Mojang 또는 Microsoft의 공식 제품이 아닙니다.

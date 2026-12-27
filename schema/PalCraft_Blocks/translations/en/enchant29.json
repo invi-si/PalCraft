@@ -1,0 +1,14 @@
+{
+  "DT_ItemNameText": {
+    "ITEM_NAME_MC_EnderStar": "Ender Star",
+    "ITEM_NAME_MC_PowerBook": "Enchanted Book - Power I",
+    "ITEM_NAME_MC_ProtectionBook": "Enchanted Book - Protection I",
+    "ITEM_NAME_MC_UnbreakingBook": "Enchanted Book - Unbreaking I"
+  },
+  "DT_ItemDescriptionText": {
+    "ITEM_DESC_MC_EnderStar": "Earned by defeating or capturing a wild Minecraft boss. Exchange with Bram for enchantment books.",
+    "ITEM_DESC_MC_PowerBook": "Right-click in inventory: +10% weapon attack. One enchantment per item.",
+    "ITEM_DESC_MC_ProtectionBook": "Right-click in inventory: +10% defense while this unbroken armor is equipped. Total Protection bonus capped at 20%.",
+    "ITEM_DESC_MC_UnbreakingBook": "Right-click in inventory: 25% less wear on this equipped weapon, tool or armor. Does not repair broken equipment."
+  }
+}

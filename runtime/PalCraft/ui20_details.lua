@@ -137,31 +137,55 @@ return function(ctx,U,meta)
   ns.Bonus:SetText(UE.GetKismetTextLibrary():Conv_StringToText('Caught: '..(count or 0)));U:position(ns.Bonus,124-128,187-100,65,10,v.unit);v:pips(207,189,5,math.min(5,bonus or 0))
   v:finish();ns.Search.WidgetStyle.ColorAndOpacity={SpecifiedColor={R=1,G=1,B=1,A=1},ColorUseRule=0};U:inputFont53(ns.Search,v.unit)
  end
- function U:recipeBook(ns,env,B)
-  local _,unit=self:metrics(env);B.bookSlots={}
-  self:putText(ns.CreativeLabel,B.creative and'Inventory'or'Recipe Book')
-  if B:layout().creative then self:textStyle(ns.CreativeLabel,unit,false);ns.CreativeLabel:SetVisibility(3)end
-  for _,k in ipairs({'GuiList','GuiTabLabel1','GuiTabLabel2','GuiTabLabel3'})do ns[k]:SetVisibility(B.recipeBook and 3 or 1)end
-  if not B.recipeBook then return end
-  self:brush(ns.GuiList,'T_MC_UI20_recipe_book');self:position(ns.GuiList,-242,-83,148,166,unit);ns.GuiList.Slot:SetZOrder(20)
-  self:position(ns.GuiTabLabel1,-232,-79,128,10,unit);self:textStyle(ns.GuiTabLabel1,unit,false);self:putText(ns.GuiTabLabel1,'Recipe Book')
-  self:position(ns.CreativeSearch,-236,-69,126,12,unit);ns.CreativeSearch:SetVisibility(0);ns.CreativeSearch.Slot:SetZOrder(40)
-  local rows=B:bookRows();B.bookPage=math.min(B.bookPage or 0,math.max(0,math.ceil(#rows/10)-1))
-  for i=1,10 do local r=rows[B.bookPage*10+i];local frame,icon=ns['GuiTab'..i],ns['GuiTabIcon'..i]
-   if not valid(frame)or not valid(icon)then
-    if not valid(StaticFindObject('/Script/Engine.GameplayStatics:SpawnObject'))then ctx.log('MC21_BOOK_UNAVAILABLE native_image_factory');return end
-    local parent=ns.GuiList:GetParent();local factory=UE.Object('/Script/Engine.Default__GameplayStatics');local class=UE.Object('/Script/UMG.Image')
-    if not valid(frame)then frame=factory:SpawnObject(class,ns.GuiList:GetOuter());parent:AddChildToCanvas(frame);ns['GuiTab'..i]=frame end
-    if not valid(icon)then icon=factory:SpawnObject(class,ns.GuiList:GetOuter());parent:AddChildToCanvas(icon);ns['GuiTabIcon'..i]=icon end
-   end
-   frame:SetVisibility(r and 3 or 1);icon:SetVisibility(r and 3 or 1)
-   if r then local x=-236+(i-1)%5*26;local y=-54+math.floor((i-1)/5)*24
-    self:brush(frame,'T_MC_UI_slot');self:position(frame,x,y,24,24,unit);frame.Slot:SetZOrder(25)
-    self:icon(icon,B:icon(r.result));self:position(icon,x+4,y+4,16,16,unit);icon.Slot:SetZOrder(30);B.bookSlots[#B.bookSlots+1]={x=x,y=y,recipe=r}
-   end
+
+ function U:recipeDrawer(ns,env,B,available)
+  B.bookSlots={}
+  local l=B:layout()
+  l.creative=nil
+  local opened=available and B.recipeBook
+  if not available then B.recipeBook=false end
+  for key,n in pairs(ns)do
+   if type(key)=='string'and key:sub(1,7)=='Recipe8'and valid(n)then n:SetVisibility(1)end
   end
-  self:position(ns.GuiTabLabel2,-232,68,128,10,unit);self:textStyle(ns.GuiTabLabel2,unit,false);ns.GuiTabLabel2:SetJustification(1);self:putText(ns.GuiTabLabel2,'<     '..(B.bookPage+1)..'/'..math.max(1,math.ceil(#rows/10))..'     >')
-  ns.GuiTabLabel3:SetVisibility(1)
+  if not opened and not B.creative and valid(ns.CreativeSearch)then ns.CreativeSearch:SetVisibility(1)end
+  if not available then return end
+  local unit=B.uiUnit
+  local ko=UE.language57 and UE.language57.lang=='ko'
+  local function node(key,kind,x,y,w,h,z)
+   local n=self:makeNode(ns,'Recipe8'..key,kind)
+   self:position(n,x,y,w,h,unit);n.Slot:SetZOrder(z);n:SetVisibility(3)
+   return n
+  end
+  local function label(key,str,y,h)
+   local n=node(key,'TextBlock',-176,y,82,h,51)
+   self:textStyle(n,unit,true);n:SetJustification(1);self:putText(n,str)
+  end
+  l.creative={-177,-82,84,17}
+  self:brush(node('Button','Image',-177,-82,84,17,50),'T_MC_UI_widget_button')
+  label('Label',opened and (ko and '닫기  ×'or'Close  ×')or(ko and'제작법  +'or'Recipes  +'),-79,12)
+  if not opened then return end
+  self:brush(node('Background','Image',-177,-64,84,146,45),'T_MC_UI_panel')
+  self:brush(node('SearchBG','Image',-173,-61,76,14,46),'T_MC_UI_widget_text_field')
+  self:position(ns.CreativeSearch,-171,-60,72,12,unit)
+  ns.CreativeSearch:SetVisibility(0);ns.CreativeSearch.Slot:SetZOrder(52)
+  local rows=B:bookRows();local ranking=B.view and B.view.recipeRank
+  local pages=math.max(1,math.ceil(#rows/12));B.bookPage=math.max(0,math.min(B.bookPage or 0,pages-1))
+  local count=0
+  for _,r in ipairs(rows)do if not ranking or ranking.needs[r]then break end;count=count+1 end
+  label('Count',(ko and'가능 'or'Ready ')..count..'/'..#rows,-46,10)
+  for i=1,12 do
+   local r=rows[B.bookPage*12+i];if not r then break end
+   local x=-173+(i-1)%3*26;local y=-35+math.floor((i-1)/3)*25
+   local frame=node('Slot'..i,'Image',x,y,24,24,47)
+   self:brush(frame,'T_MC_UI_slot')
+   local tex=B:icon(r.result)
+   if valid(tex)then
+    local icon=node('Item'..i,'Image',x+4,y+4,16,16,48)
+    self:icon(icon,tex,16,1);icon:SetRenderOpacity(ranking and ranking.needs[r]and .52 or 1)
+   end
+   B.bookSlots[#B.bookSlots+1]={x=x,y=y,recipe=r}
+  end
+  label('Page','<   '..(B.bookPage+1)..'/'..pages..'   >',67,12)
  end
  function U:pcDetails(ns,env,p)
   local v=self:view(ns,env,292,200);v:image(40,8,162,14,'T_MC_UI_widget_text_field');ns.BoxTitle.Slot:SetZOrder(40)

@@ -76,8 +76,7 @@ return function(ctx,U,paths)
   for i=1,6 do ns['GuiQuest'..i]:SetVisibility(1)end
  end
  local sourceKinds={
-  WBP_Ingame_Interact_C='action',WBP_PalInteractiveObjectIndicatorUI_C='hide',
-  WBP_PalCraftInfo_C='hide',WBP_InGame_Quest_StartClear_Main_C='toast',
+  WBP_InGame_Quest_StartClear_Main_C='toast',
   WBP_InGame_Quest_StartClear_Sub_C='toast',WBP_Notice_C='toast',WBP_NoticeLog_C='toast',
   WBP_PalLogWidget_C='toast'
  }
@@ -348,7 +347,12 @@ return function(ctx,U,paths)
   if valid(data)and data.TypeA==1 then for _,value in ipairs(self.env.player.LoadoutSelectorComponent:GetWeaponList())do local w=value;pcall(function()w=value:get()end);if valid(w)and w:GetItemId().StaticId:ToString()==id and w:GetMagazineSize()>0 then lines[#lines+1]='Reserve ammo: '..w:GetInventoryBulletCount();break end end end
   local equipment;pcall(function()if data.DefenseValue>0 then lines[#lines+1]='';lines[#lines+1]='When on Body:';equipment='+'..data.DefenseValue..' Defense'elseif data.AttackValue>0 then lines[#lines+1]='';lines[#lines+1]='When in Main Hand:';equipment=data.AttackValue..' Attack'end end)
   pcall(function()if valid(entry.slot)and data.Durability>0 then local out={};if _G.MC_OUT_K('TryGetDynamicItemData',entry.slot,out)and valid(out.OutDynamicItemData)then local value=out.OutDynamicItemData.Durability;if value<data.Durability then lines[#lines+1]='Durability: '..math.floor(value)..' / '..math.floor(data.Durability)end end end end)
-  local detail=table.concat(lines,'\n');local count=detail==''and 0 or select(2,detail:gsub('\n',''))+1;local w=math.max(100,math.min(178,(utf8.len(label)or #label)*6+8));if count>0 then w=178 end;local height=26+count*10+(equipment and 10 or 0);local _,_,dpi,size=self:metrics(self.env);local right=size.X/(unit*dpi)/2;local bottom=size.Y/(unit*dpi)/2;local cursorX=x;x=x+12;if x+w>right-2 then x=cursorX-w-12 end;x=math.max(-right+2,math.min(right-w-2,x));y=math.max(-bottom+2,math.min(bottom-height-2,y-12))
+    local ench=self.inventory and self.inventory.enchant
+    if ench then
+     if ench.books[id]then lines[#lines+1]='Right-click to enchant one item.'end
+     if valid(entry.slot)then local row=ench:item(entry.slot);if row and row.enchant then lines[#lines+1]=ench.names[row.enchant];label=label..' *';rarity=3 end end
+    end
+    local detail=table.concat(lines,'\n');local count=detail==''and 0 or select(2,detail:gsub('\n',''))+1;local w=math.max(100,math.min(178,(utf8.len(label)or #label)*6+8));if count>0 then w=178 end;local height=26+count*10+(equipment and 10 or 0);local _,_,dpi,size=self:metrics(self.env);local right=size.X/(unit*dpi)/2;local bottom=size.Y/(unit*dpi)/2;local cursorX=x;x=x+12;if x+w>right-2 then x=cursorX-w-12 end;x=math.max(-right+2,math.min(right-w-2,x));y=math.max(-bottom+2,math.min(bottom-height-2,y-12))
   self:position(ns.TooltipBox,x,y,w,height,unit);self:position(ns.GuiTooltipFrame,x,y,w,height,unit);self:brush(ns.GuiTooltipFrame,'T_MC_UI_tooltip_frame');ns.TooltipBox:SetVisibility(3);ns.GuiTooltipFrame:SetVisibility(3);ns.TooltipBox.Slot:SetZOrder(49);ns.GuiTooltipFrame.Slot:SetZOrder(50)
   local colors={[0]={R=1,G=1,B=1,A=1},{R=1,G=1,B=.333,A=1},{R=.333,G=1,B=1,A=1},{R=1,G=.333,B=1,A=1},{R=1,G=.667,B=0,A=1}}
   for i,k in ipairs({'GuiTooltipName','GuiTooltipDetail','GuiTooltipSource'})do local n=ns[k];local yy=i==1 and 4 or i==2 and 16 or height-12;self:position(n,x+4,y+yy,w-8,i==2 and count*10 or 10,unit);n.Slot:SetZOrder(51);n:SetClipping(1);n:SetText(UE.GetKismetTextLibrary():Conv_StringToText(i==1 and label or i==2 and detail or source));self:textStyle(n,unit,false,i==1 and(colors[math.max(0,math.min(4,rarity))]or colors[0])or i==2 and{R=.667,G=.667,B=.667,A=1}or{R=.333,G=.333,B=1,A=1});if i==3 then n:SetRenderShear({X=-.2,Y=0})end end

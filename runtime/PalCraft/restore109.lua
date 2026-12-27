@@ -3,7 +3,7 @@
 local R={radius=2400,pending='background109',budgetMs=4}
 function R.distance(c,p)return(c.x*100+50-p.X)^2+(c.y*100+50-p.Y)^2 end
 
-R.alex={X=-336050,Y=267200,Z=5400,radius=500,name='alex'}
+R.alex={X=-336200,Y=297700,Z=-1500,radius=500,name='alex'}
 function R.anchors(cells,entities,registry,islands,spawn)
  local anchors={R.alex}
  local function add(c,r,name,dx,dy)
@@ -31,12 +31,38 @@ function R.priority(c,p,anchors)
  end
  return false
 end
+
+local function visibleAnchors152(p,anchors)
+ local size=800;local rows={}
+ for _,a in ipairs(anchors or{})do
+  local r=a.radius
+  if (a.X-p.X)^2+(a.Y-p.Y)^2<=(R.radius+r)^2 then
+   for ix=math.floor((a.X-r)/size),math.floor((a.X+r)/size)do
+    local cols=rows[ix]or{};rows[ix]=cols
+    for iy=math.floor((a.Y-r)/size),math.floor((a.Y+r)/size)do
+     local list=cols[iy]or{};cols[iy]=list;list[#list+1]=a
+    end
+   end
+  end
+ end
+ return function(c)
+  local cols=rows[math.floor((c.x*100+50)/size)]
+  local list=cols and cols[math.floor((c.y*100+50)/size)]
+  if list then
+   for _,a in ipairs(list)do if R.distance(c,a)<=a.radius^2 then return true end end
+  end
+  return false
+ end
+end
 function R.order(groups,p,anchors)
  local ordered,near={},0
+ local matches=visibleAnchors152(p,anchors)
  for k,g in pairs(groups)do
   table.sort(g,function(a,b)return R.distance(a,p)<R.distance(b,p)end)
-  local d=R.distance(g[1],p);local priority=false
-  for _,c in ipairs(g)do if R.priority(c,p,anchors)then priority=true;break end end
+  local d=R.distance(g[1],p);local priority=d<=R.radius^2
+  if not priority then
+   for _,c in ipairs(g)do if matches(c)then priority=true;break end end
+  end
   ordered[#ordered+1]={group=g,key=k,d=d,priority=priority}
   if priority then near=near+1 end
  end
@@ -52,7 +78,12 @@ function R.limit(cost,elapsed)
  if available<=0 then return 0 end
  return math.max(1,math.min(8,math.floor(available/math.max(.25,cost or 3))))
 end
-function R.cost(previous,ms,n)return math.max(.25,(previous or 3)*.98,ms/math.max(1,n)*1.25)end
+
+function R.cost(previous,ms,n)
+ local sample=math.max(.25,ms/math.max(1,n)*1.25)
+ local prior=math.min(R.budgetMs,previous or 3)
+ return math.min(R.budgetMs,math.max(sample,prior*.90))
+end
 function R.batch(row,first,limit,cells,pending,key,chunkKey,intersects)
  local batch={};local last=math.min(#row.group,first+limit-1)
  for i=first,last do local c=row.group[i];local k=key(c.x,c.y,c.z)

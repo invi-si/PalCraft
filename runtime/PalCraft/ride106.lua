@@ -23,16 +23,36 @@ return function(ctx)
  function R:bind(s,Z)
   if not seats[s.kind]then return end
   local scale=s.host:GetActorScale3D();local marker=s.host:GetComponentByClass(UE.Object('/Script/Pal.PalRideMarkerComponent'))
+  if s.primary275 and not valid(marker)then
+   local ok,added=pcall(function()
+    local tf={Rotation={X=0,Y=0,Z=0,W=1},Translation={X=0,Y=0,Z=0},Scale3D={X=1,Y=1,Z=1}}
+    return s.host:AddComponentByClass(UE.Object('/Script/Pal.PalRideMarkerComponent'),false,tf,false)
+   end)
+   if not ok or not valid(added)then ctx.log('MC275 ride marker unavailable');return end
+   marker=added
+   ctx.log('MC275 created missing ride marker')
+  end
   assert(valid(marker),'MC106 native mount marker absent')
   s.ride106={marker=marker,parent=marker:GetAttachParent(),socket=marker:GetAttachSocketName(),location=vec(marker.RelativeLocation),rotation=rot(marker.RelativeRotation),scale=vec(marker.RelativeScale3D)}
   local seat=seats[s.kind]
+  s.seat295=nil
+  if s.donor295 and not (UE.raid31 and UE.raid31.active)then
+   local dragon=s.kind=='enderdragon'
+   if dragon or s.kind=='wither'then
+    seat=dragon and {X=130,Y=0,Z=485}or{X=0,Y=0,Z=288}
+    local bone=UE.FindOrAddFName(dragon and 'body'or'center_head')
+    if valid(s.body251)and s.body251:DoesSocketExist(bone)then
+     s.seat295={bone=bone,offset=dragon and {X=-96,Y=0,Z=26}or{X=0,Y=0,Z=48}}
+    end
+   end
+  end
   local boss=bosses[s.kind];local parent
   if boss then
 
    local helper=s.seatHelperJ
    if not valid(helper)then
     local tf={Rotation={X=0,Y=0,Z=0,W=1},Translation={X=0,Y=0,Z=0},Scale3D={X=1,Y=1,Z=1}}
-    helper=s.actor:AddComponentByClass(UE.Object('/Script/Engine.StaticMeshComponent'),false,tf,false);s.seatHelperJ=helper
+    helper=(s.direct259 or s.actor):AddComponentByClass(UE.Object('/Script/Engine.StaticMeshComponent'),false,tf,false);s.seatHelperJ=helper
     helper:SetMobility(2);helper:SetCollisionEnabled(0);helper:SetGenerateOverlapEvents(false);helper:SetCastShadow(false)
    end
    helper:SetStaticMesh(Z:asset('/Game/CustomPalsA1/SM_I_'..s.kind..'_SeatPart.SM_I_'..s.kind..'_SeatPart'))
@@ -69,7 +89,7 @@ return function(ctx)
   ctx.log('MC106_RIDE_BIND species='..s.species..' coat='..tostring(s.coat106)..' seatZ='..seat.Z)
  end
  function R:release(s)
-  local d=s.ride106;s.ride106=nil
+  local d=s.ride106;s.ride106=nil;s.seat295=nil
   if d and valid(d.marker)and valid(d.parent)then
    d.marker:K2_AttachToComponent(d.parent,d.socket,2,2,2,false);d.marker:SetRelativeScale3D(d.scale)
    _G.MC_OUT_K('K2_SetRelativeLocation',d.marker,d.location,false,ignoredHitJ(),true);_G.MC_OUT_K('K2_SetRelativeRotation',d.marker,d.rotation,false,ignoredHitJ(),true)

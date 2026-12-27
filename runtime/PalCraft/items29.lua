@@ -1,0 +1,3 @@
+-- SPDX-License-Identifier: GPL-3.0-or-later
+-- Copyright Invi
+return {["MC_EnderStar"]={["name"]="ender_star",["label"]="Ender Star",["category"]="material",["icon"]="/Game/PalCraftEnchant29/T_Star.T_Star",["weight"]=0.1},["MC_PowerBook"]={["name"]="power_book",["label"]="Enchanted Book - Power I",["category"]="material",["icon"]="/Game/PalCraftEnchant29/T_Book.T_Book",["weight"]=0.1},["MC_ProtectionBook"]={["name"]="protection_book",["label"]="Enchanted Book - Protection I",["category"]="material",["icon"]="/Game/PalCraftEnchant29/T_Book.T_Book",["weight"]=0.1},["MC_UnbreakingBook"]={["name"]="unbreaking_book",["label"]="Enchanted Book - Unbreaking I",["category"]="material",["icon"]="/Game/PalCraftEnchant29/T_Book.T_Book",["weight"]=0.1}}

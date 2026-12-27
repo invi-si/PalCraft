@@ -124670,6 +124670,77 @@
       "files": 10
     },
     {
+      "indexOffset": 3910,
+      "indexSize": 418,
+      "indexHashOffset": 4352,
+      "sha256": "466042cc3ac8dd3c350627bcdba44db8585a57d74940a36b05f020906cdf3767",
+      "name": "pakchunk29989-palcraft-enchant_P.pak",
+      "pack": "core",
+      "patches": [
+        {
+          "package": "/Game/PalCraftEnchant29/T_Book",
+          "file": "Pal/Content/PalCraftEnchant29/T_Book.uexp",
+          "kind": "texture",
+          "source": "textures/item/enchanted_book.png",
+          "sources": [
+            "textures/item/enchanted_book.png"
+          ],
+          "supported": true,
+          "format": "PF_B8G8R8A8",
+          "originalFormat": "PF_B8G8R8A8",
+          "srgb": true,
+          "width": 16,
+          "height": 16,
+          "normalChannels": false,
+          "forceOpaque": false,
+          "mips": [
+            {
+              "index": 0,
+              "offset": 133,
+              "size": 1024,
+              "width": 16,
+              "height": 16
+            }
+          ],
+          "fileSize": 1185,
+          "dataOffset": 770,
+          "headerHashOffset": 745,
+          "indexHashOffset": 4103
+        },
+        {
+          "package": "/Game/PalCraftEnchant29/T_Star",
+          "file": "Pal/Content/PalCraftEnchant29/T_Star.uexp",
+          "kind": "texture",
+          "source": "textures/item/nether_star.png",
+          "sources": [
+            "textures/item/nether_star.png"
+          ],
+          "supported": true,
+          "format": "PF_B8G8R8A8",
+          "originalFormat": "PF_B8G8R8A8",
+          "srgb": true,
+          "width": 16,
+          "height": 16,
+          "normalChannels": false,
+          "forceOpaque": false,
+          "mips": [
+            {
+              "index": 0,
+              "offset": 133,
+              "size": 1024,
+              "width": 16,
+              "height": 16
+            }
+          ],
+          "fileSize": 1185,
+          "dataOffset": 2725,
+          "headerHashOffset": 2700,
+          "indexHashOffset": 4303
+        }
+      ],
+      "files": 4
+    },
+    {
       "indexOffset": 66468,
       "indexSize": 3198,
       "indexHashOffset": 69690,
@@ -125039,107 +125110,6 @@
         }
       ],
       "files": 24
-    },
-    {
-      "indexOffset": 8522,
-      "indexSize": 620,
-      "indexHashOffset": 9166,
-      "sha256": "5966626f80a49d3b6fc9ede91bfa52ea372308488220c9fe109dee552a5fa5fa",
-      "name": "pakchunk29992-palcraft-shared-item-icons_P.pak",
-      "pack": "core",
-      "patches": [
-        {
-          "package": "/Game/MinecraftMobs/T_bone",
-          "file": "Pal/Content/MinecraftMobs/T_bone.uexp",
-          "kind": "texture",
-          "source": "textures/item/bone.png",
-          "sources": [
-            "textures/item/bone.png"
-          ],
-          "supported": true,
-          "format": "PF_B8G8R8A8",
-          "originalFormat": "PF_DXT5",
-          "srgb": true,
-          "width": 16,
-          "height": 16,
-          "mips": [
-            {
-              "index": 0,
-              "offset": 312,
-              "size": 1024,
-              "width": 16,
-              "height": 16
-            }
-          ],
-          "normalChannels": false,
-          "dataOffset": 1455,
-          "fileSize": 1364,
-          "headerHashOffset": 1430,
-          "indexHashOffset": 8707,
-          "forceOpaque": false
-        },
-        {
-          "package": "/Game/MinecraftMobs/T_gunpowder",
-          "file": "Pal/Content/MinecraftMobs/T_gunpowder.uexp",
-          "kind": "texture",
-          "source": "textures/item/gunpowder.png",
-          "sources": [
-            "textures/item/gunpowder.png"
-          ],
-          "supported": true,
-          "format": "PF_B8G8R8A8",
-          "originalFormat": "PF_DXT5",
-          "srgb": true,
-          "width": 16,
-          "height": 16,
-          "mips": [
-            {
-              "index": 0,
-              "offset": 312,
-              "size": 1024,
-              "width": 16,
-              "height": 16
-            }
-          ],
-          "normalChannels": false,
-          "dataOffset": 4299,
-          "fileSize": 1364,
-          "headerHashOffset": 4274,
-          "indexHashOffset": 8909,
-          "forceOpaque": false
-        },
-        {
-          "package": "/Game/MinecraftMobs/T_rotten_flesh",
-          "file": "Pal/Content/MinecraftMobs/T_rotten_flesh.uexp",
-          "kind": "texture",
-          "source": "textures/item/rotten_flesh.png",
-          "sources": [
-            "textures/item/rotten_flesh.png"
-          ],
-          "supported": true,
-          "format": "PF_B8G8R8A8",
-          "originalFormat": "PF_DXT5",
-          "srgb": true,
-          "width": 16,
-          "height": 16,
-          "mips": [
-            {
-              "index": 0,
-              "offset": 312,
-              "size": 1024,
-              "width": 16,
-              "height": 16
-            }
-          ],
-          "normalChannels": false,
-          "dataOffset": 7158,
-          "fileSize": 1364,
-          "headerHashOffset": 7133,
-          "indexHashOffset": 9117,
-          "forceOpaque": false
-        }
-      ],
-      "files": 6
     }
   ],
   "originalIconInstances": [

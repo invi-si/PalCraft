@@ -14,8 +14,7 @@ return function(ctx)
   if not valid(root)then log('MC_J_NATIVE_SETTINGS_UNAVAILABLE');return end
   local m=root.WBP_MainMenu;local tab=m.WBP_Tab_06;if not valid(tab)then log('MC_J_NATIVE_SETTINGS_UNAVAILABLE tab');return end
   ctx.menu.nativeBypass=true;ctx.menu:close(false,true);root:SetRenderOpacity(1);root:ActivateWidget()
-  m:SelectByMainMenuType(tab.BindMainMenuType);env.controller.bShowMouseCursor=true
-  UE.Object('/Script/UMG.Default__WidgetBlueprintLibrary'):SetInputMode_GameAndUIEx(env.controller,root,0,false,false);log('MC_J_NATIVE_SETTINGS_OPEN')
+  m:SelectByMainMenuType(tab.BindMainMenuType);log('MC_J_NATIVE_SETTINGS_OPEN')
  end
  function O:nativeChange(method,value)
   local s=assert(self:settings(),'Native GameUserSettings unavailable');s[method](s,value);s:ApplySettings(false);s:SaveSettings();log('MC_J_NATIVE_SETTING_SAVED method='..method..' value='..tostring(value))
@@ -38,6 +37,7 @@ return function(ctx)
    add('Music & Sounds...','Sounds',-155,-52);add('Video Settings...','Video',5,-52)
    add('Controls...','Controls',-155,-28);add('Language...','Language',5,-28)
    add('Skins...','Skins',-155,-4);add('Palworld Settings...','native',5,-4)
+   local cap=ctx.config.raid_hit_cap;add('Boss Test: '..(cap and('Max '..math.floor(cap*100+.5)..'%/hit')or'OFF'),'bosscap',-155,20,310)
   elseif page=='Language'then
    add('English','language_en',-155,-76);add('Korean','language_ko',5,-76)
   elseif page=='Sounds'then
@@ -51,7 +51,7 @@ return function(ctx)
    for i,b in ipairs(labels)do add(b[1],b[2],i%2==1 and-155 or 5,-76+math.floor((i-1)/2)*24)end
   elseif page=='Controls'then
    add('Mouse Sensitivity...','native',-155,-76);add('Invert Y...','native',5,-76);add('Key Binds...','native',-100,-52,200)
-   text(nodes.Help,'Tab: Inventory   1-9 / Wheel: Hotbar\nLMB: Mine   RMB: Place\nE: Summon Pal   Q: Sphere\nArrows / R: Party   Y: Reload\nU: Sphere type   H: Commands\nF5: Perspective   K / T / P: Menus');U:position(nodes.Help,-155,-19,310,95,unit);U:textStyle(nodes.Help,unit)
+   text(nodes.Help,'Tab: Inventory   1-9 / Wheel: Hotbar\nLMB: Mine   RMB: Place\nE: Summon Pal   Q: Sphere\nArrows: Party   R: Reload\nU: Sphere type   H: Commands\nF5: Perspective   K / T / P: Menus');U:position(nodes.Help,-155,-19,310,95,unit);U:textStyle(nodes.Help,unit)
   end
   if page~='Sounds'and page~='Controls'then nodes.Help:SetVisibility(1)else nodes.Help:SetVisibility(3)end
   if ctx.config.task20_ui then nodes.Help:SetVisibility(1);U:position(nodes.Title,-155,15-height/2,310,16,unit)
@@ -68,6 +68,7 @@ return function(ctx)
    elseif a=='mcvolume'then ctx.config.mc_sound_volume=math.max(0,math.min(1,(x-b.x-4)/(b.w-8)));self:saveMod()
    elseif a=='gui'then ctx.config.gui_scale=((ctx.config.gui_scale or 0)+1)%5;self:saveMod();if ctx.config.task20_ui then ctx.phaseA:applyScale(env)end
    elseif a=='hud'then ctx.phaseA:toggle();self:saveMod()
+   elseif a=='bosscap'then local c=ctx.config.raid_hit_cap;ctx.config.raid_hit_cap=c==nil and .1 or c>.06 and .05 or c>.03 and .02 or nil;log('MC38_HIT_CAP_OPTION '..tostring(ctx.config.raid_hit_cap))
    elseif a=='fps'then local old=s:GetFrameRateLimit();self:nativeChange('SetFrameRateLimit',old<60 and 60 or old<120 and 120 or old<240 and 240 or 30)
    elseif a=='quality'then self:nativeChange('SetOverallScalabilityLevel',(s:GetOverallScalabilityLevel()+1)%4)
    elseif a=='aa'then self:nativeChange('SetAntiAliasingQuality',(s:GetAntiAliasingQuality()+1)%4)

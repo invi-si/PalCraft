@@ -7,5 +7,11 @@
   },
   "DT_PalLongDescriptionText": {
     "PAL_LONG_DESC_MC_Spider": "A spider that scurries on eight legs. Its red eyes glow in the darkness as it lunges at prey."
+  },
+  "DT_SkillNameText": {
+    "PARTNERSKILL_MC_Spider": "Ambush"
+  },
+  "DT_PalFirstActivatedInfoText": {
+    "PAL_FIRST_SPAWN_DESC_MC_Spider": "Melee +10%  Speed +10%"
   }
 }

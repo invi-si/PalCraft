@@ -7,5 +7,11 @@
   },
   "DT_PalLongDescriptionText": {
     "PAL_LONG_DESC_MC_Skeleton": "A skeleton that rattles through the darkness. It aims its bow from a distance and fires arrows."
+  },
+  "DT_SkillNameText": {
+    "PARTNERSKILL_MC_Skeleton": "Deadeye"
+  },
+  "DT_PalFirstActivatedInfoText": {
+    "PAL_FIRST_SPAWN_DESC_MC_Skeleton": "ATK +15%"
   }
 }

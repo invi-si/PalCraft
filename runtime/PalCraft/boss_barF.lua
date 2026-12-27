@@ -19,6 +19,7 @@ return function(valid)
    local back,fill,name='BossBack'..suffix,'BossFill'..suffix,'BossName'..suffix
    local hp,max
    if s then hp=s.parameter:GetHP().Value;max=s.parameter:GetMaxHP().Value end
+
    local show=s~=nil and enabled==true and e.status=='alive'and hp>0 and max>0
    if s or ns[name]then
     if ns['bossShow'..suffix]~=show then

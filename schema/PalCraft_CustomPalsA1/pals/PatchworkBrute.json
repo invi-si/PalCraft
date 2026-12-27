@@ -17,10 +17,10 @@
     "Organization": "None",
     "Weapon": "None",
     "WeaponEquip": false,
-    "Hp": 110,
-    "MeleeAttack": 115,
-    "ShotAttack": 60,
-    "Defense": 100,
+    "Hp": 130,
+    "MeleeAttack": 145,
+    "ShotAttack": 115,
+    "Defense": 115,
     "Support": 100,
     "CraftSpeed": 100,
     "Friendship_HP": 5.5,
@@ -95,11 +95,11 @@
     "PassiveSkill4": "None",
     "FirstDefeatRewardItemID": "None",
     "IsUncapturable": false,
-    "BlueprintAssetPath": "/Game/CustomPalsA1/BP_PatchworkBrute.BP_PatchworkBrute_C",
+    "BlueprintAssetPath": "/Game/Fleet292/BP_PatchworkBrute.BP_PatchworkBrute_C",
     "IconAssetPath": "/Game/CustomPalsA1/T_PatchworkBruteIcon.T_PatchworkBruteIcon",
     "AbilitiesByLevel": [
       {
-        "WazaID": "EPalWazaID::Unique_PinkCat_CatPunch",
+        "WazaID": "EPalWazaID::Unique_CP_PatchworkBrute_GloveSlam",
         "Level": 1
       }
     ],

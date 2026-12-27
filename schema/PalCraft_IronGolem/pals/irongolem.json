@@ -2,8 +2,8 @@
   "MC_IronGolem": {
     "OverrideNameTextID": "None",
     "NamePrefixID": "None",
-    "OverridePartnerSkillNameTextID": "PARTNERSKILL_PinkCat",
-    "OverridePartnerSkillDescTextID": "PAL_FIRST_SPAWN_DESC_PinkCat",
+    "OverridePartnerSkillNameTextID": "PARTNERSKILL_MC_IronGolem",
+    "OverridePartnerSkillDescTextID": "PAL_FIRST_SPAWN_DESC_MC_IronGolem",
     "IsPal": true,
     "Tribe": "EPalTribeID::MC_IronGolem",
     "BPClass": "MC_IronGolem",
@@ -19,8 +19,8 @@
     "WeaponEquip": false,
     "Hp": 200,
     "MeleeAttack": 200,
-    "ShotAttack": 40,
-    "Defense": 160,
+    "ShotAttack": 165,
+    "Defense": 175,
     "Support": 100,
     "CraftSpeed": 100,
     "Friendship_HP": 4.5,
@@ -35,7 +35,7 @@
     "ExpRatio": 1.0,
     "Price": 1214.0,
     "StatusResistUpRate": 1.0,
-    "AIResponse": "Friendly",
+    "AIResponse": "Warlike",
     "AISightResponse": "None",
     "SlowWalkSpeed": 60,
     "WalkSpeed": 90,
@@ -95,12 +95,12 @@
     "PassiveSkill4": "None",
     "FirstDefeatRewardItemID": "None",
     "IsUncapturable": false,
-    "BlueprintAssetPath": "/Game/MinecraftHosts99/BP_MC_Hidden_PinkCat.BP_MC_Hidden_PinkCat_C",
+    "BlueprintAssetPath": "/Game/Fleet295/BP_IronGolem.BP_IronGolem_C",
     "IconAssetPath": "/Game/MinecraftCreatures105/T_MC_IronGolemIcon.T_MC_IronGolemIcon",
     "AbilitiesByLevel": [
       {
-        "WazaID": "EPalWazaID::Unique_PinkCat_CatPunch",
-        "Level": 1
+        "Level": 1,
+        "WazaID": "EPalWazaID::Unique_MC_IronGolem_Uppercut"
       }
     ],
     "Loot": [

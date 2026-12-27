@@ -17,7 +17,7 @@ for kind,parts in pairs(models)do
   assert(copy.parent);copy.equipmentJ=true;parts[#parts+1]=copy
  end end
 end
-local held={zombie={id='MC_IronSword',mesh='/Game/MinecraftBlocks/SM_MC_HeldIronSword.SM_MC_HeldIronSword',arm='right_arm'},husk={id='MC_IronShovel',mesh='/Game/MinecraftBlocks/SM_MC_HeldIronShovel.SM_MC_HeldIronShovel',arm='right_arm'},witch={id='potion',mesh='/Game/MinecraftHostiles107/SM_potion_body.SM_potion_body',arm='arms'}}
+local held={zombie={id='MC_IronSword',mesh='/Game/MinecraftBlocks/SM_MC_HeldIronSword.SM_MC_HeldIronSword',arm='right_arm'}}
 for kind,d in pairs(held)do
  local parts=models[kind];local parent;for i,p in ipairs(parts)do if p.name==d.arm then parent=i end end;assert(parent)
  parts[#parts+1]={name='held_'..d.id,heldK=d.id,equipmentJ=true,parent=parent,mesh=d.mesh,location={X=0,Y=0,Z=0},rotation={Pitch=0,Yaw=0,Roll=0}}

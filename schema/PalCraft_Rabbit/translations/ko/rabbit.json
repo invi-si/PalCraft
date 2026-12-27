@@ -7,5 +7,11 @@
   },
   "DT_PalLongDescriptionText": {
     "PAL_LONG_DESC_MC_Rabbit": "평원과 사막의 작은 토끼. 사막에서는 모래빛 털을 지니며 위험에서 도망칩니다."
+  },
+  "DT_SkillNameText": {
+    "PARTNERSKILL_MC_Rabbit": "껑충걸음"
+  },
+  "DT_PalFirstActivatedInfoText": {
+    "PAL_FIRST_SPAWN_DESC_MC_Rabbit": "이속 +20%"
   }
 }

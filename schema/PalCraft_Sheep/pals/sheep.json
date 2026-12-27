@@ -2,8 +2,8 @@
   "MC_Sheep": {
     "OverrideNameTextID": "None",
     "NamePrefixID": "None",
-    "OverridePartnerSkillNameTextID": "PARTNERSKILL_CowPal",
-    "OverridePartnerSkillDescTextID": "PAL_FIRST_SPAWN_DESC_CowPal",
+    "OverridePartnerSkillNameTextID": "PARTNERSKILL_MC_Sheep",
+    "OverridePartnerSkillDescTextID": "PAL_FIRST_SPAWN_DESC_MC_Sheep",
     "IsPal": true,
     "Tribe": "EPalTribeID::MC_Sheep",
     "BPClass": "MC_Sheep",
@@ -18,9 +18,9 @@
     "Weapon": "None",
     "WeaponEquip": false,
     "Hp": 90,
-    "MeleeAttack": 100,
-    "ShotAttack": 50,
-    "Defense": 80,
+    "MeleeAttack": 70,
+    "ShotAttack": 60,
+    "Defense": 85,
     "Support": 100,
     "CraftSpeed": 100,
     "Friendship_HP": 4.5,
@@ -95,12 +95,12 @@
     "PassiveSkill4": "None",
     "FirstDefeatRewardItemID": "None",
     "IsUncapturable": false,
-    "BlueprintAssetPath": "/Game/MinecraftHosts99/BP_MC_Hidden_CowPal.BP_MC_Hidden_CowPal_C",
+    "BlueprintAssetPath": "/Game/Fleet295/BP_Sheep.BP_Sheep_C",
     "IconAssetPath": "/Game/MinecraftAnimals95/T_MC_SheepIcon.T_MC_SheepIcon",
     "AbilitiesByLevel": [
       {
-        "WazaID": "EPalWazaID::AirCanon",
-        "Level": 1
+        "Level": 1,
+        "WazaID": "EPalWazaID::Unique_MC_Sheep_Ram"
       }
     ],
     "Loot": [

@@ -22,13 +22,90 @@
       },
       "PassiveSkills": [
         {
-          "SkillAndParametersArray": []
+          "SkillAndParametersArray": [
+            {
+              "SkillName": {
+                "Key": "PC_Species_MC_Camel"
+              },
+              "Parameters": {
+                "DelayTime": 0,
+                "WorkType": "None",
+                "bAssignPassiveIgnoreCurrentWorkType": false,
+                "MapObjectId": [],
+                "ItemId": [],
+                "AssignOthers": false,
+                "TargetElementType": "None",
+                "PalTribeIds": [],
+                "bNotAssignSelf": false,
+                "TriggerParam": {
+                  "TargetTribeIds": []
+                },
+                "ItemParam": {
+                  "ItemTypeA": "None",
+                  "ItemTypeB": "None",
+                  "ItemIds": [],
+                  "ExcludedItemIds": [],
+                  "bIsContainNoItemId": false,
+                  "WeaponType": "None",
+                  "WeaponTypes": [],
+                  "bMeleeOnly": false
+                },
+                "RegeneParam": {
+                  "Interval": 0
+                },
+                "OtherOtomoConditionParam": {
+                  "TargetElementType": "None",
+                  "TargetElementTypes": [],
+                  "PalTribeIds": []
+                },
+                "FloatValue1": 0
+              }
+            }
+          ]
         },
         {
           "SkillAndParametersArray": [
             {
               "SkillName": {
                 "Key": "MoveSpeed_up_PartnerSkill_Ride_1"
+              },
+              "Parameters": {
+                "DelayTime": 0,
+                "WorkType": "None",
+                "bAssignPassiveIgnoreCurrentWorkType": false,
+                "MapObjectId": [],
+                "ItemId": [],
+                "AssignOthers": false,
+                "TargetElementType": "None",
+                "PalTribeIds": [],
+                "bNotAssignSelf": false,
+                "TriggerParam": {
+                  "TargetTribeIds": []
+                },
+                "ItemParam": {
+                  "ItemTypeA": "None",
+                  "ItemTypeB": "None",
+                  "ItemIds": [],
+                  "ExcludedItemIds": [],
+                  "bIsContainNoItemId": false,
+                  "WeaponType": "None",
+                  "WeaponTypes": [],
+                  "bMeleeOnly": false
+                },
+                "RegeneParam": {
+                  "Interval": 0
+                },
+                "OtherOtomoConditionParam": {
+                  "TargetElementType": "None",
+                  "TargetElementTypes": [],
+                  "PalTribeIds": []
+                },
+                "FloatValue1": 0
+              }
+            },
+            {
+              "SkillName": {
+                "Key": "PC_Species_MC_Camel"
               },
               "Parameters": {
                 "DelayTime": 0,
@@ -105,6 +182,44 @@
                 },
                 "FloatValue1": 0
               }
+            },
+            {
+              "SkillName": {
+                "Key": "PC_Species_MC_Camel"
+              },
+              "Parameters": {
+                "DelayTime": 0,
+                "WorkType": "None",
+                "bAssignPassiveIgnoreCurrentWorkType": false,
+                "MapObjectId": [],
+                "ItemId": [],
+                "AssignOthers": false,
+                "TargetElementType": "None",
+                "PalTribeIds": [],
+                "bNotAssignSelf": false,
+                "TriggerParam": {
+                  "TargetTribeIds": []
+                },
+                "ItemParam": {
+                  "ItemTypeA": "None",
+                  "ItemTypeB": "None",
+                  "ItemIds": [],
+                  "ExcludedItemIds": [],
+                  "bIsContainNoItemId": false,
+                  "WeaponType": "None",
+                  "WeaponTypes": [],
+                  "bMeleeOnly": false
+                },
+                "RegeneParam": {
+                  "Interval": 0
+                },
+                "OtherOtomoConditionParam": {
+                  "TargetElementType": "None",
+                  "TargetElementTypes": [],
+                  "PalTribeIds": []
+                },
+                "FloatValue1": 0
+              }
             }
           ]
         },
@@ -147,6 +262,44 @@
                 },
                 "FloatValue1": 0
               }
+            },
+            {
+              "SkillName": {
+                "Key": "PC_Species_MC_Camel"
+              },
+              "Parameters": {
+                "DelayTime": 0,
+                "WorkType": "None",
+                "bAssignPassiveIgnoreCurrentWorkType": false,
+                "MapObjectId": [],
+                "ItemId": [],
+                "AssignOthers": false,
+                "TargetElementType": "None",
+                "PalTribeIds": [],
+                "bNotAssignSelf": false,
+                "TriggerParam": {
+                  "TargetTribeIds": []
+                },
+                "ItemParam": {
+                  "ItemTypeA": "None",
+                  "ItemTypeB": "None",
+                  "ItemIds": [],
+                  "ExcludedItemIds": [],
+                  "bIsContainNoItemId": false,
+                  "WeaponType": "None",
+                  "WeaponTypes": [],
+                  "bMeleeOnly": false
+                },
+                "RegeneParam": {
+                  "Interval": 0
+                },
+                "OtherOtomoConditionParam": {
+                  "TargetElementType": "None",
+                  "TargetElementTypes": [],
+                  "PalTribeIds": []
+                },
+                "FloatValue1": 0
+              }
             }
           ]
         },
@@ -155,6 +308,44 @@
             {
               "SkillName": {
                 "Key": "MoveSpeed_up_PartnerSkill_Ride_4"
+              },
+              "Parameters": {
+                "DelayTime": 0,
+                "WorkType": "None",
+                "bAssignPassiveIgnoreCurrentWorkType": false,
+                "MapObjectId": [],
+                "ItemId": [],
+                "AssignOthers": false,
+                "TargetElementType": "None",
+                "PalTribeIds": [],
+                "bNotAssignSelf": false,
+                "TriggerParam": {
+                  "TargetTribeIds": []
+                },
+                "ItemParam": {
+                  "ItemTypeA": "None",
+                  "ItemTypeB": "None",
+                  "ItemIds": [],
+                  "ExcludedItemIds": [],
+                  "bIsContainNoItemId": false,
+                  "WeaponType": "None",
+                  "WeaponTypes": [],
+                  "bMeleeOnly": false
+                },
+                "RegeneParam": {
+                  "Interval": 0
+                },
+                "OtherOtomoConditionParam": {
+                  "TargetElementType": "None",
+                  "TargetElementTypes": [],
+                  "PalTribeIds": []
+                },
+                "FloatValue1": 0
+              }
+            },
+            {
+              "SkillName": {
+                "Key": "PC_Species_MC_Camel"
               },
               "Parameters": {
                 "DelayTime": 0,

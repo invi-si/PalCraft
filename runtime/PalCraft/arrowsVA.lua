@@ -15,7 +15,10 @@ return function(ctx,M)
   if not M:guard(e)or not V(target)then return false end
   local a=self:free(e);if not a then return false end
   local tp=target:K2_GetActorLocation();local aim=p(tp)
-  if target:IsA(UE.Object('/Script/Pal.PalCharacter'))then aim.Z=tp.Z-target.CapsuleComponent:GetScaledCapsuleHalfHeight()/3 end
+  if target:IsA(UE.Object('/Script/Pal.PalCharacter'))then
+   if not V(target.CharacterParameterComponent)or not V(target.CapsuleComponent)then return false end
+   aim.Z=tp.Z-target.CapsuleComponent:GetScaledCapsuleHalfHeight()/3
+  end
   M:paint(a,'arrow',e);M.activation=M.activation+1
   local now=os.clock();a.active=true;a.kind='arrow';a.p=p(from);a.previousVA=p(from);a.velocity=M.motion.arrowVelocity(from,aim,2)
   a.generation=M.activation;a.updated=now;a.simVA=now;a.accVA=0;a.untilAt=now+12;a.sourceVA=source;a.sourceGenerationVA=source.generation
@@ -37,16 +40,21 @@ return function(ctx,M)
     local cp=V(a.nativeShooterVA)and a.nativeShooterVA.CharacterParameterComponent
     if V(cp)then M:applyHit(slot,e,os.clock(),'Pal:MC_Skeleton',math.max(1,math.floor(cp:GetShotAttack()/25+.5)),{latency=0,nativeContact=true,projectile=a.index,arrowFlight=true},a.p,false,true)end
    end
-  elseif V(target)then
+  elseif V(target)and V(target.CharacterParameterComponent)then
    local source=a.nativeShooterVA
    if V(source)and source:IsA(UE.Object('/Script/Pal.PalCharacter'))then
+    if V(source.CharacterParameterComponent)and V(target.CapsuleComponent)then
     local cp=target.CharacterParameterComponent;local before=cp:GetHP().Value
     local info={Attacker=source,Defender=target,HitComponent=target.CapsuleComponent,Power=40,Category=1,Element=0,AttackType=0,WeaponType=0,
      HitLocation=p(point),HitInfo={bBlockingHit=true,ImpactPoint=p(point),Location=p(point)},IsLeanBack=true,IsBlow=false,BlowVelocity={X=0,Y=0,Z=0},SneakAttackRate=1,DamageRatePerCollision=1,
      PvPBuildingDamageRate=1,PvPPlayerToGuildPalDamageRate=1,CollectionObjectDamageRate=1,WeaponDamageRatePvP=1,AttackStaticItemID=UE.FindOrAddFName('None'),bAttackableToFriend=false}
     UE.Object('/Script/Pal.Default__PalUtility'):ProcessDamageAndPlayEffects(source,target,info)
-    M:event('arrow_native_hit',a,{target=target:GetAddress(),before=before,after=cp:GetHP().Value,path='ProcessDamageAndPlayEffects'})
+    M:event('arrow_native_hit',a,{target=target:GetAddress(),before=before,after=V(cp)and cp:GetHP().Value or nil,path='ProcessDamageAndPlayEffects'})
+    end
    else M:damageTarget(target,{kind='skeleton'},e,.05);M:event('arrow_hit',a,{target=target:GetAddress(),nativeDamage=true})end
+  end
+  if V(target)and V(e.player)and target:GetAddress()==e.player:GetAddress()then
+   M:hide(a,e,'player_impact');return
   end
   a.p=p(point);a.stuckVA=true;a.untilAt=os.clock()+20;a.updated=os.clock()
   if V(target)then
@@ -65,7 +73,7 @@ return function(ctx,M)
   if a.playerOwnedVA then
    for _,s in ipairs(M.slots)do if s.active and not s.poof then local d=M.defs[s.kind];consider(s.actor,s.p,d.radius,d.height,s)end end
    local native=a.targetVA
-   if V(native)and native:IsA(UE.Object('/Script/Pal.PalCharacter'))and not native.CharacterParameterComponent:IsDead()then
+   if V(native)and native:IsA(UE.Object('/Script/Pal.PalCharacter'))and V(native.CharacterParameterComponent)and V(native.CapsuleComponent)and not native.CharacterParameterComponent:IsDead()then
     local at=native:K2_GetActorLocation();local half=native.CapsuleComponent:GetScaledCapsuleHalfHeight()
     consider(native,{X=at.X,Y=at.Y,Z=at.Z-half},native.CapsuleComponent:GetScaledCapsuleRadius(),half*2)
    end
@@ -91,15 +99,15 @@ return function(ctx,M)
    elseif now>a.untilAt then M:hide(a,e,'arrow_timeout')
    elseif a.stuckVA and a.stuckTargetVD then
     local r=a.stuckTargetVD;local actor=r.actor
-    if not V(actor)or actor:GetFullName()~=r.identity or(r.slot and(not r.slot.active or r.slot.generation~=r.generation))then M:hide(a,e,'stuck_target_lost')
+    if not V(actor)or (V(e.player)and actor:GetAddress()==e.player:GetAddress())or actor:GetFullName()~=r.identity or(r.slot and(not r.slot.active or r.slot.generation~=r.generation))then M:hide(a,e,'stuck_target_lost')
     else local at=actor:K2_GetActorLocation();local yaw=math.rad(actor:K2_GetActorRotation().Yaw);local o=r.offset
      a.p={X=at.X+o.X*math.cos(yaw)-o.Y*math.sin(yaw),Y=at.Y+o.X*math.sin(yaw)+o.Y*math.cos(yaw),Z=at.Z+o.Z}
      local rot=rotation(a.velocity);rot.Yaw=math.deg(yaw)+r.yaw;pose(a.actor.RootComponent,{location=a.p,rotation=rot,scale={X=1,Y=1,Z=1}})
     end
    elseif not a.stuckVA then
     a.accVA=(a.accVA or 0)+math.min(.25,now-(a.simVA or now));a.simVA=now;local n=0
-    while a.accVA>=.05 and n<5 and not a.stuckVA do self:step(e,a);a.accVA=a.accVA-.05;n=n+1 end
-    if not a.stuckVA then local t=math.min(1,a.accVA/.05);local prev=a.previousVA or a.p
+    while a.active and a.accVA>=.05 and n<5 and not a.stuckVA do self:step(e,a);a.accVA=a.accVA-.05;n=n+1 end
+    if a.active and not a.stuckVA then local t=math.min(1,a.accVA/.05);local prev=a.previousVA or a.p
      pose(a.actor.RootComponent,{location={X=prev.X+(a.p.X-prev.X)*t,Y=prev.Y+(a.p.Y-prev.Y)*t,Z=prev.Z+(a.p.Z-prev.Z)*t},rotation=rotation(a.velocity),scale={X=1,Y=1,Z=1}})
     end
    end

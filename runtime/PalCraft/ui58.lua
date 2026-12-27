@@ -42,19 +42,5 @@ return function(ctx,U)
    end
   end
  end
- function U:muteNativeText58(controller)
-  self:restoreNativeText58();self.nativeText58={}
-  for _,w in ipairs(FindAllOf('PalActivatableWidget')or{})do if valid(w)and w:IsActivated()and w:GetOwningPlayer():GetAddress()==controller:GetAddress()then
-   self.nativeText58[#self.nativeText58+1]={widget=w,enabled=w:GetIsEnabled()};w:SetIsEnabled(false)
-  end end
-  ctx.log('MC58_TEXT_NATIVE_INPUT_MUTED count='..#self.nativeText58)
- end
- function U:restoreNativeText58()
-  for _,r in ipairs(self.nativeText58 or{})do if valid(r.widget)then r.widget:SetIsEnabled(r.enabled)end end;self.nativeText58=nil
- end
- local focus,clear,release=U.focusField,U.clearField,U.releaseInput
- function U:focusField(env,n)self:muteNativeText58(env.controller);focus(self,env,n)end
- function U:clearField()self:restoreNativeText58();clear(self)end
- function U:releaseInput(w)self:restoreNativeText58();release(self,w)end
- dofile(ctx.base..'/timers.lua').onEpoch('text-native-fence',function()U.nativeText58=nil end)
+
 end

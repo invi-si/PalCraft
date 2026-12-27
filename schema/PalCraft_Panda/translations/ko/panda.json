@@ -7,5 +7,11 @@
   },
   "DT_PalLongDescriptionText": {
     "PAL_LONG_DESC_MC_Panda": "정글 대나무 숲의 판다. 평소에는 온순하지만 공격받으면 자신을 지킵니다."
+  },
+  "DT_SkillNameText": {
+    "PARTNERSKILL_MC_Panda": "대나무 수비"
+  },
+  "DT_PalFirstActivatedInfoText": {
+    "PAL_FIRST_SPAWN_DESC_MC_Panda": "방어 +12%  체력 +5%"
   }
 }

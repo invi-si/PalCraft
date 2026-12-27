@@ -63,14 +63,20 @@ return function(ctx)
   return valid(object)and object or fallback
  end
  function T:load(relative,fallback,options)
-  if not(options and(options.original or options.skin))then
+  local outfit=options and options.original and options.shop233
+  local dye=outfit=='Nara'and {248,150,49}or outfit=='Koa'and {48,184,123}or outfit=='Iris'and {187,108,231}
+  local dyeKey=dye and ('shop233-'..outfit..'-')or ''
+  local tint=options and options.boss210
+  if tint and not(tint=='normal'or tint=='explosion'or tint=='smoke'or tint=='dragon_breath'or tint=='sonic_boom')then return fallback end
+  if tint and not(relative:match('^textures/particle/[%w_]+%.png$')or relative=='textures/entity/enderdragon/dragon_fireball.png'or relative=='textures/entity/wither/wither.png'or relative=='textures/entity/wither/wither_invulnerable.png')then return fallback end
+  if not(tint or options and(options.original or options.skin))then
    local path=cooked[relative];if not path then return fallback end
    return self:cooked(path,fallback)
   end
   relative=canonical(relative);if not relative then return fallback end
   local scope=options and options.original and'own:'or options and options.skin and'skin:'or''
   local root=scope=='own:'and(ctx.base..'/Assets/')or scope=='skin:'and(ctx.base..'/skins/')or self.root
-  local cacheKey=scope..relative..(options and options.srgb==false and'|linear'or'')
+  local cacheKey=dyeKey..(tint or '')..scope..relative..(options and options.srgb==false and'|linear'or'')
   local cached=self.cache[cacheKey];if valid(cached)then return cached end
   if self.missing[cacheKey]then return fallback end
   local world=UE.GetGameInstance();if not valid(world)then return fallback end
@@ -81,13 +87,24 @@ return function(ctx)
    assert(head and #head==24 and head:sub(1,8)=='\137PNG\r\n\26\n'and size<=33554432,'invalid PNG header or file size')
    local w,h=string.unpack('>I4I4',head,17);assert(w>0 and h>0 and w<=8192 and h<=8192 and w*h<=16777216,'PNG dimensions exceed budget')
 
-   local digest=string.format('%08x-%d',PNG.crc(bytes),size)
+   local digest=dyeKey..string.format('%08x-%d',PNG.crc(bytes),size)
+   if tint then
+    if w>512 or h>512 then error('effect texture exceeds budget')end
+    digest=digest..'-'..tint
+   end
    local decoded=ctx.base..'/skins/_cache/tex-'..digest..'.tga'
    local f=io.open(decoded,'rb');local hit=false
    if f then local header=f:read(18);local length=f:seek('end');f:close();hit=header and #header==18 and header:byte(3)==2 and header:byte(17)==32 and length==18+w*h*4 and string.unpack('<I2',header,13)==w and string.unpack('<I2',header,15)==h end
    if hit then self.cacheHits=self.cacheHits+1 else
     local im=PNG.decode(bytes,true);local rows={string.pack('<BBB I2 I2 B I2 I2 I2 I2 BB',0,0,2,0,0,0,0,0,w,h,32,40)}
-    for y=0,h-1 do local row={};for x=0,w-1 do local p=im.pixels[y*w+x+1];row[#row+1]=string.char(p[3],p[2],p[1],p[4])end;rows[#rows+1]=table.concat(row)end
+    for y=0,h-1 do local row={};for x=0,w-1 do local p=im.pixels[y*w+x+1]
+     
+     if dye and w==64 and h==64 and x>=16 and x<40 and y>=16 and y<48 then
+      local light=.22+.78*math.max(p[1],p[2],p[3])/255
+      row[#row+1]=string.char(math.floor(dye[3]*light),math.floor(dye[2]*light),math.floor(dye[1]*light),p[4])
+     elseif tint=='dragon_breath'then row[#row+1]=string.char(p[3],0,math.floor(p[1]*.86),p[4])
+     elseif tint=='smoke'then row[#row+1]=string.char(p[3]//4,p[2]//4,p[1]//4,p[4])
+     else row[#row+1]=string.char(p[3],p[2],p[1],p[4])end end;rows[#rows+1]=table.concat(row)end
     f=assert(io.open(decoded,'wb'),'Decoded cache directory unavailable');f:write(table.concat(rows));f:close();self.cacheWrites=self.cacheWrites+1
    end
 

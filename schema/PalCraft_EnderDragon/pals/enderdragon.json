@@ -39,15 +39,15 @@
     "AISightResponse": "None",
     "SlowWalkSpeed": 80,
     "WalkSpeed": 130,
-    "RunSpeed": 850,
-    "RideSprintSpeed": 1400,
+    "RunSpeed": 1450,
+    "RideSprintSpeed": 2800,
     "TransportSpeed": 500,
     "SwimSpeed": 1000,
     "SwimDashSpeed": 1000,
     "IsBoss": true,
     "IsTowerBoss": false,
     "IsRaidBoss": false,
-    "UseBossHPGauge": true,
+    "UseBossHPGauge": false,
     "BattleBGM": "Strong",
     "IgnoreLeanBack": false,
     "IgnoreBlowAway": false,
@@ -95,12 +95,12 @@
     "PassiveSkill4": "None",
     "FirstDefeatRewardItemID": "None",
     "IsUncapturable": false,
-    "BlueprintAssetPath": "/Game/MinecraftBossD/BP_MC_Hidden_HawkBird.BP_MC_Hidden_HawkBird_C",
+    "BlueprintAssetPath": "/Game/Fleet295/BP_EnderDragon.BP_EnderDragon_C",
     "IconAssetPath": "/Game/MinecraftBossD/T_MC_EnderDragonIcon.T_MC_EnderDragonIcon",
     "AbilitiesByLevel": [
       {
-        "WazaID": "EPalWazaID::AirCanon",
-        "Level": 1
+        "Level": 1,
+        "WazaID": "EPalWazaID::Unique_MC_EnderDragon_Fireball"
       }
     ],
     "Loot": [

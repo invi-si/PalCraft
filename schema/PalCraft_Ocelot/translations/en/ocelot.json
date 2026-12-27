@@ -7,5 +7,11 @@
   },
   "DT_PalLongDescriptionText": {
     "PAL_LONG_DESC_MC_Ocelot": "A ocelot from the jungle island."
+  },
+  "DT_SkillNameText": {
+    "PARTNERSKILL_MC_Ocelot": "Jungle Stalker"
+  },
+  "DT_PalFirstActivatedInfoText": {
+    "PAL_FIRST_SPAWN_DESC_MC_Ocelot": "Speed +16%  Melee +5%"
   }
 }

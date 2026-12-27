@@ -8,8 +8,8 @@ return function(ctx,U,ns,unit)
  end
  function V:fill(key,x,y,w,h,color)local n=self:node(key,'Image',x,y,w,h);U:fill(n,color);return n end
  function V:sprite(key,x,y,w,h,sprite)local n=self:node(key,'Image',x,y,w,h);U:brush(n,sprite);return n end
- function V:icon(key,x,y,size,texture)
-  local n=self:node(key,'Image',x,y,size,size);U:visible(n,valid(texture)and 3 or 1);if valid(texture)then U:icon(n,texture,size>32 and 64 or 32,0)end;return n
+ function V:icon(key,x,y,size,texture,raw)
+  local n=self:node(key,'Image',x,y,size,size);U:visible(n,valid(texture)and 3 or 1);if valid(texture)then if raw then U:rawIcon67(n,texture)else U:icon(n,texture,size>32 and 64 or 32,0)end end;return n
  end
  function V:text(key,x,y,w,s,dark,color,lines,align)
   local n=self:node(key,'TextBlock',x,y,w,(lines or 1)*11+2);local value=lines and table.concat(U:wrap46(s,w,lines),'\n')or U:trimLabel(s,w)

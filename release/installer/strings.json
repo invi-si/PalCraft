@@ -1,5 +1,13 @@
 {
   "en": {
+    "preferences_invalid": "The old PalCraft config.ini is unusually large or is a link. Check the file before upgrading. Nothing has been replaced.",
+    "pals_invalid": "Could not read Pal definitions in {0}. The previous installation is unchanged.",
+    "pals_would_disappear": "This update would remove {0} Pal definitions, including {1}. Worlds with these Pals may fail to load. The previous installation is unchanged.",
+    "pals_pack_disabled": "Turning off Islands and Animals removes {0} Pal definitions, including {1}. Restore the pack before opening worlds with these Pals.",
+    "payload_incomplete": "The selected PalCraft files are missing, damaged or mixed with another version. Extract the complete release ZIP into an empty folder and try again. Your previous installation is unchanged.",
+    "deps_palschema_cleanup": "On Palworld 1.1, worlds with missing item definitions may crash during loading. Keep your content mods installed and test with a disposable world before using a valued save.",
+    "items_invalid": "Cannot read the item definitions in {0}. Installation stopped before changing the previous install.",
+    "items_would_disappear": "This update would remove {0} item definitions, including {1}. Worlds containing them may fail to load. The previous install is unchanged. Use a package that retains those items.",
     "title": "PalCraft Installer",
     "intro": "Play Palworld the Minecraft way. Requires your own Minecraft Java Edition install (1.21.11); no Mojang assets are distributed. Textures and sounds are copied from YOUR Minecraft install on this PC.",
     "game_path": "Palworld folder",
@@ -58,6 +66,14 @@
     "disk_low": "Not enough free disk space: about {0} MB needed, {1} MB free on the game drive. Free some space and try again."
   },
   "ko": {
+    "preferences_invalid": "기존 PalCraft config.ini 파일의 크기가 너무 크거나 링크입니다. 업데이트 전에 파일을 확인하세요. 기존 설치는 유지됩니다.",
+    "pals_invalid": "{0} 파일의 팰 정보를 읽을 수 없습니다. 기존 설치는 변경되지 않았습니다.",
+    "pals_would_disappear": "이번 업데이트로 {1} 등 팰 {0}종의 정보가 삭제됩니다. 해당 팰이 있는 월드를 불러오지 못할 수 있어 기존 설치를 유지합니다.",
+    "pals_pack_disabled": "섬과 동물 팩을 끄면 {1} 등 팰 {0}종의 정보가 삭제됩니다. 해당 팰이 있는 월드를 열기 전에 팩을 다시 설치하세요.",
+    "payload_incomplete": "선택한 PalCraft 파일이 누락되었거나 손상되었거나 다른 버전과 섞여 있습니다. 빈 폴더에 배포 ZIP 파일 전체를 다시 압축 해제한 뒤 시도해 주세요. 기존 설치는 변경되지 않았습니다.",
+    "deps_palschema_cleanup": "팰월드 1.1에서 아이템 정보가 누락된 월드는 불러오는 도중 종료될 수 있습니다. 콘텐츠 모드를 유지하고 중요한 월드를 열기 전에 테스트용 월드에서 먼저 확인하세요.",
+    "items_invalid": "{0} 파일의 아이템 정보를 읽을 수 없습니다. 기존 설치를 변경하기 전에 설치를 중단했습니다.",
+    "items_would_disappear": "이번 업데이트로 {1} 등 아이템 {0}개의 정보가 삭제됩니다. 해당 아이템이 있는 월드는 불러오지 못할 수 있습니다. 기존 설치는 그대로 유지됩니다. 해당 아이템을 포함한 패키지를 사용해 주세요.",
     "title": "PalCraft 설치 프로그램",
     "intro": "마인크래프트 방식으로 팰월드를 즐겨보세요. 정품 마인크래프트 자바 에디션(1.21.11)이 필요하며, Mojang 리소스는 배포되지 않습니다. 텍스처와 사운드는 이 PC에 설치된 사용자의 마인크래프트에서 복사됩니다.",
     "game_path": "팰월드 폴더",

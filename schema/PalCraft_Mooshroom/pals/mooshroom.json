@@ -2,8 +2,8 @@
   "MC_Mooshroom": {
     "OverrideNameTextID": "None",
     "NamePrefixID": "None",
-    "OverridePartnerSkillNameTextID": "PARTNERSKILL_CowPal",
-    "OverridePartnerSkillDescTextID": "PAL_FIRST_SPAWN_DESC_CowPal",
+    "OverridePartnerSkillNameTextID": "PARTNERSKILL_MC_Mooshroom",
+    "OverridePartnerSkillDescTextID": "PAL_FIRST_SPAWN_DESC_MC_Mooshroom",
     "IsPal": true,
     "Tribe": "EPalTribeID::MC_Mooshroom",
     "BPClass": "MC_Mooshroom",
@@ -17,10 +17,10 @@
     "Organization": "None",
     "Weapon": "None",
     "WeaponEquip": false,
-    "Hp": 90,
-    "MeleeAttack": 100,
-    "ShotAttack": 50,
-    "Defense": 80,
+    "Hp": 115,
+    "MeleeAttack": 90,
+    "ShotAttack": 85,
+    "Defense": 100,
     "Support": 100,
     "CraftSpeed": 100,
     "Friendship_HP": 4.5,
@@ -95,12 +95,12 @@
     "PassiveSkill4": "None",
     "FirstDefeatRewardItemID": "None",
     "IsUncapturable": false,
-    "BlueprintAssetPath": "/Game/MinecraftHosts99/BP_MC_Hidden_CowPal.BP_MC_Hidden_CowPal_C",
+    "BlueprintAssetPath": "/Game/Fleet291/BP_Mooshroom.BP_Mooshroom_C",
     "IconAssetPath": "/Game/MinecraftAnimals95/T_MC_MooshroomIcon.T_MC_MooshroomIcon",
     "AbilitiesByLevel": [
       {
-        "WazaID": "EPalWazaID::AirCanon",
-        "Level": 1
+        "Level": 1,
+        "WazaID": "EPalWazaID::Unique_MC_Mooshroom_Headbutt"
       }
     ],
     "Loot": [

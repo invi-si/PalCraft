@@ -2,8 +2,8 @@
   "MC_Fox": {
     "OverrideNameTextID": "None",
     "NamePrefixID": "None",
-    "OverridePartnerSkillNameTextID": "PARTNERSKILL_Garm",
-    "OverridePartnerSkillDescTextID": "PAL_FIRST_SPAWN_DESC_Garm",
+    "OverridePartnerSkillNameTextID": "PARTNERSKILL_MC_Fox",
+    "OverridePartnerSkillDescTextID": "PAL_FIRST_SPAWN_DESC_MC_Fox",
     "IsPal": true,
     "Tribe": "EPalTribeID::MC_Fox",
     "BPClass": "MC_Fox",
@@ -17,10 +17,10 @@
     "Organization": "None",
     "Weapon": "None",
     "WeaponEquip": false,
-    "Hp": 65,
-    "MeleeAttack": 110,
+    "Hp": 75,
+    "MeleeAttack": 105,
     "ShotAttack": 90,
-    "Defense": 75,
+    "Defense": 70,
     "Support": 100,
     "CraftSpeed": 100,
     "Friendship_HP": 5.0,
@@ -95,12 +95,12 @@
     "PassiveSkill4": "None",
     "FirstDefeatRewardItemID": "None",
     "IsUncapturable": false,
-    "BlueprintAssetPath": "/Game/MinecraftHosts99/BP_MC_Hidden_Garm.BP_MC_Hidden_Garm_C",
+    "BlueprintAssetPath": "/Game/Fleet295/BP_Fox.BP_Fox_C",
     "IconAssetPath": "/Game/MinecraftCreatures105/T_MC_FoxIcon.T_MC_FoxIcon",
     "AbilitiesByLevel": [
       {
-        "WazaID": "EPalWazaID::Unique_Garm_Bite",
-        "Level": 1
+        "Level": 1,
+        "WazaID": "EPalWazaID::Unique_MC_Fox_Bite"
       }
     ],
     "Loot": [

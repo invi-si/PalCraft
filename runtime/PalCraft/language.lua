@@ -4,9 +4,11 @@ return function(ctx)
  local data=dofile(ctx.base..'/strings57.lua');local L={lang='en',culture='en',generation=0,unknown={}}
  for key,row in pairs(dofile(ctx.base..'/npc_text.lua'))do data.ui[key]=row;if row.ko then data.fragments[key]=row.ko end end
  for key,ko in pairs(dofile(ctx.base..'/strings67.lua'))do data.ui[key]={en=key,ko=ko};data.fragments[key]=ko end
- for key,ko in pairs({['Loading terrain...']='지형 불러오는 중...',['Saving world...']='월드 저장 중...'})do data.ui[key]={en=key,ko=ko};data.fragments[key]=ko end
+ for key,ko in pairs({['Loading terrain...']='지형 생성 중...',['Saving world...']='월드 저장 중...'})do data.ui[key]={en=key,ko=ko};data.fragments[key]=ko end
  data.ui['Minecraft mod: please launch in DX11 (remove -dx12)']={en='Minecraft mod: please launch in DX11 (remove -dx12)',ko='마인크래프트 모드: DX11로 실행하세요 (-dx12 제거)'}
  for id,row in pairs(dofile(ctx.base..'/strings70.lua'))do data.items[id]=row;data.ui[row.en]=row end
+ data.items.MC_CocoaBeans={en='Cocoa Beans',ko='코코아 콩'}
+ data.ui['Cocoa Beans']=data.items.MC_CocoaBeans
  for key,ko in pairs(dofile(ctx.base..'/strings71.lua'))do data.ui[key]={en=key,ko=ko};data.fragments[key]=ko end
  for key,ko in pairs(dofile(ctx.base..'/strings76.lua'))do data.ui[key]={en=key,ko=ko};data.fragments[key]=ko end
  for key,ko in pairs(dofile(ctx.base..'/stringsCM.lua'))do data.ui[key]={en=key,ko=ko};data.fragments[key]=ko end
@@ -15,6 +17,9 @@ return function(ctx)
  for id,row in pairs(dofile(ctx.base..'/strings89.lua'))do data.items[id]=row;data.ui[row.en]=row end
  for id,row in pairs(dofile(ctx.base..'/strings107.lua'))do data.items[id]=row;data.ui[row.en]=row end
  for id,row in pairs(dofile(ctx.base..'/stringsA.lua'))do data.items[id]=row;data.ui[row.en]=row end
+ local l10n=dofile(ctx.base..'/stringsL10n.lua')
+ for key,ko in pairs(l10n.ui)do data.ui[key]={en=key,ko=ko};data.fragments[key]=ko end
+ for id,row in pairs(l10n.items)do data.items[id]=row;data.ui[row.en]=row;data.fragments[row.en]=row.ko end
  local ordered={};for key in pairs(data.fragments)do if key:match('%a')then ordered[#ordered+1]=key end end
  table.sort(ordered,function(a,b)return #a>#b end)
  local function str(s)return type(s)=='string'and s or s:ToString()end

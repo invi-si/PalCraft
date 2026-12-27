@@ -4,7 +4,7 @@ return function(ctx)
  local F={};local valid=ctx.valid
  local words={['WORLD SELECT']='월드 선택',['World Select']='월드 선택',['WORLD SETTINGS']='월드 설정',
   ['GAME SETTINGS']='게임 설정',['START GAME']='게임 시작',['START']='시작',['OPTIONS']='설정',
-  ['EXIT GAME']='게임 종료',['BACK']='뒤로',['Loading terrain...']='지형 불러오는 중...',
+  ['EXIT GAME']='게임 종료',['BACK']='뒤로',['Loading terrain...']='지형 생성 중...',
   ['Saving world...']='월드 저장 중...'}
  function F:localize(root)
   local panel=StaticFindObject('/Script/UMG.PanelWidget');local user=StaticFindObject('/Script/UMG.UserWidget')

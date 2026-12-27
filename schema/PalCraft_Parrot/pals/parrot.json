@@ -2,8 +2,8 @@
   "MC_Parrot": {
     "OverrideNameTextID": "None",
     "NamePrefixID": "None",
-    "OverridePartnerSkillNameTextID": "PARTNERSKILL_Eagle",
-    "OverridePartnerSkillDescTextID": "PAL_FIRST_SPAWN_DESC_Eagle",
+    "OverridePartnerSkillNameTextID": "PARTNERSKILL_MC_Parrot",
+    "OverridePartnerSkillDescTextID": "PAL_FIRST_SPAWN_DESC_MC_Parrot",
     "IsPal": true,
     "Tribe": "EPalTribeID::MC_Parrot",
     "BPClass": "MC_Parrot",
@@ -17,10 +17,10 @@
     "Organization": "None",
     "Weapon": "None",
     "WeaponEquip": false,
-    "Hp": 75,
-    "MeleeAttack": 120,
-    "ShotAttack": 85,
-    "Defense": 60,
+    "Hp": 65,
+    "MeleeAttack": 65,
+    "ShotAttack": 95,
+    "Defense": 65,
     "Support": 100,
     "CraftSpeed": 100,
     "Friendship_HP": 5.300000190734863,
@@ -95,12 +95,12 @@
     "PassiveSkill4": "None",
     "FirstDefeatRewardItemID": "None",
     "IsUncapturable": false,
-    "BlueprintAssetPath": "/Game/MinecraftParrot103/BP_MC_Hidden_Eagle.BP_MC_Hidden_Eagle_C",
+    "BlueprintAssetPath": "/Game/Fleet291/BP_Parrot.BP_Parrot_C",
     "IconAssetPath": "/Game/MinecraftElytra104/T_ParrotHead.T_ParrotHead",
     "AbilitiesByLevel": [
       {
-        "WazaID": "EPalWazaID::AirCanon",
-        "Level": 1
+        "Level": 1,
+        "WazaID": "EPalWazaID::Unique_MC_Parrot_Peck"
       }
     ],
     "Loot": [

@@ -56,6 +56,7 @@ function M.pose(v)
  elseif v.use=='eat'then
   p.rarm.x=-1.3+.12*math.abs(math.sin(age*1.8));p.rarm.y=-.35;p.rarm.z=.2
  elseif v.use=='use'then p.rarm.x=-1.2;p.rarm.y=-.2 end
+ if v.shield then p.larm.x=-1.15+(v.pitch or 0);p.larm.y=.55;p.larm.z=-.15 end
  p.rarm.z=p.rarm.z+math.cos(age*.09)*.05+.05;p.larm.z=p.larm.z-math.cos(age*.09)*.05-.05
  p.rarm.x=p.rarm.x+math.sin(age*.067)*.05;p.larm.x=p.larm.x-math.sin(age*.067)*.05
  

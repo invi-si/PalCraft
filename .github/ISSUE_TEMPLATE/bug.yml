@@ -1,0 +1,53 @@
+name: 팰크래프트 오류 제보 / Bug report
+description: 이상한 동작이나 설치 문제를 알려 주세요. / Report installation or gameplay issues.
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: "공개 제보입니다. 이메일, 사용자 경로, 비밀번호, 토큰, 세이브와 전체 로그는 제외하세요. / Public report. Remove personal information."
+  - type: input
+    id: version
+    attributes:
+      label: "버전 / Versions"
+      description: "PalCraft · Palworld · UE4SS · PalSchema"
+      placeholder: "v1.2.0-beta.2"
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: "문제 영역 / Area"
+      options:
+        - 설치 또는 제거 / Install
+        - 튕김 또는 멈춤 / Crash
+        - 저장과 월드 / Save
+        - 팰과 보스 / Combat
+        - 인벤토리와 제작 / Inventory
+        - 스킨과 UI / Visuals
+        - 기타 / Other
+    validations:
+      required: true
+  - type: dropdown
+    id: world
+    attributes:
+      label: "재현 환경 / World"
+      options:
+        - 기존 월드 / Existing
+        - 새 월드 / New
+        - 둘 다 / Both
+        - 월드 진입 전 또는 모름 / Unknown
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: "재현 순서 / Steps"
+      placeholder: "어느 섬에서 무엇을 했는지, 다른 모드가 있는지 알려 주세요."
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: "예상 결과와 실제 결과 / Expected vs actual"
+    validations:
+      required: true
