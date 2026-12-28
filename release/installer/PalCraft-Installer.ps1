@@ -1076,7 +1076,7 @@ function Assert-PalCraftPayload {
           (Get-Sha256 $file) -ne $row.sha256) { throw (New-InstallError 2 $bad) }
     }
   }
-  foreach ($required in @('asset-runtime/Build-TextureCache.ps1','asset-runtime/Patch-CookedPaks.ps1','installer/required_assets.json',
+  foreach ($required in @('asset-runtime/Build-TextureCache.ps1','asset-runtime/Patch-CookedPaks.ps1','asset-runtime/Atlas.cs','asset-runtime/Build-Atlases.ps1','asset-runtime/catalog.frame','asset-runtime/native.frame','asset-runtime/catalog.json','asset-runtime/native.json','asset-runtime/pc-Bed.png','asset-runtime/PalCraftDecode.dll','installer/required_assets.json',
                            'installer/Initialize-LocalData.ps1','installer/migrate-legacy.ps1','installer/legacy_inventory.json')) {
     if (-not $seen.ContainsKey($required)) { throw (New-InstallError 2 $bad) }
   }
@@ -1203,6 +1203,14 @@ function Invoke-Install {
     else {
       try {
         & $patcher -PaksRoot $ownedPaks -AssetsRoot (Join-Path $assetsRoot 'minecraft') | ForEach-Object { Write-Log ([string]$_) }
+        if ($packs -contains 'hud_skins') {
+          $sourceGame=$Game
+          if ($Dep.PSObject.Properties['SourceGame'] -and $Dep.SourceGame) { $sourceGame=$Dep.SourceGame }
+          $builder=Join-Path (Split-Path -Parent $script:ScriptDir) 'asset-runtime/Build-Atlases.ps1'
+          $atlas=& $builder -GameRoot $sourceGame -PaksRoot $ownedPaks -AssetsRoot (Join-Path $assetsRoot 'minecraft')
+          Write-Log "PalCraft atlases: catalog=$($atlas.catalog) native=$($atlas.native)"
+          if ($atlas.native -ne '1825') { Write-Log (T 'atlas_fallback' @($atlas.native)) 'WARN' }
+        }
       } finally {
         # Track committed pak hashes even if a later pak fails validation.
         foreach ($f in @(Get-ChildItem -LiteralPath $ownedPaks -Filter '*.pak' -File)) {

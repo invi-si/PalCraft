@@ -6,8 +6,8 @@ return function(ctx,U)
  local T=dofile(ctx.base..'/timers.lua')
  local atlas=dofile(ctx.base..'/catalog_atlas22_data.lua');local atlasNodes={};local atlasMaterial
  function U:catalogAtlasHas(id)return self.catalogAtlasEnabled~=false and atlas.icons[id]~=nil end
- function U:catalogAtlasIcon(n,id)
-  local cell=atlas.icons[id];if not cell or self.catalogAtlasEnabled==false then return false end
+ function U:prepareCatalog338()
+  if self.catalogAtlasEnabled==false then return false end
   if not valid(atlasMaterial)then
    local package='/Game/PalCraftCatalog22/M_CatalogAtlas';local path=package..'.M_CatalogAtlas'
    atlasMaterial=StaticFindObject(path)
@@ -16,6 +16,10 @@ return function(ctx,U)
    if UE.texRuntime then UE.texRuntime:retain(atlasMaterial)end
    ctx.log('MC_OWNER_CATALOG_ATLAS_READY columns='..atlas.columns..' rows='..atlas.rows)
   end
+  return true
+ end
+ function U:catalogAtlasIcon(n,id)
+  local cell=atlas.icons[id];if not cell or not self:prepareCatalog338()then return false end
   local address=n:GetAddress();local r=atlasNodes[address];local name=n:GetFName():ToString()
 
   self:forgetGraph({n})
@@ -55,10 +59,14 @@ return function(ctx,U)
    local icon=self:makeNode(ns,'GuiTabIcon'..i,'Image');local tex
    if t.category=='search'then tex=self:asset('T_MC_UI_creative_search_icon')
    elseif t.category=='materials'then tex=self:asset('T_MC_UI_creative_ingredients_icon')
-   else tex=B:icon(t.icon)end
-   if not valid(tex)then tex=B:icon(t.category=='search'and'MC_IronPickaxe'or'MC_Stone')end
-   icon:SetVisibility(valid(tex)and 3 or 1)
-   if valid(tex)then self:icon(icon,tex,16,0);self:position(icon,x+5,y+(t.y<0 and 9 or 6),16,16,unit);icon.Slot:SetZOrder(9)end
+   elseif not self:catalogAtlasIcon(icon,t.icon)then tex=B:icon(t.icon)
+   else tex=false end
+   if tex~=false then
+    if not valid(tex)then tex=B:icon(t.category=='search'and'MC_IronPickaxe'or'MC_Stone')end
+    icon:SetVisibility(valid(tex)and 3 or 1)
+    if valid(tex)then self:icon(icon,tex,16,0)end
+   end
+   self:position(icon,x+5,y+(t.y<0 and 9 or 6),16,16,unit);icon.Slot:SetZOrder(9)
    B.tabBoxes[i]={x,y,26,28,t.category,t.label}
   end
  end

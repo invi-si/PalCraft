@@ -2,7 +2,7 @@
 
 **팰월드에서 마인크래프트 스킨을 입고, 블록으로 집을 짓고, 위더와 싸워 보세요.** 팰크래프트는 두 게임을 좋아하는 팬이 만든 비공식 싱글 플레이 모드입니다.
 
-[**공개 베타 다운로드**](https://github.com/invi-si/PalCraft/releases/tag/v1.2.0-beta.2) · [설치와 제거](INSTALL.md) · [오류 제보](https://github.com/invi-si/PalCraft/issues/new?template=bug.yml) · [개발 가이드](docs/MODDING.ko.md) · [English](README.en.md)
+[**설치기 r4 다운로드**](https://github.com/invi-si/PalCraft/releases/download/v1.2.0-beta.2/PalCraft-v1.2.0-beta.2-Installer-and-Overlay-r4.zip) · [릴리스 안내](https://github.com/invi-si/PalCraft/releases/tag/v1.2.0-beta.2) · [설치와 제거](INSTALL.md) · [오류 제보](https://github.com/invi-si/PalCraft/issues/new?template=bug.yml) · [개발 가이드](docs/MODDING.ko.md) · [English](README.en.md)
 
 > **v1.2.0-beta.2** · Windows 싱글 플레이용입니다. 버그가 남아 있으니 세이브를 백업하고 새 월드에서 먼저 시작해 주세요. 이전 정식 버전은 [v1.1](https://github.com/invi-si/PalCraft/releases/tag/v1.1)입니다.
 
@@ -18,9 +18,11 @@
 
 Windows용 Palworld와 본인 소유의 **Minecraft Java Edition 1.21.11**을 준비하세요. 마인크래프트 바닐라 버전을 한 번 실행해 두세요.
 
-**설치기 r3**는 빠진 선행 모드만 공식 GitHub에서 받아 SHA-256으로 확인합니다. 처음 설치할 때는 인터넷 연결이 필요합니다. 호환되는 기존 UE4SS와 PalSchema는 그대로 두며, 팰크래프트를 제거해도 두 모드는 남습니다.
+**r4에서는 제작법, 팰 보관함, 기술, 팰 도감의 첫 페이지 전환 지연을 줄였습니다.** 전체 설치 또는 HUD와 스킨 설치 시 이 PC의 게임 파일로 아이콘 묶음을 만듭니다. 기존 사용자도 개선 사항을 적용하려면 세이브를 백업하고 게임을 종료한 뒤 r4로 다시 설치하세요. 팰월드 Windows 1.1.1.106792에서 확인했으며, 다른 빌드에서는 팰월드 아이콘을 개별적으로 불러올 수 있습니다.
 
-1. 게임을 종료하고 [설치 패키지 r3](https://github.com/invi-si/PalCraft/releases/download/v1.2.0-beta.2/PalCraft-v1.2.0-beta.2-Installer-and-Overlay-r3.zip)를 짧은 경로에 전부 풉니다. 소스 코드 ZIP으로는 설치할 수 없습니다.
+**설치기 r4**는 빠진 선행 모드만 공식 GitHub에서 받아 SHA-256으로 확인합니다. 처음 설치할 때는 인터넷 연결이 필요합니다. 호환되는 기존 UE4SS와 PalSchema는 그대로 두며, 팰크래프트를 제거해도 두 모드는 남습니다.
+
+1. 게임을 종료하고 [설치 패키지 r4](https://github.com/invi-si/PalCraft/releases/download/v1.2.0-beta.2/PalCraft-v1.2.0-beta.2-Installer-and-Overlay-r4.zip)를 짧은 경로에 전부 풉니다. 소스 코드 ZIP으로는 설치할 수 없습니다.
 2. **자동 설치**는 `Install-PalCraft.bat`를 실행하고 **한국어** 또는 **English**를 선택하세요. 두 게임 폴더를 확인하세요. 영상처럼 플레이하려면 **전체**를 선택하세요.
 3. **수동 설치**를 선호하면 2번을 건너뛰고 `Make-Overlay.bat`를 실행하세요. 생성된 개인용 ZIP 안의 폴더를 Palworld.exe 옆에 합칩니다. 생성된 파일에는 본인 게임의 리소스가 들어 있으니 공유하지 마세요.
 

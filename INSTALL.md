@@ -2,14 +2,16 @@
 
 ## 먼저 확인하세요
 
+**r4에서는 제작법, 팰 보관함, 기술, 팰 도감의 첫 페이지 전환 지연을 줄였습니다.** 전체 설치 또는 HUD와 스킨 설치 시 이 PC의 게임 파일로 아이콘 묶음을 만듭니다. 기존 사용자도 개선 사항을 적용하려면 세이브를 백업하고 게임을 종료한 뒤 r4로 다시 설치하세요. 팰월드 Windows 1.1.1.106792에서 확인했으며, 다른 빌드에서는 팰월드 아이콘을 개별적으로 불러올 수 있습니다.
+
 - Windows 싱글 플레이용입니다. Xbox 및 Game Pass 설치 경로와 멀티플레이는 지원 대상으로 안내하지 않습니다.
 - 게임을 종료하고 세이브, 모드 설정, 개인 스킨을 백업합니다. 기존 버전에서 수동 설치로 넘어간다면 기존 제거기를 먼저 실행하세요.
-- **설치기 r3**는 빠진 선행 모드만 공식 GitHub에서 받아 SHA-256으로 확인합니다. 처음 설치할 때는 인터넷 연결이 필요합니다. 호환되는 기존 UE4SS와 PalSchema는 그대로 두며, 팰크래프트를 제거해도 두 모드는 남습니다.
+- **설치기 r4**는 빠진 선행 모드만 공식 GitHub에서 받아 SHA-256으로 확인합니다. 처음 설치할 때는 인터넷 연결이 필요합니다. 호환되는 기존 UE4SS와 PalSchema는 그대로 두며, 팰크래프트를 제거해도 두 모드는 남습니다.
 - 본인이 보유한 Minecraft Java 1.21.11 바닐라를 한 번 실행하세요. 리소스 폴더는 보통 `%APPDATA%\.minecraft`입니다. 다른 버전의 jar나 리소스 팩만으로 대체할 수 없습니다.
 
 ## 선행 모드를 고르는 방식
 
-| 기존 상태 | 설치기 r3 동작 |
+| 기존 상태 | 설치기 r4 동작 |
 |---|---|
 | 둘 다 없음 | [UE4SS 4.0.0](https://github.com/Okaetsu/RE-UE4SS/releases/tag/palworld-4.0.0)과 [PalSchema 0.6.73](https://github.com/Okaetsu/PalSchema/releases/tag/0.6.73) 설치 |
 | UE4SS 4.0.0만 있음 | PalSchema 0.6.73만 추가 |
@@ -21,7 +23,7 @@ Workshop판과 수동판 UE4SS를 함께 로드하면 충돌합니다. 다른 �
 
 ## 설치
 
-[Releases](https://github.com/invi-si/PalCraft/releases/tag/v1.2.0-beta.2) → Assets에서 [Installer-and-Overlay-r3.zip](https://github.com/invi-si/PalCraft/releases/download/v1.2.0-beta.2/PalCraft-v1.2.0-beta.2-Installer-and-Overlay-r3.zip)을 받으세요. 선택 사항으로 PowerShell의 `Get-FileHash 파일명.zip` 결과를 같은 릴리스의 SHA256SUMS-r3.txt와 비교할 수 있습니다. 둘이 다르면 실행하지 마세요. ZIP 전체를 짧은 경로에 풀고 아래 중 하나만 선택하세요.
+[Releases](https://github.com/invi-si/PalCraft/releases/tag/v1.2.0-beta.2) → Assets에서 [Installer-and-Overlay-r4.zip](https://github.com/invi-si/PalCraft/releases/download/v1.2.0-beta.2/PalCraft-v1.2.0-beta.2-Installer-and-Overlay-r4.zip)을 받으세요. 선택 사항으로 PowerShell의 `Get-FileHash 파일명.zip` 결과를 같은 릴리스의 SHA256SUMS-r4.txt와 비교할 수 있습니다. 둘이 다르면 실행하지 마세요. ZIP 전체를 짧은 경로에 풀고 아래 중 하나만 선택하세요.
 
 | 원하는 방식 | 실행 파일 | 절차 |
 |---|---|---|

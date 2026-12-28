@@ -7,6 +7,66 @@ return function(ctx,D,E,F,h)
  local kit=UE.partyEquipment and dofile(ctx.base..'/party_panel.lua')(ctx,UE.partyEquipment)
  local raidDex=dofile(ctx.base..'/raid40_dex.lua')(ctx)
  local titles={Pals='Pals',PC='Pal Box',Technology='Technology',Quests='Quests',Palpedia='Palpedia'}
+ local function draw338(key,x,y,size,path,item,forceTexture)
+  local n=V:node(key,'Image',x,y,size,size)
+  n:SetColorAndOpacity({R=1,G=1,B=1,A=1})
+  if not forceTexture then
+   if item and U.catalogAtlasIcon and U:catalogAtlasIcon(n,item)then return n end
+   if item and ctx.items.iconPath then path=ctx.items:iconPath(item)end
+   if path and U:nativeAtlasIcon23(n,path)then return n end
+  end
+  local texture
+  if item then texture=ctx.items:icon(item)elseif path then texture=h.asset(path)end
+  U:visible(n,valid(texture)and 3 or 1)
+  if valid(texture)then U:icon(n,texture,size>32 and 64 or 32,0)end
+  return n,texture
+ end
+ -- Only the small set outside both atlases needs actual texture loads.
+ local T338=dofile(ctx.base..'/timers.lua')
+ local warm338
+ T338.onEpoch('menu-cache338',function()warm338=nil end)
+ local function prepare338(rows)
+  if warm338 or not (UE.loadingCover51 and UE.loadingCover51.at)then return end
+  if U.prepareCatalog338 then U:prepareCatalog338()end
+  local q={head=1,loaded=0,epoch=ctx.epoch(),byPath={}}
+  warm338=q
+  local function add(p,row)
+   if type(p)~='string'or not p:match('^/Game/.+%.')then return end
+   local job=q.byPath[p]
+   if not job and #q<75 then job={path=p};q[#q+1]=job;q.byPath[p]=job end
+   if row and job then job[#job+1]=row end
+  end
+  if not UE.packFlags or UE.packFlags:has('islands_animals')then
+   local paths={}
+   for _,p in pairs(dofile(ctx.base..'/native_icons.lua'))do
+    if p:match('^/Game/Minecraft')or p:match('^/Game/CustomPalsA1/')then paths[#paths+1]=p end
+   end
+   table.sort(paths);for _,p in ipairs(paths)do add(p)end
+  end
+  for _,r in ipairs(rows)do
+   local ok,p=pcall(E.techIcon,E,env,r,true)
+   if ok and p and not U:nativeAtlasHas338(p)then add(p,r)end
+  end
+ end
+ T338.frame('menu-cache338',function()
+  local q=warm338
+  if not q or q.done then return end
+  if q.epoch~=ctx.epoch()or ctx.quiesced()then warm338=nil;return end
+  if UE.loadingCover51 and UE.loadingCover51.at and valid(U.iconCacheRoot)then
+   for _=1,3 do
+    local job=q[q.head];if not job then break end
+    q.head=q.head+1
+    local ok,tex=pcall(h.asset,job.path)
+    if ok and valid(tex)then
+     U:retainTexture(tex);q.loaded=q.loaded+1
+     for _,r in ipairs(job)do r.icon67=tex end
+    end
+   end
+   if q.head<=#q then return end
+  end
+  ctx.log('MC338_MENU_CACHE loaded='..q.loaded..' planned='..#q..' tried='..(q.head-1))
+  warm338={done=true}
+ end)
  local function str(v)
   local kind=type(v)
   if kind=='string'then return v end
@@ -227,10 +287,10 @@ return function(ctx,D,E,F,h)
   local st=self:state(mode);local p=self:selectedPal();local count=0
   for i=1,5 do local r=self.partyRows[i];local y=-108+(i-1)*40
    V:button('Party'..i,-290,y,132,'','party:'..i,false,r and p and r.key==p.key,37)
-   if r then count=count+1;V:icon('PartyIcon'..i,-286,y+4,28,h.asset(r.icon));V:text('PartyName'..i,-253,y+3,90,r.name,false,nil,2);V:text('PartyLevel'..i,-253,y+25,32,'Lv '..r.level,false);V:bar('PartyHP'..i,-215,y+28,53,r.hp/math.max(1,r.max))end
+   if r then count=count+1;draw338('PartyIcon'..i,-286,y+4,28,r.icon);V:text('PartyName'..i,-253,y+3,90,r.name,false,nil,2);V:text('PartyLevel'..i,-253,y+25,32,'Lv '..r.level,false);V:bar('PartyHP'..i,-215,y+28,53,r.hp/math.max(1,r.max))end
   end
   V:text('PartyTotal',-235,-129,132,'Party '..count..' / 5')
-  V:well('Portrait',-150,-108,164,156);if p then V:icon('Portrait',-144,-104,152,h.asset(p.icon));V:text('Exp',-148,50,158,'EXP '..p.d:GetExp(),true)
+  V:well('Portrait',-150,-108,164,156);if p then draw338('Portrait',-144,-104,152,p.icon);V:text('Exp',-148,50,158,'EXP '..p.d:GetExp(),true)
    local xp=UE.Object('/Script/Pal.Default__PalUtility'):GetExpDatabase(env.player);local low,high=xp:GetTotalExp(p.level,false),xp:GetTotalExp(p.level+1,false)
    V:bar('XP',-148,64,158,(p.d:GetExp()-low)/math.max(1,high-low));V:text('XPProgress',-148,71,158,num(p.d:GetExp()-low)..' / '..num(high-low))
   end
@@ -254,10 +314,10 @@ return function(ctx,D,E,F,h)
   V:text('BoxCount',67,-84,100,#rows..' / 30')
   for i=1,5 do local p=self.partyRows[i];local y=-68+(i-1)*32
    V:button('Party'..i,-290,y,124,'','party:'..i,false,p and st.pal==p.key,30)
-   if p then V:icon('PartyIcon'..i,-286,y+2,26,h.asset(p.icon));V:text('PartyName'..i,-256,y+3,85,p.name,false);V:text('PartyLevel'..i,-256,y+16,85,'Lv '..p.level,false)end
+   if p then draw338('PartyIcon'..i,-286,y+2,26,p.icon);V:text('PartyName'..i,-256,y+3,85,p.name,false);V:text('PartyLevel'..i,-256,y+16,85,'Lv '..p.level,false)end
   end
   for i=1,30 do local p=rows[i];local x,y=-156+(i-1)%6*32,-68+math.floor((i-1)/6)*32
-   V:sprite('Slot'..i,x,y,32,32,'T_MC_UI_slot');if p then V:icon('BoxIcon'..i,x+2,y+2,28,h.asset(p.icon));V:text('BoxLevel'..i,x+1,y+21,29,p.level,false,nil,1,2)
+   V:sprite('Slot'..i,x,y,32,32,'T_MC_UI_slot');if p then draw338('BoxIcon'..i,x+2,y+2,28,p.icon);V:text('BoxLevel'..i,x+1,y+21,29,p.level,false,nil,1,2)
     if p.favourite then V:text('Star'..i,x+1,y+1,10,'*',false,{R=1,G=1,B=.3,A=1})end
     if st.selected[p.key]then V:fill('Checked'..i,x+1,y+1,5,5,'55FFFF')end
     if st.pal==p.key then V:fill('Selected'..i,x,y,32,1,'FFFFFF')end
@@ -265,7 +325,7 @@ return function(ctx,D,E,F,h)
    end
   end
   local p=self:selectedPal();V:well('Selected',47,-68,243,160)
-  if p then V:icon('SelectedPortrait',53,-62,58,h.asset(p.icon));V:text('SelectedName',119,-61,163,p.name,false,nil,2);V:text('SelectedLv',119,-36,160,'Lv '..p.level,false)
+  if p then draw338('SelectedPortrait',53,-62,58,p.icon);V:text('SelectedName',119,-61,163,p.name,false,nil,2);V:text('SelectedLv',119,-36,160,'Lv '..p.level,false)
    V:text('SelectedHP',55,1,227,'HP '..hp(p.hp)..' / '..hp(p.max),false);V:bar('SelectedHP',55,15,227,p.hp/math.max(1,p.max))
    V:text('SelectedWork',55,30,227,'Work '..p.d:GetCraftSpeed()..' / '..table.concat(p.workLabels,', '),false,nil,2)
    V:text('SelectedPassives',55,55,227,table.concat(p.passiveLabels,', '),false,nil,2)
@@ -320,6 +380,7 @@ return function(ctx,D,E,F,h)
   return V:icon(key,x,y,size,self:techIcon(r),true)
  end
  function S:paintTechnology()
+  prepare338(self.technologies)
   self.techIconQueueOwner22={};self.techIconSeenOwner22={};self.techIconHeadOwner22=1;self.techIconSlotsOwner23={}
   self.techIconsAfter23=os.clock()+.10
   local st=self:state(mode);st.pins=self.pins;local rows=R.technology(self.technologies,st);self.visibleRows=rows;st.page=R.page(st.page,#rows,20)
@@ -342,7 +403,7 @@ return function(ctx,D,E,F,h)
    local points=r.row.IsBossTechnology and self.tech:GetBossTechnologyPoints()or self.tech:GetTechnologyPoints()
    V:text('TechCost',82,5,208,'Unlock: '..r.row.Cost..' points');V:text('After',82,20,208,'After unlock: '..math.max(0,points-r.row.Cost))
    V:text('Requirements',82,42,208,'Crafting requirements');local mats=self:materials(r)
-   for i,m in ipairs(mats)do if i>3 then break end;V:icon('MaterialIcon'..i,83,55+(i-1)*16,14,ctx.items:icon(m.id));V:text('MaterialText'..i,102,57+(i-1)*16,183,ctx.items:label(m.id)..' '..m.have..' / '..m.need)end
+   for i,m in ipairs(mats)do if i>3 then break end;draw338('MaterialIcon'..i,83,55+(i-1)*16,14,nil,m.id);V:text('MaterialText'..i,102,57+(i-1)*16,183,ctx.items:label(m.id)..' '..m.have..' / '..m.need)end
    V:button('Unlock',82,101,119,'Unlock - '..r.row.Cost,'unlock',r.unlocked or not r.available);V:button('Pin',206,101,84,self.pins[r.id]and'Unpin recipe'or'Pin recipe','pin')
   end
   V:button('Prev',-290,100,24,'<','prev');V:button('Next',-260,100,24,'>','next');V:text('Page',-226,105,286,(st.page+1)..' / '..math.max(1,math.ceil(#rows/20)))
@@ -397,13 +458,15 @@ return function(ctx,D,E,F,h)
     V:text('Drops',38,-4,252,'Drops')
     for i,id in ipairs(r.drops)do
      local y=13+(i-1)*25
-     V:icon('Drop'..i,38,y,18,ctx.items:icon(id));V:text('DropName'..i,63,y+3,226,ctx.items:label(id))
+     draw338('Drop'..i,38,y,18,nil,id);V:text('DropName'..i,63,y+3,226,ctx.items:label(id))
      V.buttons[#V.buttons+1]={x=38,y=y,w=246,h=18,item=id}
     end
     V:text('NoBonus',-132,78,156,'No capture bonus',true,nil,2)
    else
-    local discovered=r.detail>=2;local icon=r.icon and h.asset(r.icon);local n=V:icon('Portrait',-124,-80,140,icon);if not discovered then n:SetColorAndOpacity({R=0,G=0,B=0,A=1})end
-    local raidOnly=raidDex:seed(r.id);raidDex:paint(n,icon,r.id,r.detail)
+    local discovered=r.detail>=2;local raidOnly=raidDex:seed(r.id)
+    local n,icon=draw338('Portrait',-124,-80,140,r.icon,nil,raidOnly)
+    local tint=discovered and 1 or 0;n:SetColorAndOpacity({R=tint,G=tint,B=tint,A=1})
+    if raidOnly then raidDex:paint(n,icon,r.id,r.detail)end
     V:text('DexName',38,-82,252,discovered and r.label or'???')
     if discovered then
      if raidOnly then V:text('RaidEncounter',38,-63,252,'Summoning Altar encounter');V:text('Time',38,-42,252,'Raid only / Uncapturable')
@@ -413,7 +476,7 @@ return function(ctx,D,E,F,h)
      local function add(k,v)k,v=unwrap(k),unwrap(v);if v>0 then work[#work+1]=native('GetWorkSuitabilityName',k)..' '..v end end
      if type(vals)=='table'then for k,v in pairs(vals)do add(k,v)end else vals:ForEach(add)end
      V:text('Work',38,28,252,table.concat(work,' / '),true,nil,2);V:text('Partner',38,58,252,native('GetPartnerSkillName',r.name),true,nil,2)
-     local o={};if _G.MC_OUT_K('GetDropItemData',db(),r.name,1,o)then local drop=o.OutData or o;for i=1,5 do local id=str(drop['ItemId'..i]);if id~='None'then V:icon('Drop'..i,38+(i-1)*24,87,18,ctx.items:icon(id));V.buttons[#V.buttons+1]={x=38+(i-1)*24,y=87,w=18,h=18,item=id}end end end
+     local o={};if _G.MC_OUT_K('GetDropItemData',db(),r.name,1,o)then local drop=o.OutData or o;for i=1,5 do local id=str(drop['ItemId'..i]);if id~='None'then draw338('Drop'..i,38+(i-1)*24,87,18,nil,id);V.buttons[#V.buttons+1]={x=38+(i-1)*24,y=87,w=18,h=18,item=id}end end end
     else V:text('NotSeen',38,-60,252,'Not encountered')end
     V:text('Capture',-132,75,162,raidOnly and'Raid only / Uncapturable'or'Caught: '..(r.capture55 or 0)..' / Capture bonus: '..(r.bonus55 or 0),true,nil,2)
    end

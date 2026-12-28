@@ -1,4 +1,4 @@
-{
+﻿{
   "en": {
     "preferences_invalid": "The old PalCraft config.ini is unusually large or is a link. Check the file before upgrading. Nothing has been replaced.",
     "pals_invalid": "Could not read Pal definitions in {0}. The previous installation is unchanged.",
@@ -68,7 +68,8 @@
     "mc_noobjects": "The assets of Minecraft Java {0} are incomplete (files are missing from the assets\\objects folder). Launch that version once so the launcher downloads them, then try again.",
     "path_too_long": "The install would need file paths of up to {0} characters, which Windows cannot handle here (limit 259, long-path support is off). Move the Palworld library closer to the drive root or enable Windows long paths, then try again.",
     "disk_full": "The disk ran out of space while writing {0}. The partial file was removed. Free some space (PalCraft needs roughly 1 GB) and run the installer again; it will clean up its partial install first.",
-    "disk_low": "Not enough free disk space: about {0} MB needed, {1} MB free on the game drive. Free some space and try again."
+    "disk_low": "Not enough free disk space: about {0} MB needed, {1} MB free on the game drive. Free some space and try again.",
+    "atlas_fallback": "Palworld icons will load individually. First use may be slower. ({0})"
   },
   "ko": {
     "preferences_invalid": "기존 PalCraft config.ini 파일의 크기가 너무 크거나 링크입니다. 업데이트 전에 파일을 확인하세요. 기존 설치는 유지됩니다.",
@@ -139,6 +140,7 @@
     "mc_noobjects": "마인크래프트 자바 {0} 의 에셋이 불완전합니다 (assets\\objects 폴더에 파일이 없음). 런처로 해당 버전을 한 번 실행하여 내려받은 뒤 다시 시도하세요.",
     "path_too_long": "설치에 최대 {0} 자의 파일 경로가 필요하지만 이 PC의 Windows에서는 처리할 수 없습니다 (한도 259자, 긴 경로 지원 꺼짐). 팰월드 라이브러리를 드라이브 루트 가까이로 옮기거나 Windows 긴 경로를 켠 뒤 다시 시도하세요.",
     "disk_full": "{0} 을(를) 쓰는 중 디스크 공간이 부족했습니다. 불완전한 파일은 삭제되었습니다. 공간을 확보한 뒤(PalCraft에는 약 1GB 필요) 설치 프로그램을 다시 실행하세요. 불완전한 설치는 먼저 정리됩니다.",
-    "disk_low": "디스크 여유 공간이 부족합니다: 약 {0} MB 필요, 게임 드라이브의 여유 공간은 {1} MB 입니다. 공간을 확보한 뒤 다시 시도하세요."
+    "disk_low": "디스크 여유 공간이 부족합니다: 약 {0} MB 필요, 게임 드라이브의 여유 공간은 {1} MB 입니다. 공간을 확보한 뒤 다시 시도하세요.",
+    "atlas_fallback": "팰월드 아이콘 묶음을 만들 수 없어 기존 방식으로 표시합니다. 첫 화면이 느릴 수 있습니다. ({0})"
   }
 }

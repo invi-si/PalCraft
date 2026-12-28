@@ -1,6 +1,6 @@
 # PalCraft installer
 
-Windows PowerShell 5.1 and WinForms. The GUI asks for Korean or English unless -Language ko or -Language en is supplied. r3 handles missing dependencies automatically. Run `Install-PalCraft.bat` for the GUI or pass `-Silent`, `-GameDir`, `-MinecraftDir`, `-PackChoice all|hud_skins|islands_animals`, and optional `-MapArt`. `-WhatIf` inventories the same choices without writes. `-LibraryOnly` exposes functions for scratch tests.
+Windows PowerShell 5.1 and WinForms. The GUI asks for Korean or English unless -Language ko or -Language en is supplied. r4 handles missing dependencies automatically. Run `Install-PalCraft.bat` for the GUI or pass `-Silent`, `-GameDir`, `-MinecraftDir`, `-PackChoice all|hud_skins|islands_animals`, and optional `-MapArt`. `-WhatIf` inventories the same choices without writes. `-LibraryOnly` exposes functions for scratch tests.
 
 The installer selects Minecraft Java 1.21.11, the version validated against the private compatibility tables. It extracts textures/font providers and English language from the jar, Korean language and sounds metadata from the asset index, and the vanilla `data/minecraft/` tree from the jar. A leading `assets/` is stripped; data paths remain under `PalCraft/assets/data/`. Asset-index font providers overwrite jar stubs. No extracted Minecraft content is bundled.
 
@@ -24,8 +24,14 @@ Detection: Steam libraries (every `libraryfolders.vdf` entry, spaces and non-ASC
 
 Test overrides: `PALCRAFT_STEAM_ROOTS` and `PALCRAFT_MC_ROOTS` (semicolon lists) replace the default detection paths.
 
-Installer r3 downloads only missing prerequisites from the official GitHub releases and checks SHA-256. A clean install uses UE4SS 4.0.0 and PalSchema 0.6.73. Compatible installations are preserved. Never combine Workshop and manual loaders. Uninstalling PalCraft leaves shared dependencies intact. The 2281fa31 loader is paired with 0.6.71. See Dependencies.ps1 for the pinned releases. Dry runs do not download packages.
+Installer r4 downloads only missing prerequisites from the official GitHub releases and checks SHA-256. A clean install uses UE4SS 4.0.0 and PalSchema 0.6.73. Compatible installations are preserved. Never combine Workshop and manual loaders. Uninstalling PalCraft leaves shared dependencies intact. The 2281fa31 loader is paired with 0.6.71. See Dependencies.ps1 for the pinned releases. Dry runs do not download packages.
 
 Install safety: `Assert-InstallPreflight` checks Xbox, dependencies, Minecraft files, write access to the mod and `Pal/Content/Paks` folders (`NOT_WRITABLE`, exit 4), path length (over 259 characters needs Windows long paths, exit 6), and free space (payload + 700 MB, exit 7). Files are copied/extracted to `*.palcraft-tmp` and renamed into place, so a disk-full error (exit 7) never leaves a truncated pak. Read-only files in the target (including `mods.txt`/`mods.json`) are handled. The manifest is checkpointed before each pack copy and after assets, so a failed or killed install is uninstallable; uninstall also sweeps `~mods\PalCraft`, `*.palcraft-tmp`, `config.ini`, `enabled.txt` and `missing-assets.txt`.
 
 GUI: flow layout measured from the text (no clipped Korean/English messages), `&` shown literally, DPI-aware, elevation relaunch passes `-Language` and `-MinecraftDir`. Run `tests\Test-Robustness.ps1` (about 120 checks, writes PNGs to `tests\screenshots\`).
+
+## Local icon atlases
+
+Installer r4 reduces delays when browsing recipes, Pal storage, technology and the Paldeck. Full and HUD installs build icon atlases from your own game files. To update, back up saves, close the game and reinstall with r4. Tested on Palworld Windows 1.1.1.106792. Other builds may load Palworld icons individually.
+
+The installer and personal overlay share [Build-Atlases.ps1](../asset-runtime/Build-Atlases.ps1). The frame files contain layout data without image pixels. The ZIP includes the pinned x64 PalCraftDecode.dll. For source builds, follow [the decoder build instructions](../asset-runtime/ooz-source/BUILD.txt) and put the DLL in release/asset-runtime. The supported archive is checked before decoding. Keep both generated PAKs private.

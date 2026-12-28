@@ -71,6 +71,16 @@ public static class PalCraftCookedPakPatch {
   if(at<0||size<0||at>stream.Length-size)throw new Exception("Hash range outside pak");
   stream.Position=at;using(var hash=SHA1.Create()){byte[] buf=new byte[1048576];long remaining=size;while(remaining>0){int n=stream.Read(buf,0,(int)Math.Min(remaining,buf.Length));if(n<=0)throw new EndOfStreamException();hash.TransformBlock(buf,0,n,buf,0);remaining-=n;}hash.TransformFinalBlock(new byte[0],0,0);return hash.Hash;}
  }
+ static T WithFileLockRetry<T>(Func<T> call){
+  for(int attempt=0;;attempt++){
+   try{return call();}
+   catch(IOException e){
+    int error=e.HResult&65535;
+    if(attempt>=12 || (error!=32 && error!=33))throw;
+    System.Threading.Thread.Sleep(Math.Min(500,50*(attempt+1)));
+   }
+  }
+ }
  public static string Apply(string pakDirectory,string assetsDirectory,string manifestPath){
   string paks=Path.GetFullPath(pakDirectory).TrimEnd(Path.DirectorySeparatorChar),assets=Path.GetFullPath(assetsDirectory).TrimEnd(Path.DirectorySeparatorChar);
   var js=new JavaScriptSerializer{MaxJsonLength=100000000,RecursionLimit=256};var manifest=D(js.DeserializeObject(File.ReadAllText(manifestPath)));if(N(manifest["version"])!=1||N(manifest["pakVersion"])!=3)throw new Exception("Unsupported patch manifest");
@@ -83,7 +93,7 @@ public static class PalCraftCookedPakPatch {
    string temp=target+".patch-"+Guid.NewGuid().ToString("N")+".tmp";
    File.Copy(target,temp,false);
    try{
-    using(var stream=new FileStream(temp,FileMode.Open,FileAccess.ReadWrite,FileShare.None)){
+    using(var stream=WithFileLockRetry(()=>new FileStream(temp,FileMode.Open,FileAccess.ReadWrite,FileShare.None))){
      foreach(var rawRow in patches){var row=D(rawRow);long dataAt=L(row["dataOffset"]);string source=(string)row["source"];if(missing.Contains(source))continue;
       if((string)row["kind"]=="font"){
        if(font==null)font=File.ReadAllBytes(Under(assets,source));
@@ -100,7 +110,7 @@ public static class PalCraftCookedPakPatch {
      byte[] index=Sha1(stream,L(pak["indexOffset"]),L(pak["indexSize"]));Write(stream,L(pak["indexHashOffset"]),index);stream.Flush(true);
     }
     // The only replaced file is the exact hash-bound blank template above.
-    File.Replace(temp,target,null);receipts.Add(new{name=name,status=missing.Length==0?"PATCHED":"PARTIAL_BLANK_FALLBACK",sha256=HashFile(target),assets=patches.Length,missing=missing});
+    WithFileLockRetry(()=>{File.Replace(temp,target,null);return true;});receipts.Add(new{name=name,status=missing.Length==0?"PATCHED":"PARTIAL_BLANK_FALLBACK",sha256=HashFile(target),assets=patches.Length,missing=missing});
    }catch{
     // Keep failed output for diagnosis; the original blank pak still loads.
     if(File.Exists(temp))File.Move(temp,temp+".failed");throw;

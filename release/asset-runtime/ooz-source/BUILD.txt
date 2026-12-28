@@ -1,0 +1,6 @@
+ooz by Powzix, GPL v3 or later. See LICENSE in the installer root.
+https://github.com/powzix/ooz/tree/05038060aa68f9187ae9923b2388ca8db40e58d1
+Invi removed the CLI and added an x64 export. Use only with pinned game data.
+Copy these sources into a clean folder and run in a VS 2022 x64 native tools prompt.
+cl.exe /nologo /MT /O2 /GS /EHsc /LD /Brepro kraken.cpp lzna.cpp bitknit.cpp /link /DYNAMICBASE /NXCOMPAT /Brepro /OUT:PalCraftDecode.dll
+Update the SHA256 in Atlas.cs and the package manifest after rebuilding.

@@ -13,6 +13,11 @@ return function(ctx,U)
  do local names={};for name,path in pairs(dofile(ctx.base..'/native_icons.lua'))do if path:match('^/Game/Others/')or path:match('^/Game/Pal/')then names[#names+1]=name end end;table.sort(names)
   for i,name in ipairs(names)do nativeAtlasCells23[name:lower()]={((i-1)%32)/32,math.floor((i-1)/32)/64}end
  end
+ function U:nativeAtlasHas338(path)
+  if nativeAtlasUnavailable23 or type(path)~='string'then return false end
+  local name=path:match('%.([^%.]+)$')or path:match('([^/]+)$')or path
+  return nativeAtlasCells23[name:lower()]~=nil
+ end
  function U:nativeAtlasIcon23(node,name)
   name=name:match('%.([^%.]+)$')or name:match('([^/]+)$')or name
   local cell=nativeAtlasCells23[name:lower()];if not cell or nativeAtlasUnavailable23 then return false end

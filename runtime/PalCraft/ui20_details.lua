@@ -178,11 +178,12 @@ return function(ctx,U,meta)
    local x=-173+(i-1)%3*26;local y=-35+math.floor((i-1)/3)*25
    local frame=node('Slot'..i,'Image',x,y,24,24,47)
    self:brush(frame,'T_MC_UI_slot')
-   local tex=B:icon(r.result)
-   if valid(tex)then
-    local icon=node('Item'..i,'Image',x+4,y+4,16,16,48)
-    self:icon(icon,tex,16,1);icon:SetRenderOpacity(ranking and ranking.needs[r]and .52 or 1)
+   local icon=node('Item'..i,'Image',x+4,y+4,16,16,48)
+   if not (self.catalogAtlasIcon and self:catalogAtlasIcon(icon,r.result))then
+    local tex=B:icon(r.result)
+    if valid(tex)then self:icon(icon,tex,16,1)else icon:SetVisibility(1)end
    end
+   icon:SetRenderOpacity(ranking and ranking.needs[r]and .52 or 1)
    B.bookSlots[#B.bookSlots+1]={x=x,y=y,recipe=r}
   end
   label('Page','<   '..(B.bookPage+1)..'/'..pages..'   >',67,12)
